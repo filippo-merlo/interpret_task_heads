@@ -37,7 +37,7 @@
 \maketitle
 
 \begin{abstract}
-Prior work has proposed that language models form internal representations of the tasks their prompts specify, and that part of such a task representation can be found in the outputs of a few attention heads: averaged over prompts of a task and patched into a prompt that does not state it, these outputs can trigger the task. An earlier study compared ways of identifying such heads and of patching them under one design. This project fixes the way of identifying heads and the way of patching them that worked best there, and turns to what the identified heads do. Heads are identified by the relevance, for the answer, of the last token's attention to the words of the instruction that name the task, with three sources for these words, and each head's output is replaced by its scaled mean in a zero-shot prompt. This document gives the background, the method, the setup and the results of this starting point, and the tools available for reading what each head attends to and writes. The three sources of task words identify mostly the same heads, and with 40 heads the sets trigger every task but the two sequence tasks on most of its items. This gives a fixed set of heads per task whose function can now be studied.
+Prior work has proposed that language models form internal representations of the tasks their prompts specify, and that part of such a task representation can be found in the outputs of a few attention heads: averaged over prompts of a task and patched into a prompt that does not state it, these outputs can trigger the task. Studies identify such heads and patch them in different ways. This project fixes one way of each and asks what the identified heads do. Heads are identified by the relevance, for the answer, of the last token's attention to the words of the instruction that name the task, with three sources for these words, and each head's output is replaced by its scaled mean in a zero-shot prompt. This document gives the background, the method, the setup and the results of this starting point, and the tools available for reading what each head attends to and writes. The three sources of task words identify mostly the same heads, and with 40 heads the sets trigger every task but the two sequence tasks on most of its items. This gives a fixed set of heads per task whose function can now be studied.
 \end{abstract}
 
 % =====================================================================
@@ -45,9 +45,9 @@ Prior work has proposed that language models form internal representations of th
 
 Large language models can perform a task that a prompt specifies by an instruction or by a few input--output examples. A line of work asks how the task is represented inside the model \citep{hendel2023incontext,todd2024function,davidson2025different,yang2026shared}. \citet{todd2024function} find that a small number of attention heads transport a compact representation of the demonstrated task: averaged over prompts of the task and summed, their outputs form a \emph{function vector}, which triggers execution of the task in zero-shot and natural-text contexts. \citet{yang2026shared} identify \emph{lexical task heads}, whose outputs decode in the vocabulary to words that describe the task, and show that they are shared across prompting styles and trigger subsequent answer production.
 
-Studies identify such heads in different ways: by their causal indirect effect on the answer \citep{todd2024function,davidson2025different}, by what their outputs decode to \citep{yang2026shared}, or by the relevance of their attention to the answer \citep{pham2026fast}. They also patch the heads differently: summed into one vector added at one layer, or each head at its own place. An earlier study compared these choices under one design on 14 simple tasks, with sets of equal size identified and tested on separate items. One combination did best with one set per task at every size: heads identified by the relevance of the last token's attention to the task words of the instruction, computed with AttnLRP \citep{achtibat2024attnlrp} as \citet{pham2026fast} do, and patched head by head, each head's output replaced by its scaled mean. It is also among the cheapest, with one forward and one backward pass per identification prompt.
+Studies identify such heads in different ways: by their causal indirect effect on the answer \citep{todd2024function,davidson2025different}, by what their outputs decode to \citep{yang2026shared}, or by the relevance of their attention to the answer \citep{pham2026fast}. They also patch the heads differently: summed into one vector added at one layer, or each head at its own place. Here one way of each is fixed. Heads are identified by the relevance of the last token's attention to the words of the instruction that name the task, computed with AttnLRP \citep{achtibat2024attnlrp} as \citet{pham2026fast} do, and patched head by head, each head's output replaced by its scaled mean, as \citet{yang2026shared} patch lexical task heads. Identifying the heads of a task takes one forward and one backward pass per prompt, and no patched pass.
 
-This project takes that combination as fixed and asks what the identified heads do: what each head reads from the prompt, what it writes, and how the heads of a set together trigger the task. The questions are open here; this document fixes the heads to be studied and the tools to study them. Sec.~\ref{sec:background} gives the background, Sec.~\ref{sec:method} the method, following the two degrees of freedom of \citet{pham2026fast}, Sec.~\ref{sec:setup} the setup, Sec.~\ref{sec:results} the results of the starting point, and Sec.~\ref{sec:tools} the tools for reading heads.
+With these choices fixed, the project asks what the identified heads do: what each head reads from the prompt, what it writes, and how the heads of a set together trigger the task. The questions are open here; this document fixes the heads to be studied and the tools to study them. Sec.~\ref{sec:background} gives the background, Sec.~\ref{sec:method} the method, following the two degrees of freedom of \citet{pham2026fast}, Sec.~\ref{sec:setup} the setup, Sec.~\ref{sec:results} the results of the starting point, and Sec.~\ref{sec:tools} the tools for reading heads.
 
 % =====================================================================
 \section{Background}\label{sec:background}
@@ -93,7 +93,7 @@ where $a_{l,h,\,nj}$ is the attention weight from the final position to position
 % =====================================================================
 \section{Method}\label{sec:method}
 
-The method has the two parts of \citet{pham2026fast}: which heads are selected for a task (Sec.~\ref{sec:selection}), and how their mean outputs are applied to a prompt that does not state the task (Sec.~\ref{sec:patching}). Sec.~\ref{sec:why} summarises why these two were chosen.
+The method has the two parts of \citet{pham2026fast}: which heads are selected for a task (Sec.~\ref{sec:selection}), and how their mean outputs are applied to a prompt that does not state the task (Sec.~\ref{sec:patching}). Sec.~\ref{sec:why} gives the reasons for these choices.
 
 \subsection{Head selection}\label{sec:selection}
 
@@ -111,7 +111,7 @@ This is the score of \citet{pham2026fast} with the task words as the frame, aver
 
 \paragraph{Task words.} A token of an identification prompt is a task word when it overlaps a word of the instruction that the version in use marks for the template; the query and the first token never are. The words are fixed per task and template (App.~\ref{app:words}). There are three versions, each giving its own sets:
 \begin{itemize}
-\item \textbf{TF-IDF} (the default). For each task, the earlier study ranked the words its heads decode under J-head on the identification prompts by a smooth TF-IDF of the task against WikiText passages read the same way, and kept the 30 highest. The task words of a template are its words in that list. They include the words that define the task (\emph{opposite}, \emph{capital}, \emph{French}) and words of its setting (\emph{word}, \emph{question}, \emph{country}).
+\item \textbf{TF-IDF} (the default). The words that the task's heads decode. Every head is read with J-head at the last token of each identification prompt, and a word's share is the fraction of prompt--head pairs whose ten top tokens hold it; a word is a decoded token in lower case, made of letters or digits, at least three characters long if written in Latin script, and not one of a few function words. The same shares are computed on 1{,}000 WikiText-103 passages, cut to the lengths of the identification prompts. The task's list holds the 30 words with the largest smooth TF-IDF of the task against WikiText, $s\,\log\big(2s/(s+s_{\mathrm{W}})\big)$, where $s$ and $s_{\mathrm{W}}$ are the word's shares on the task and on WikiText; it is largest for words the heads decode often on the task and rarely on other text. The task words of a template are its words in the list. They include the words that define the task (\emph{opposite}, \emph{capital}, \emph{French}) and words of its setting (\emph{word}, \emph{question}, \emph{country}).
 \item \textbf{Yang terms.} The template's words that are among \citeauthor{yang2026shared}'s task-descriptive terms for the task (Sec.~\ref{sec:bg-yang}). Using these terms as task words is our construction; \citeauthor{yang2026shared} match them against decoded tokens.
 \item \textbf{Pham frame.} The template's words matched by the intensional-frame strings released by \citet{pham2026fast} for Llama-3.1-8B-Instruct. Where none of them occurs in a template, we add the word that names the task there (\emph{antonym}, \emph{nation}, \emph{previous}).
 \end{itemize}
@@ -129,37 +129,13 @@ at its own layer, as \citet{yang2026shared} patch lexical task heads. The layers
 
 \subsection{Why these choices}\label{sec:why}
 
-The earlier study ranked heads in several ways, each at sizes from 10 to 120 heads, with one set per task and one set for all tasks, and patched them into the same zero-shot prompt. Everything was computed on one half of each task's items and tested on the other, both ways. Table~\ref{tab:why} gives the results at the two sizes used here. The ranking rules are:
-\begin{itemize}
-\item Yang terms: how often a head decodes a task-descriptive term;
-\item D: how often a head decodes a word of the TF-IDF list;
-\item T: the attention of the last token to the task words, without relevance;
-\item Causal: the causal indirect effect of \citet{davidson2025different}, also with generic heads removed;
-\item Combined: a combination of D and attention to segments of the prompt, chosen by patching on held-out items.
-\end{itemize}
+\paragraph{Relevance on the task words.} A head that transports the task representation reads the task from the prompt and passes it on to the answer. Attention to the words that state the task shows where a head reads from, but it counts every attention weight, whether or not the answer depends on what the head reads there. Weighting each weight by its relevance for the answer keeps only what the answer uses. With one set of 20 heads for all tasks, \citet[Sec.~5]{pham2026fast} find that heads selected this way give more accurate function vectors than heads selected by their average indirect effect, at a fraction of the cost: the score takes one forward and one backward pass per prompt for all heads at once, and no patched pass. Here each task gets its own set, since the question is what the heads of each task do.
 
-With one set per task, LRP-T led at every size from 10 to 120 heads, and it needs no choice among features. Replacing each head's output beat adding the scaled mean to it for both rules where both were run, and summing the means into one vector added after layer 11 did worse still. Two further facts fix the protocol used here. The scaling $\alpha=2$ beat $\alpha=1$ for LRP-T on every task, at 20 and at 40 heads, in both directions of the split. And the LRP-T sets identified on the two halves of the items share 33 to 40 of their 40 heads, 38 or more on most tasks. One split and one scaling are therefore kept.
+\paragraph{Three sources of task words.} The intensional frame of \citet{pham2026fast}, the minimal set of words that defines the operation, is chosen by hand, and so are the task-descriptive terms of \citet{yang2026shared}. Both name the task as a reader would. The model may also take the task from words of its setting, such as \emph{word} and \emph{question} in \p{the opposite of the word in the question}. The TF-IDF version takes the task words from what the task's heads themselves decode, so that the model sets the frame; the two hand-made versions show how much the choice of words matters.
 
-\begin{table}[tbp]
-\centering\small
-\begin{tabular}{@{}lcc@{\hspace{18pt}}lccc@{}}
-\toprule
-\multicolumn{3}{@{}l}{\textit{Head selection, head by head}} & \multicolumn{4}{l}{\textit{Applying the means, 40 heads}} \\
-\cmidrule(r){1-3}\cmidrule(l){4-7}
-Rule & 20 heads & 40 heads & Rule & replace & add & summed \\
-\midrule
-Yang terms (J-head) & 0.17 & -- & LRP-T & \textbf{0.70} & 0.67 & n.r. \\
-D & 0.24 & 0.33 & Combined & \textbf{0.64} & 0.59 & 0.48 \\
-T & 0.31 & 0.46 & & & & \\
-Causal & 0.33 & 0.41 & & & & \\
-Causal $-$ generic & 0.40 & 0.48 & & & & \\
-Combined & 0.42 & 0.64 & & & & \\
-LRP-T & \textbf{0.53} & \textbf{0.70} & & & & \\
-\bottomrule
-\end{tabular}
-\caption{Results of the earlier study, one set per task, zero-shot prompt, mean accuracy over 14 tasks and the two directions of the split, $\alpha\in\{1,2\}$ chosen on the other direction. Left: rules for ranking heads, patched head by head with replacement. Right: ways of applying the means; \emph{summed} adds the sum of the means through their output projections after layer 11, as \citet{davidson2025different} do. --: the rule does not fill 40 heads on every task; n.r.: not run.}
-\label{tab:why}
-\end{table}
+\paragraph{Replacing each head's output at its place.} A function vector summed over heads and added at one layer writes every head's contribution at that layer, earlier than the heads above it and later than those below. Putting each head's mean back at its own place keeps where in the network each part is written, and \citet[Sec.~5]{pham2026fast} find such distributed function vectors more accurate than summed ones. Replacing the head's output, rather than adding to it, sets the head to what it writes when the task is given, whatever it would write on the zero-shot prompt, as \citet[Secs.~2.3.2 and~2.4.1]{yang2026shared} patch lexical task heads. They also show that scaling up the average activation can fix a portion of the prompts the model answers wrongly (Sec.~2.4.1); the scaling here is $\alpha=2$.
+
+\paragraph{Set sizes and items.} Sets of 20 heads follow \citet{pham2026fast}, who keep the top 20; sets of 40 test whether more heads trigger the task on more items. Heads and means come from one half of each task's items and the test from the other, so that no item contributes to both.
 
 % =====================================================================
 \section{Experimental setup}\label{sec:setup}
@@ -237,11 +213,11 @@ It also ranks all heads by how often a given word is among their decoded tokens,
 
 \paragraph{Scope.} One model, 14 simple tasks with short answers, and instruction-based prompts only. Every condition is one greedy run, and accuracies are reported without intervals.
 
-\paragraph{Task words.} The TF-IDF words come from J-head decodings on the first half in the earlier study and are fixed here, not derived again. A template whose words include none of a version's task words gives that version nothing: the antonym cloze template under TF-IDF, and one park--country template under Yang terms. The hand-made versions follow the sources' words, not a check of which words the model uses.
+\paragraph{Task words.} The TF-IDF lists depend on the readout and on WikiText as the background. A template whose words include none of a version's task words gives that version nothing: the antonym cloze template under TF-IDF, and one park--country template under Yang terms. The hand-made versions follow the sources' words, not a check of which words the model uses.
 
 \paragraph{Relevance.} Relevance is traced from the first token of the answer, which on the translation tasks is not always the model's top prediction on the identification prompts, and is computed in bfloat16.
 
-\paragraph{Patching.} Only $\alpha=2$, chosen in the earlier study among $\{1,2\}$; a larger scaling may suit some sets better. No control mean or random set is run here, so these results do not separate task information from other effects of patching. The earlier study ran both for LRP-T at 20 and 40 heads: the same heads patched with the means of a related task stayed at 0.05 or below, and random sets with as many heads in each layer at 0.08 or below.
+\paragraph{Patching.} Only $\alpha=2$ is used; another scaling may suit some sets better. No control mean or random set is run, so these results do not separate task information from other effects of patching.
 
 % =====================================================================
 \section*{Data and code availability}
