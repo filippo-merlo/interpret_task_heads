@@ -1,0 +1,88 @@
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash\footnotesize}X>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{1.9cm}@{}}
+\caption{The task words of each template under each version; --: none.}\label{tab:words}\\
+\toprule
+Task & Template & TF-IDF & Yang terms & Pham frame \\
+\midrule
+\endfirsthead
+\toprule
+Task & Template & TF-IDF & Yang terms & Pham frame \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{5}{@{}l}{\textit{Word relations}} \\*
+antonym & \texttt{The antonym of \{input\} is} & -- & antonym & antonym \\
+ & \texttt{Output the antonym of the word in the question. Q: \{input\}\textbackslash{}nA:} & word, question & antonym & antonym \\
+ & \texttt{Give me the antonym of the following word. Q: \{input\}\textbackslash{}nA:} & word & antonym & antonym \\
+ & \texttt{What word is the opposite of the word in the question? Q: \{input\}\textbackslash{}nA:} & What, word, opposite, word, question & opposite & opposite \\
+ & \texttt{Give an antonym for the following word: Q: \{input\}\textbackslash{}nA:} & word & antonym & antonym \\
+synonym & \texttt{A synonym for \{input\} is} & synonym & synonym & synonym \\
+ & \texttt{Output the synonym of the question. Q: \{input\}\textbackslash{}nA:} & synonym, question & synonym & synonym \\
+ & \texttt{Task: Synonym Q: \{input\}\textbackslash{}nA:} & Synonym & Synonym & Synonym \\
+ & \texttt{Word to synonym Q: \{input\}\textbackslash{}nA:} & Word, synonym & synonym & synonym \\
+ & \texttt{What is the synonym? Q: \{input\}\textbackslash{}nA:} & What, synonym & synonym & synonym \\
+\multicolumn{5}{@{}l}{\textit{Morphology}} \\*
+singular--plural & \texttt{The plural form of \{input\} is} & plural & plural & plural \\
+ & \texttt{What is the plural of the following word? Q: \{input\}\textbackslash{}nA:} & plural, word & plural & plural \\
+ & \texttt{Task: Singlular to Plural Q: \{input\}\textbackslash{}nA:} & Plural & Plural & Plural \\
+ & \texttt{Could you please tell me what is the plural word? Q: \{input\}\textbackslash{}nA:} & plural, word & plural & plural \\
+ & \texttt{Output the plural word from the singular Q: \{input\}\textbackslash{}nA:} & plural, word & plural & plural \\
+present--past & \texttt{The past tense of \{input\} is} & past & past & past tense \\
+ & \texttt{Write the word in its past tense form. Q: \{input\}\textbackslash{}nA:} & word, past & past & past tense \\
+ & \texttt{What is the past tense of the following verb? Q: \{input\}\textbackslash{}nA:} & What, past, verb & past & past tense \\
+ & \texttt{Give me the past tense of \textquotesingle{}Q\textquotesingle{} Q: \{input\}\textbackslash{}nA:} & past & past & past tense \\
+ & \texttt{I wonder what the past tense of this English word is. Can you tell me? Q: \{input\}\textbackslash{}nA:} & what, past, English, word & past & past tense \\
+\multicolumn{5}{@{}l}{\textit{Facts}} \\*
+country--capital & \texttt{The capital city of \{input\} is} & capital, city & capital, city & capital \\
+ & \texttt{What is the capital of the country? Q: \{input\}\textbackslash{}nA:} & capital, country & capital & capital \\
+ & \texttt{Country -> Capital Q: \{input\}\textbackslash{}nA:} & Country, Capital & Capital & Capital \\
+ & \texttt{Task: given the country, answer the capital of the country. Q: \{input\}\textbackslash{}nA:} & country, answer, capital, country & capital & capital \\
+ & \texttt{What capital city does this country have? Q: \{input\}\textbackslash{}nA:} & capital, city, country & capital, city & capital \\
+country--currency & \texttt{The currency of \{input\} is the} & currency & currency & currency \\
+ & \texttt{What is the currency used by the country? Q: \{input\}\textbackslash{}nA:} & currency, country & currency & currency \\
+ & \texttt{Country -> Currency Q: \{input\}\textbackslash{}nA:} & Country, Currency & Currency & Currency \\
+ & \texttt{Task: given the country, answer with the currency of the country. Q: \{input\}\textbackslash{}nA:} & country, answer, currency, country & currency & currency \\
+ & \texttt{What currency does this country use? Q: \{input\}\textbackslash{}nA:} & currency, country & currency & currency \\
+landmark--country & \texttt{The country where \{input\} is located is} & country, located & country & country \\
+ & \texttt{Which country does this landmark belong to? Q: \{input\}\textbackslash{}nA:} & Which, country & country & country \\
+ & \texttt{Return the country that this landmark is in. Q: \{input\}\textbackslash{}nA:} & country & country & country \\
+ & \texttt{Help me find the country that the mentioned landmark is located in. Q: \{input\}\textbackslash{}nA:} & country, located & country & country \\
+ & \texttt{Landmark -> Country. Q: \{input\}\textbackslash{}nA:} & Country & Country & Country \\
+park--country & \texttt{The country where \{input\} is located is} & country, located & country & country \\
+ & \texttt{What is the country of the park? Q: \{input\}\textbackslash{}nA:} & country, park & country & country \\
+ & \texttt{Which nation does the park belong to? Q: \{input\}\textbackslash{}nA:} & Which, nation, park & -- & nation \\
+ & \texttt{Park -> Country Q: \{input\}\textbackslash{}nA:} & Park, Country & Country & Country \\
+ & \texttt{Which country is this place located in? Q: \{input\}\textbackslash{}nA:} & Which, country, located & country & country \\
+product--company & \texttt{The company that produces \{input\} is} & company & company & company \\
+ & \texttt{Which company is the product from? Q: \{input\}\textbackslash{}nA:} & company, product & company & company \\
+ & \texttt{Which company makes the given product? Q: \{input\}\textbackslash{}nA:} & company, product & company & company \\
+ & \texttt{Task definition: given a product, which company makes it? Q: \{input\}\textbackslash{}nA:} & product, company & company & company \\
+ & \texttt{Product -> Company owning it Q: \{input\}\textbackslash{}nA:} & Product, Company & Company & Company \\
+\multicolumn{5}{@{}l}{\textit{Sequences}} \\*
+next-item & \texttt{The next item after \{input\} is} & next, item, after & next, after & next \\
+ & \texttt{What is the next item in the sequence? Q: \{input\}\textbackslash{}nA:} & What, next, item, sequence & next & next \\
+ & \texttt{Given the current item, what is the next item in the sequence? Q: \{input\}\textbackslash{}nA:} & item, what, next, item, sequence & next & next \\
+ & \texttt{Find the next item. Q: \{input\}\textbackslash{}nA:} & next, item & next & next \\
+ & \texttt{Return the item that is sequentially next of the given input Q: \{input\}\textbackslash{}nA:} & item, next & next & next \\
+prev-item & \texttt{The previous item before \{input\} is} & previous, item, before & previous, before & previous item, before \\
+ & \texttt{Given a number, letter, or month, return the previous item in the sequence. Q: \{input\}\textbackslash{}nA:} & return, previous, item, sequence & previous & previous item \\
+ & \texttt{Return the previous item in the sequence. Q: \{input\}\textbackslash{}nA:} & Return, previous, item, sequence & previous & previous item \\
+ & \texttt{Instruction: given the current item, what is the previous one? Q: \{input\}\textbackslash{}nA:} & item, what, previous & previous & previous \\
+ & \texttt{You are given an item in the squence, what is the previous item? Q: \{input\}\textbackslash{}nA:} & item, what, previous, item & previous & previous item \\
+\multicolumn{5}{@{}l}{\textit{Translations}} \\*
+English--French & \texttt{The French translation of \{input\} is} & French, translation & French & French \\
+ & \texttt{Translate English to French: Q: \{input\}\textbackslash{}nA:} & English, French & French & French \\
+ & \texttt{What is the French translation of the following English sentence? Q: \{input\}\textbackslash{}nA:} & French, translation, English & French & French \\
+ & \texttt{Given an English word, can you translate it into French? Q: \{input\}\textbackslash{}nA:} & English, French & French & French \\
+ & \texttt{Write the translation of the following sentence in French. Q: \{input\}\textbackslash{}nA:} & translation, French & French & French \\
+English--German & \texttt{The German translation of \{input\} is} & German, translation & German & German \\
+ & \texttt{Translate the following English word to German. Q: \{input\}\textbackslash{}nA:} & English, German & German & German \\
+ & \texttt{What is the German translation of the following English sentence? Q: \{input\}\textbackslash{}nA:} & German, translation, English & German & German \\
+ & \texttt{Given an English word, can you translate it into German? Q: \{input\}\textbackslash{}nA:} & English, German & German & German \\
+ & \texttt{Write the translation of the following sentence in German. Q: \{input\}\textbackslash{}nA:} & translation, German & German & German \\
+English--Spanish & \texttt{The Spanish translation of \{input\} is} & Spanish, translation & Spanish & Spanish \\
+ & \texttt{Translate the following English sentences to Spanish. Q: \{input\}\textbackslash{}nA:} & English, Spanish & Spanish & Spanish \\
+ & \texttt{Translate the following English word to Spanish. Q: \{input\}\textbackslash{}nA:} & English, Spanish & Spanish & Spanish \\
+ & \texttt{What is the translation of the word in Spanish? Q: \{input\}\textbackslash{}nA:} & translation, Spanish & Spanish & Spanish \\
+ & \texttt{English to Spanish translation: Q: \{input\}\textbackslash{}nA:} & English, Spanish, translation & Spanish & Spanish \\
+\end{xltabular}
