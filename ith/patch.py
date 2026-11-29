@@ -1,7 +1,8 @@
 """Stage 3: the head sets patched into the zero-shot prompt.
 
 Patched items: the first ``tasks.CAP`` items of half B that the model answers correctly with one example
-(``shot1``), each given its zero-shot prompt ``" x:"``, which does not state the task. Means: for each
+(``shot1``), less those that repeat a half-A item exactly (``tasks.copies_of_a``: 7 on product-company), each
+given its zero-shot prompt ``" x:"``, which does not state the task. Means: for each
 template, every head's ``z`` at the last token averaged over the first ``tasks.CAP`` correctly answered
 prompts of half A (a template with fewer than ``MIN_MEAN`` gives no mean). Each head of a set has its
 output at the last prompt token replaced by ``ALPHA`` times its mean, one template's mean at a time; the
@@ -57,7 +58,7 @@ def run(lm, task: str) -> None:
     if out.exists():
         return
     start = time.time()
-    items = behaviour.correct_items(task, tasks.SHOT1, "B")[:tasks.CAP]
+    items = [i for i in behaviour.correct_items(task, tasks.SHOT1, "B")[:tasks.CAP] if i not in tasks.copies_of_a(task)]
     texts, answers = tasks.prompts(task, tasks.ZERO)
     prompts = [lm.tokenizer(texts[i]).input_ids for i in items]
     unpatched = {r["item"]: r for r in behaviour.load(task, tasks.ZERO)}

@@ -6,7 +6,8 @@ Prompts are raw text with BOS, built as in Yang et al.'s ``src/Shared_utils/prom
 - ``zero``: ``" query:"``, the zero-shot prompt that head sets are patched into.
 
 Each task's items are shuffled once (seed 0) and cut into two halves: heads and means come from half A,
-the patched items from half B.
+the patched items from half B. Some datasets list an item twice; a half-B item that repeats a half-A item
+exactly (same input and output) is never patched (``copies_of_a``; 12 items of product-company, none elsewhere).
 
 Task words (``materials/task_words.json``): for each version and task, the five templates with the task
 words in brackets. A prompt token is a task word when it overlaps a bracketed span; the query and BOS
@@ -64,6 +65,14 @@ def split(task: str) -> dict[str, list[int]]:
     order = np.random.default_rng(SPLIT_SEED).permutation(n)
     cut = (n + 1) // 2
     return {"A": sorted(map(int, order[:cut])), "B": sorted(map(int, order[cut:]))}
+
+
+@functools.cache
+def copies_of_a(task: str) -> frozenset[int]:
+    """Items of half B that repeat an item of half A exactly (same input and output)."""
+    data, halves = dataset(task), split(task)
+    seen = {(data[i]["input"], data[i]["output"]) for i in halves["A"]}
+    return frozenset(i for i in halves["B"] if (data[i]["input"], data[i]["output"]) in seen)
 
 
 # ---- task words ----------------------------------------------------------------------------

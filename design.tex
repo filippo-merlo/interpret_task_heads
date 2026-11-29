@@ -163,7 +163,7 @@ They hold between 197 and about 5{,}200 items (Table~\ref{tab:behaviour}).
 
 \paragraph{Identification prompts.} A template with fewer than 10 correctly answered prompts on the first half is not used. Each remaining template gives its first correctly answered prompts, up to 300 per task spread evenly over the templates (60 each when all five are used).
 
-\paragraph{Patching.} The means are taken over the first 100 correctly answered prompts of each template on the first half; a template with fewer than 10 gives no mean. The patched items are the first 100 items of the second half that the model answers correctly in the one-shot prompt, so that it knows the answer once the task is given. $N\in\{20,40\}$ heads, $\alpha=2$. The baseline is the unpatched zero-shot prompt of the same items.
+\paragraph{Patching.} The means are taken over the first 100 correctly answered prompts of each template on the first half; a template with fewer than 10 gives no mean. The patched items are the first 100 items of the second half that the model answers correctly in the one-shot prompt, so that it knows the answer once the task is given. Product--company lists some items twice; the 7 of its 100 that repeat an item of the first half, with the same answer, are left out. $N\in\{20,40\}$ heads, $\alpha=2$. The baseline is the unpatched zero-shot prompt of the same items.
 
 \paragraph{Scoring.} Replies stop at a newline once begun, the example delimiter \p{;} or 16 tokens (32 for the unpatched prompts). A reply is correct when it begins with the whole reference answer as words, ignoring case, accents, punctuation and a leading article. Matching only the first token would count any number as correct on next-item and prev-item and a capitalised German noun as wrong.
 
