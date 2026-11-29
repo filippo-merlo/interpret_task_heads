@@ -1,0 +1,302 @@
+{
+ "tfidf": {
+  "antonym": [
+   "The antonym of {input} is",
+   "Output the antonym of the [word] in the [question]. Q: {input}\nA:",
+   "Give me the antonym of the following [word]. Q: {input}\nA:",
+   "[What] [word] is the [opposite] of the [word] in the [question]? Q: {input}\nA:",
+   "Give an antonym for the following [word]: Q: {input}\nA:"
+  ],
+  "synonym": [
+   "A [synonym] for {input} is",
+   "Output the [synonym] of the [question]. Q: {input}\nA:",
+   "Task: [Synonym] Q: {input}\nA:",
+   "[Word] to [synonym] Q: {input}\nA:",
+   "[What] is the [synonym]? Q: {input}\nA:"
+  ],
+  "singular-plural": [
+   "The [plural] form of {input} is",
+   "What is the [plural] of the following [word]? Q: {input}\nA:",
+   "Task: Singlular to [Plural] Q: {input}\nA:",
+   "Could you please tell me what is the [plural] [word]? Q: {input}\nA:",
+   "Output the [plural] [word] from the singular Q: {input}\nA:"
+  ],
+  "present-past": [
+   "The [past] tense of {input} is",
+   "Write the [word] in its [past] tense form. Q: {input}\nA:",
+   "[What] is the [past] tense of the following [verb]? Q: {input}\nA:",
+   "Give me the [past] tense of 'Q' Q: {input}\nA:",
+   "I wonder [what] the [past] tense of this [English] [word] is. Can you tell me? Q: {input}\nA:"
+  ],
+  "country-capital": [
+   "The [capital] [city] of {input} is",
+   "What is the [capital] of the [country]? Q: {input}\nA:",
+   "[Country] -> [Capital] Q: {input}\nA:",
+   "Task: given the [country], [answer] the [capital] of the [country]. Q: {input}\nA:",
+   "What [capital] [city] does this [country] have? Q: {input}\nA:"
+  ],
+  "country-currency": [
+   "The [currency] of {input} is the",
+   "What is the [currency] used by the [country]? Q: {input}\nA:",
+   "[Country] -> [Currency] Q: {input}\nA:",
+   "Task: given the [country], [answer] with the [currency] of the [country]. Q: {input}\nA:",
+   "What [currency] does this [country] use? Q: {input}\nA:"
+  ],
+  "landmark-country": [
+   "The [country] where {input} is [located] is",
+   "[Which] [country] does this landmark belong to? Q: {input}\nA:",
+   "Return the [country] that this landmark is in. Q: {input}\nA:",
+   "Help me find the [country] that the mentioned landmark is [located] in. Q: {input}\nA:",
+   "Landmark -> [Country]. Q: {input}\nA:"
+  ],
+  "park-country": [
+   "The [country] where {input} is [located] is",
+   "What is the [country] of the [park]? Q: {input}\nA:",
+   "[Which] [nation] does the [park] belong to? Q: {input}\nA:",
+   "[Park] -> [Country] Q: {input}\nA:",
+   "[Which] [country] is this place [located] in? Q: {input}\nA:"
+  ],
+  "product-company": [
+   "The [company] that produces {input} is",
+   "Which [company] is the [product] from? Q: {input}\nA:",
+   "Which [company] makes the given [product]? Q: {input}\nA:",
+   "Task definition: given a [product], which [company] makes it? Q: {input}\nA:",
+   "[Product] -> [Company] owning it Q: {input}\nA:"
+  ],
+  "next_item": [
+   "The [next] [item] [after] {input} is",
+   "[What] is the [next] [item] in the [sequence]? Q: {input}\nA:",
+   "Given the current [item], [what] is the [next] [item] in the [sequence]? Q: {input}\nA:",
+   "Find the [next] [item]. Q: {input}\nA:",
+   "Return the [item] that is sequentially [next] of the given input Q: {input}\nA:"
+  ],
+  "prev_item": [
+   "The [previous] [item] [before] {input} is",
+   "Given a number, letter, or month, [return] the [previous] [item] in the [sequence]. Q: {input}\nA:",
+   "[Return] the [previous] [item] in the [sequence]. Q: {input}\nA:",
+   "Instruction: given the current [item], [what] is the [previous] one? Q: {input}\nA:",
+   "You are given an [item] in the squence, [what] is the [previous] [item]? Q: {input}\nA:"
+  ],
+  "english-french": [
+   "The [French] [translation] of {input} is",
+   "Translate [English] to [French]: Q: {input}\nA:",
+   "What is the [French] [translation] of the following [English] sentence? Q: {input}\nA:",
+   "Given an [English] word, can you translate it into [French]? Q: {input}\nA:",
+   "Write the [translation] of the following sentence in [French]. Q: {input}\nA:"
+  ],
+  "english-german": [
+   "The [German] [translation] of {input} is",
+   "Translate the following [English] word to [German]. Q: {input}\nA:",
+   "What is the [German] [translation] of the following [English] sentence? Q: {input}\nA:",
+   "Given an [English] word, can you translate it into [German]? Q: {input}\nA:",
+   "Write the [translation] of the following sentence in [German]. Q: {input}\nA:"
+  ],
+  "english-spanish": [
+   "The [Spanish] [translation] of {input} is",
+   "Translate the following [English] sentences to [Spanish]. Q: {input}\nA:",
+   "Translate the following [English] word to [Spanish]. Q: {input}\nA:",
+   "What is the [translation] of the word in [Spanish]? Q: {input}\nA:",
+   "[English] to [Spanish] [translation]: Q: {input}\nA:"
+  ]
+ },
+ "yang": {
+  "antonym": [
+   "The [antonym] of {input} is",
+   "Output the [antonym] of the word in the question. Q: {input}\nA:",
+   "Give me the [antonym] of the following word. Q: {input}\nA:",
+   "What word is the [opposite] of the word in the question? Q: {input}\nA:",
+   "Give an [antonym] for the following word: Q: {input}\nA:"
+  ],
+  "synonym": [
+   "A [synonym] for {input} is",
+   "Output the [synonym] of the question. Q: {input}\nA:",
+   "Task: [Synonym] Q: {input}\nA:",
+   "Word to [synonym] Q: {input}\nA:",
+   "What is the [synonym]? Q: {input}\nA:"
+  ],
+  "singular-plural": [
+   "The [plural] form of {input} is",
+   "What is the [plural] of the following word? Q: {input}\nA:",
+   "Task: Singlular to [Plural] Q: {input}\nA:",
+   "Could you please tell me what is the [plural] word? Q: {input}\nA:",
+   "Output the [plural] word from the singular Q: {input}\nA:"
+  ],
+  "present-past": [
+   "The [past] tense of {input} is",
+   "Write the word in its [past] tense form. Q: {input}\nA:",
+   "What is the [past] tense of the following verb? Q: {input}\nA:",
+   "Give me the [past] tense of 'Q' Q: {input}\nA:",
+   "I wonder what the [past] tense of this English word is. Can you tell me? Q: {input}\nA:"
+  ],
+  "country-capital": [
+   "The [capital] [city] of {input} is",
+   "What is the [capital] of the country? Q: {input}\nA:",
+   "Country -> [Capital] Q: {input}\nA:",
+   "Task: given the country, answer the [capital] of the country. Q: {input}\nA:",
+   "What [capital] [city] does this country have? Q: {input}\nA:"
+  ],
+  "country-currency": [
+   "The [currency] of {input} is the",
+   "What is the [currency] used by the country? Q: {input}\nA:",
+   "Country -> [Currency] Q: {input}\nA:",
+   "Task: given the country, answer with the [currency] of the country. Q: {input}\nA:",
+   "What [currency] does this country use? Q: {input}\nA:"
+  ],
+  "landmark-country": [
+   "The [country] where {input} is located is",
+   "Which [country] does this landmark belong to? Q: {input}\nA:",
+   "Return the [country] that this landmark is in. Q: {input}\nA:",
+   "Help me find the [country] that the mentioned landmark is located in. Q: {input}\nA:",
+   "Landmark -> [Country]. Q: {input}\nA:"
+  ],
+  "park-country": [
+   "The [country] where {input} is located is",
+   "What is the [country] of the park? Q: {input}\nA:",
+   "Which nation does the park belong to? Q: {input}\nA:",
+   "Park -> [Country] Q: {input}\nA:",
+   "Which [country] is this place located in? Q: {input}\nA:"
+  ],
+  "product-company": [
+   "The [company] that produces {input} is",
+   "Which [company] is the product from? Q: {input}\nA:",
+   "Which [company] makes the given product? Q: {input}\nA:",
+   "Task definition: given a product, which [company] makes it? Q: {input}\nA:",
+   "Product -> [Company] owning it Q: {input}\nA:"
+  ],
+  "next_item": [
+   "The [next] item [after] {input} is",
+   "What is the [next] item in the sequence? Q: {input}\nA:",
+   "Given the current item, what is the [next] item in the sequence? Q: {input}\nA:",
+   "Find the [next] item. Q: {input}\nA:",
+   "Return the item that is sequentially [next] of the given input Q: {input}\nA:"
+  ],
+  "prev_item": [
+   "The [previous] item [before] {input} is",
+   "Given a number, letter, or month, return the [previous] item in the sequence. Q: {input}\nA:",
+   "Return the [previous] item in the sequence. Q: {input}\nA:",
+   "Instruction: given the current item, what is the [previous] one? Q: {input}\nA:",
+   "You are given an item in the squence, what is the [previous] item? Q: {input}\nA:"
+  ],
+  "english-french": [
+   "The [French] translation of {input} is",
+   "Translate English to [French]: Q: {input}\nA:",
+   "What is the [French] translation of the following English sentence? Q: {input}\nA:",
+   "Given an English word, can you translate it into [French]? Q: {input}\nA:",
+   "Write the translation of the following sentence in [French]. Q: {input}\nA:"
+  ],
+  "english-german": [
+   "The [German] translation of {input} is",
+   "Translate the following English word to [German]. Q: {input}\nA:",
+   "What is the [German] translation of the following English sentence? Q: {input}\nA:",
+   "Given an English word, can you translate it into [German]? Q: {input}\nA:",
+   "Write the translation of the following sentence in [German]. Q: {input}\nA:"
+  ],
+  "english-spanish": [
+   "The [Spanish] translation of {input} is",
+   "Translate the following English sentences to [Spanish]. Q: {input}\nA:",
+   "Translate the following English word to [Spanish]. Q: {input}\nA:",
+   "What is the translation of the word in [Spanish]? Q: {input}\nA:",
+   "English to [Spanish] translation: Q: {input}\nA:"
+  ]
+ },
+ "pham": {
+  "antonym": [
+   "The [antonym] of {input} is",
+   "Output the [antonym] of the word in the question. Q: {input}\nA:",
+   "Give me the [antonym] of the following word. Q: {input}\nA:",
+   "What word is the [opposite] of the word in the question? Q: {input}\nA:",
+   "Give an [antonym] for the following word: Q: {input}\nA:"
+  ],
+  "synonym": [
+   "A [synonym] for {input} is",
+   "Output the [synonym] of the question. Q: {input}\nA:",
+   "Task: [Synonym] Q: {input}\nA:",
+   "Word to [synonym] Q: {input}\nA:",
+   "What is the [synonym]? Q: {input}\nA:"
+  ],
+  "singular-plural": [
+   "The [plural] form of {input} is",
+   "What is the [plural] of the following word? Q: {input}\nA:",
+   "Task: Singlular to [Plural] Q: {input}\nA:",
+   "Could you please tell me what is the [plural] word? Q: {input}\nA:",
+   "Output the [plural] word from the singular Q: {input}\nA:"
+  ],
+  "present-past": [
+   "The [past tense] of {input} is",
+   "Write the word in its [past tense] form. Q: {input}\nA:",
+   "What is the [past tense] of the following verb? Q: {input}\nA:",
+   "Give me the [past tense] of 'Q' Q: {input}\nA:",
+   "I wonder what the [past tense] of this English word is. Can you tell me? Q: {input}\nA:"
+  ],
+  "country-capital": [
+   "The [capital] city of {input} is",
+   "What is the [capital] of the country? Q: {input}\nA:",
+   "Country -> [Capital] Q: {input}\nA:",
+   "Task: given the country, answer the [capital] of the country. Q: {input}\nA:",
+   "What [capital] city does this country have? Q: {input}\nA:"
+  ],
+  "country-currency": [
+   "The [currency] of {input} is the",
+   "What is the [currency] used by the country? Q: {input}\nA:",
+   "Country -> [Currency] Q: {input}\nA:",
+   "Task: given the country, answer with the [currency] of the country. Q: {input}\nA:",
+   "What [currency] does this country use? Q: {input}\nA:"
+  ],
+  "landmark-country": [
+   "The [country] where {input} is located is",
+   "Which [country] does this landmark belong to? Q: {input}\nA:",
+   "Return the [country] that this landmark is in. Q: {input}\nA:",
+   "Help me find the [country] that the mentioned landmark is located in. Q: {input}\nA:",
+   "Landmark -> [Country]. Q: {input}\nA:"
+  ],
+  "park-country": [
+   "The [country] where {input} is located is",
+   "What is the [country] of the park? Q: {input}\nA:",
+   "Which [nation] does the park belong to? Q: {input}\nA:",
+   "Park -> [Country] Q: {input}\nA:",
+   "Which [country] is this place located in? Q: {input}\nA:"
+  ],
+  "product-company": [
+   "The [company] that produces {input} is",
+   "Which [company] is the product from? Q: {input}\nA:",
+   "Which [company] makes the given product? Q: {input}\nA:",
+   "Task definition: given a product, which [company] makes it? Q: {input}\nA:",
+   "Product -> [Company] owning it Q: {input}\nA:"
+  ],
+  "next_item": [
+   "The [next] item after {input} is",
+   "What is the [next] item in the sequence? Q: {input}\nA:",
+   "Given the current item, what is the [next] item in the sequence? Q: {input}\nA:",
+   "Find the [next] item. Q: {input}\nA:",
+   "Return the item that is sequentially [next] of the given input Q: {input}\nA:"
+  ],
+  "prev_item": [
+   "The [previous item] [before] {input} is",
+   "Given a number, letter, or month, return the [previous item] in the sequence. Q: {input}\nA:",
+   "Return the [previous item] in the sequence. Q: {input}\nA:",
+   "Instruction: given the current item, what is the [previous] one? Q: {input}\nA:",
+   "You are given an item in the squence, what is the [previous item]? Q: {input}\nA:"
+  ],
+  "english-french": [
+   "The [French] translation of {input} is",
+   "Translate English to [French]: Q: {input}\nA:",
+   "What is the [French] translation of the following English sentence? Q: {input}\nA:",
+   "Given an English word, can you translate it into [French]? Q: {input}\nA:",
+   "Write the translation of the following sentence in [French]. Q: {input}\nA:"
+  ],
+  "english-german": [
+   "The [German] translation of {input} is",
+   "Translate the following English word to [German]. Q: {input}\nA:",
+   "What is the [German] translation of the following English sentence? Q: {input}\nA:",
+   "Given an English word, can you translate it into [German]? Q: {input}\nA:",
+   "Write the translation of the following sentence in [German]. Q: {input}\nA:"
+  ],
+  "english-spanish": [
+   "The [Spanish] translation of {input} is",
+   "Translate the following English sentences to [Spanish]. Q: {input}\nA:",
+   "Translate the following English word to [Spanish]. Q: {input}\nA:",
+   "What is the translation of the word in [Spanish]? Q: {input}\nA:",
+   "English to [Spanish] translation: Q: {input}\nA:"
+  ]
+ }
+}

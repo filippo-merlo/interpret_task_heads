@@ -1,0 +1,81 @@
+# interpret_task_heads
+
+Attention heads that trigger simple tasks in Llama-3.1-8B-Instruct, and tools to see what they do.
+
+For each of 14 simple tasks (antonym, country–capital, English–French, …) the pipeline:
+
+1. **identifies** the task's heads with **LRP-T**. A head's score is the AttnLRP relevance, for the
+   answer, of the last token's attention to the task words of the instruction. The set is the 20 or
+   40 best-scoring heads.
+2. **patches** them into the zero-shot prompt `" x:"`, which does not state the task. Each head's
+   output at the last token is replaced by twice its mean over prompts of the task, and the model's
+   reply is scored.
+
+The task words come in three versions (`materials/task_words.json`):
+
+- `tfidf`: from what heads decode on the task's prompts. This is the default.
+- `yang`: Yang et al.'s task-descriptive terms.
+- `pham`: Pham et al.'s intensional frame.
+
+Each version gives its own head sets. `design.pdf` gives the background, the method and the setup.
+
+## Install
+
+Needs a CUDA GPU with about 20 GB free, [uv](https://docs.astral.sh/uv/), and a checkout of
+[head_level_jlens](https://github.com/filippo-merlo/head_level_jlens) next to this one
+(`../head_level_jlens`, with its `vendor/jacobian-lens`). head_level_jlens provides the model
+loader, the hooks and the Head-JLens readout.
+
+```bash
+uv sync
+scripts/fetch_data.sh        # Yang et al.'s datasets and templates, pinned, into third_party/
+```
+
+## Run
+
+```bash
+scripts/run.sh 0 3 5                         # all 14 tasks over GPUs 0, 3 and 5, then the report
+.venv/bin/python scripts/pipeline.py --gpu 0 --tasks antonym   # one task on one GPU
+.venv/bin/python scripts/report.py           # tables from whatever has finished
+```
+
+Each task runs three stages, and a stage whose output exists is skipped:
+
+| Stage | Writes |
+|---|---|
+| behaviour: unpatched replies to every prompt | `data/behaviour/<task>/<wording>.jsonl.gz` |
+| identify: relevance rows, scores and sets | `data/relevance/<task>.npz`, `results/heads/<task>.json` |
+| patch: patched replies on half B | `results/patching/<task>.csv`, `results/answers/<task>.jsonl.gz` |
+
+The report writes `results/accuracy.csv` and `tables/*.tex`. The whole run takes about an hour on
+three A100s.
+
+## Look at a head
+
+```bash
+uv run marimo run notebooks/headvis.py --headless --port 2719
+```
+
+The notebook is a HeadVis view for any head on the task prompts or on your own text. For each head
+it shows:
+
+- its attention scores and the tokens it attends to most;
+- what it writes, under Logit-head and J-head;
+- a search over all heads by the word they decode.
+
+The identified sets are listed under "Identified sets". From a laptop, run
+`ssh -N -L 2719:localhost:2719 <node>` and open http://localhost:2719. You can also open the
+notebook in VS Code's marimo extension with this repository's `.venv`.
+
+## Layout
+
+```
+ith/tasks.py       tasks, prompts, item split, task-word masks
+ith/scoring.py     answer cut and flexible score
+ith/model.py       model wrapper: batched passes, generation, head patching, lens
+ith/lrp.py         AttnLRP relevance of the last token's attention
+ith/behaviour.py   stage 1
+ith/identify.py    stage 2
+ith/patch.py       stage 3
+ith/headvis.py     computations behind the notebook
+```

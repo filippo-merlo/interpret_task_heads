@@ -1,0 +1,15 @@
+.venv/
+third_party/
+data/
+logs/
+__pycache__/
+*.pyc
+__marimo__/
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.bbl
+*.blg
+*.notes.json
+*.notes.dropped.json
