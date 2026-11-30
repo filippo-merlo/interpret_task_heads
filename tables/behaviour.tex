@@ -1,25 +1,77 @@
-\begin{tabular}{@{}lrccccccc@{}}
+\begin{longtable}{@{}lrccccccc@{}}
+\caption{Accuracy on all items of each simple task without a patch, under the five templates (T1--T5), the one-shot prompt and the zero-shot prompt.}\label{tab:behaviour}\\
 \toprule
 Task & Items & T1 & T2 & T3 & T4 & T5 & 1-shot & zero-shot \\
 \midrule
-\multicolumn{9}{@{}l}{\textit{Word relations}} \\
+\endfirsthead
+\toprule
+Task & Items & T1 & T2 & T3 & T4 & T5 & 1-shot & zero-shot \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{9}{@{}l}{\textit{Word relations}} \\*
 antonym & 2,398 & 0.66 & 0.63 & 0.68 & 0.65 & 0.67 & 0.32 & 0.00 \\
 synonym & 2,880 & 0.39 & 0.43 & 0.47 & 0.46 & 0.50 & 0.27 & 0.01 \\
-\multicolumn{9}{@{}l}{\textit{Morphology}} \\
+\multicolumn{9}{@{}l}{\textit{Morphology}} \\*
 singular--plural & 205 & 0.97 & 0.99 & 0.98 & 0.98 & 0.98 & 0.87 & 0.00 \\
 present--past & 293 & 0.95 & 0.98 & 0.99 & 0.89 & 0.98 & 0.79 & 0.00 \\
-\multicolumn{9}{@{}l}{\textit{Facts}} \\
+\multicolumn{9}{@{}l}{\textit{Facts}} \\*
 country--capital & 197 & 0.95 & 0.97 & 0.97 & 0.98 & 0.98 & 0.86 & 0.00 \\
 country--currency & 197 & 0.78 & 0.69 & 0.70 & 0.77 & 0.68 & 0.67 & 0.00 \\
 landmark--country & 836 & 0.87 & 0.88 & 0.86 & 0.86 & 0.77 & 0.77 & 0.00 \\
 park--country & 749 & 0.83 & 0.89 & 0.88 & 0.48 & 0.89 & 0.94 & 0.00 \\
 product--company & 522 & 0.64 & 0.65 & 0.78 & 0.76 & 0.81 & 0.70 & 0.05 \\
-\multicolumn{9}{@{}l}{\textit{Sequences}} \\
+national parks & 451 & 0.82 & 0.84 & 0.83 & 0.84 & 0.05 & 0.91 & 0.01 \\
+\multicolumn{9}{@{}l}{\textit{People}} \\*
+person--instrument & 510 & 0.48 & 0.63 & 0.76 & 0.35 & 0.39 & 0.65 & 0.08 \\
+person--occupation & 821 & 0.16 & 0.42 & 0.40 & 0.38 & 0.42 & 0.38 & 0.03 \\
+person--sport & 318 & 0.79 & 0.77 & 0.71 & 0.93 & 0.78 & 0.86 & 0.03 \\
+\multicolumn{9}{@{}l}{\textit{Sequences}} \\*
 next-item & 225 & 0.66 & 0.25 & 0.51 & 0.46 & 0.21 & 0.54 & 0.00 \\
 prev-item & 225 & 0.20 & 0.74 & 0.41 & 0.64 & 0.66 & 0.46 & 0.00 \\
-\multicolumn{9}{@{}l}{\textit{Translations}} \\
+\multicolumn{9}{@{}l}{\textit{Translations}} \\*
 English--French & 4,698 & 0.71 & 0.74 & 0.72 & 0.78 & 0.75 & 0.58 & 0.00 \\
 English--German & 5,145 & 0.61 & 0.75 & 0.67 & 0.73 & 0.71 & 0.52 & 0.00 \\
 English--Spanish & 5,199 & 0.71 & 0.79 & 0.84 & 0.80 & 0.83 & 0.67 & 0.00 \\
-\bottomrule
-\end{tabular}
+\multicolumn{9}{@{}l}{\textit{Letters and spelling}} \\*
+capitalize & 813 & 0.29 & 0.92 & 0.59 & 0.99 & 0.92 & 0.68 & 0.01 \\
+capitalize first letter & 813 & 0.57 & 0.58 & 0.29 & 0.87 & 0.00 & 0.76 & 0.00 \\
+capitalize second letter & 787 & 0.13 & 0.00 & 0.00 & 0.01 & 0.00 & 0.05 & 0.01 \\
+capitalize last letter & 814 & 0.58 & 0.68 & 0.76 & 0.88 & 0.00 & 0.07 & 0.01 \\
+lowercase first letter & 814 & 0.92 & 0.50 & 0.93 & 0.01 & 0.00 & 0.78 & 0.00 \\
+lowercase last letter & 814 & 0.01 & 0.00 & 0.01 & 0.00 & 0.00 & 0.07 & 0.00 \\
+next capital letter & 814 & 0.05 & 0.01 & 0.01 & 0.00 & 0.00 & 0.03 & 0.00 \\
+word length & 814 & 0.84 & 0.86 & 0.68 & 0.58 & 0.69 & 0.08 & 0.00 \\
+\multicolumn{9}{@{}l}{\textit{Sentences}} \\*
+sentiment & 1,164 & 0.94 & 0.08 & 0.59 & 0.04 & 0.45 & 0.82 & 0.00 \\
+conll2003 location & 4,481 & 0.70 & 0.60 & 0.63 & 0.41 & 0.41 & 0.37 & 0.06 \\
+conll2003 organization & 3,835 & 0.61 & 0.56 & 0.72 & 0.49 & 0.55 & 0.51 & 0.08 \\
+conll2003 person & 3,540 & 0.68 & 0.84 & 0.77 & 0.78 & 0.38 & 0.47 & 0.03 \\
+\multicolumn{9}{@{}l}{\textit{List position}} \\*
+choose first of 3 & 1,000 & 0.45 & 0.94 & 0.97 & 0.80 & 0.40 & 0.70 & 0.01 \\
+choose first of 5 & 1,000 & 0.51 & 0.75 & 0.96 & 0.69 & 0.08 & 0.59 & 0.00 \\
+choose middle of 3 & 1,000 & 0.64 & 0.01 & 0.29 & 0.03 & 0.75 & 0.31 & 0.01 \\
+choose middle of 5 & 1,000 & 0.42 & 0.00 & 0.03 & 0.00 & 0.37 & 0.20 & 0.00 \\
+choose last of 3 & 1,000 & 0.60 & 0.78 & 0.82 & 0.88 & 0.43 & 0.90 & 0.01 \\
+choose last of 5 & 1,000 & 0.68 & 0.57 & 0.64 & 0.64 & 0.35 & 0.95 & 0.00 \\
+alphabetically first 3 & 1,000 & 0.13 & 0.70 & 0.92 & 0.71 & 0.88 & 0.33 & 0.01 \\
+alphabetically first 5 & 1,000 & 0.04 & 0.22 & 0.89 & 0.70 & 0.87 & 0.18 & 0.00 \\
+alphabetically last 3 & 1,000 & 0.03 & 0.59 & 0.69 & 0.60 & 0.68 & 0.32 & 0.01 \\
+alphabetically last 5 & 1,000 & 0.00 & 0.12 & 0.58 & 0.40 & 0.70 & 0.17 & 0.01 \\
+\multicolumn{9}{@{}l}{\textit{List category}} \\*
+adjective v verb 3 & 1,000 & 0.67 & 0.91 & 0.98 & 0.89 & 0.10 & 0.40 & 0.00 \\
+adjective v verb 5 & 1,000 & 0.45 & 0.55 & 0.98 & 0.60 & 0.18 & 0.34 & 0.00 \\
+verb v adjective 3 & 1,000 & 0.29 & 0.96 & 0.95 & 0.88 & 0.18 & 0.59 & 0.00 \\
+verb v adjective 5 & 1,000 & 0.14 & 0.90 & 0.94 & 0.74 & 0.12 & 0.53 & 0.00 \\
+animal v object 3 & 1,000 & 0.35 & 0.92 & 0.84 & 0.95 & 0.47 & 0.59 & 0.01 \\
+animal v object 5 & 1,000 & 0.64 & 0.93 & 0.94 & 0.96 & 0.79 & 0.59 & 0.00 \\
+object v concept 3 & 1,000 & 0.75 & 0.92 & 0.56 & 0.57 & 0.38 & 0.59 & 0.02 \\
+object v concept 5 & 1,000 & 0.47 & 0.85 & 0.41 & 0.66 & 0.46 & 0.47 & 0.00 \\
+concept v object 3 & 1,000 & 0.00 & 0.89 & 0.86 & 0.89 & 0.95 & 0.55 & 0.00 \\
+concept v object 5 & 1,000 & 0.00 & 0.34 & 0.79 & 0.69 & 0.93 & 0.51 & 0.00 \\
+color v animal 3 & 1,000 & 0.10 & 0.92 & 0.83 & 0.91 & 0.39 & 0.74 & 0.00 \\
+color v animal 5 & 1,000 & 0.07 & 0.89 & 0.83 & 0.85 & 0.54 & 0.69 & 0.00 \\
+fruit v animal 3 & 1,000 & 0.23 & 1.00 & 0.92 & 1.00 & 0.73 & 0.61 & 0.00 \\
+fruit v animal 5 & 1,000 & 0.15 & 1.00 & 0.95 & 0.99 & 0.93 & 0.59 & 0.00 \\
+\end{longtable}

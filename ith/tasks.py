@@ -61,6 +61,7 @@ def _materials() -> dict:
 
 TASKS = tuple(_materials())
 TYPES = {task: m["type"] for task, m in _materials().items()}
+SIMPLE = tuple(t for t in TASKS if not TYPES[t].startswith("two-hop"))  # the tasks studied so far
 
 
 def template_text(task: str, wording: str) -> str:

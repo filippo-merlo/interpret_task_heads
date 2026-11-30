@@ -28,7 +28,7 @@ def members() -> list[str]:
     """The simple tasks (not two-hop) that have identification prompts."""
     from ith import identify
 
-    return [t for t in tasks.TASKS if not tasks.TYPES[t].startswith("two-hop") and identify.pool(t)]
+    return [t for t in tasks.SIMPLE if identify.pool(t)]
 
 
 def main() -> None:

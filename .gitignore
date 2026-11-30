@@ -13,3 +13,4 @@ __marimo__/
 *.blg
 *.notes.json
 *.notes.dropped.json
+figures/*.png

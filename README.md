@@ -54,6 +54,7 @@ scripts/run.sh 0 3 5                         # every task with a stage left, ove
 .venv/bin/python scripts/pipeline.py --pending # which tasks those are
 .venv/bin/python scripts/pipeline.py --gpu 0 --tasks antonym   # one task on one GPU
 .venv/bin/python scripts/report.py           # tables from whatever has finished
+.venv/bin/python scripts/figures.py          # figures of the design document
 ```
 
 Each task runs three stages, and a stage whose output exists is skipped:
@@ -64,7 +65,7 @@ Each task runs three stages, and a stage whose output exists is skipped:
 | identify: relevance rows, then scores and sets once the task has task words | `data/relevance/<task>.npz`, `results/heads/<task>.json` |
 | patch: patched replies on half B, once the sets exist | `results/patching/<task>.csv`, `results/answers/<task>.jsonl.gz` |
 
-The report writes `results/accuracy.csv` and `tables/*.tex`, for the tasks that have finished. Once the
+The report writes `results/accuracy.csv` and `tables/*.tex`, and the figure script `figures/*.pdf`, for the tasks that have finished. Once the
 replies and relevance rows exist, identifying and patching the 53 tasks with task words takes about ten
 minutes on three A100s. To redo a task's sets and patching (say, after its task words change), delete
 `results/heads/<task>.json`, `results/patching/<task>.csv` and `results/answers/<task>.jsonl.gz`.

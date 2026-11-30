@@ -1,5 +1,5 @@
 \begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash\footnotesize}X>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{1.9cm}@{}}
-\caption{The task words of each template under each version; --: none.}\label{tab:words}\\
+\caption{The task words of each template under each version; --: none; blank: the version does not cover the task.}\label{tab:words}\\
 \toprule
 Task & Template & TF-IDF & Yang terms & Pham frame \\
 \midrule
@@ -11,64 +11,85 @@ Task & Template & TF-IDF & Yang terms & Pham frame \\
 \bottomrule
 \endfoot
 \multicolumn{5}{@{}l}{\textit{Word relations}} \\*
-antonym & \texttt{The antonym of \{input\} is} & -- & antonym & antonym \\
- & \texttt{Output the antonym of the word in the question. Q: \{input\}\textbackslash{}nA:} & word, question & antonym & antonym \\
- & \texttt{Give me the antonym of the following word. Q: \{input\}\textbackslash{}nA:} & word & antonym & antonym \\
- & \texttt{What word is the opposite of the word in the question? Q: \{input\}\textbackslash{}nA:} & What, word, opposite, word, question & opposite & opposite \\
- & \texttt{Give an antonym for the following word: Q: \{input\}\textbackslash{}nA:} & word & antonym & antonym \\
+antonym & \texttt{The antonym of \{input\} is} & antonym & antonym & antonym \\
+ & \texttt{Output the antonym of the word in the question. Q: \{input\}\textbackslash{}nA:} & antonym, word & antonym & antonym \\
+ & \texttt{Give me the antonym of the following word. Q: \{input\}\textbackslash{}nA:} & antonym, word & antonym & antonym \\
+ & \texttt{What word is the opposite of the word in the question? Q: \{input\}\textbackslash{}nA:} & word, opposite, word & opposite & opposite \\
+ & \texttt{Give an antonym for the following word: Q: \{input\}\textbackslash{}nA:} & antonym, word & antonym & antonym \\
 synonym & \texttt{A synonym for \{input\} is} & synonym & synonym & synonym \\
- & \texttt{Output the synonym of the question. Q: \{input\}\textbackslash{}nA:} & synonym, question & synonym & synonym \\
+ & \texttt{Output the synonym of the question. Q: \{input\}\textbackslash{}nA:} & synonym & synonym & synonym \\
  & \texttt{Task: Synonym Q: \{input\}\textbackslash{}nA:} & Synonym & Synonym & Synonym \\
  & \texttt{Word to synonym Q: \{input\}\textbackslash{}nA:} & Word, synonym & synonym & synonym \\
- & \texttt{What is the synonym? Q: \{input\}\textbackslash{}nA:} & What, synonym & synonym & synonym \\
+ & \texttt{What is the synonym? Q: \{input\}\textbackslash{}nA:} & synonym & synonym & synonym \\
 \multicolumn{5}{@{}l}{\textit{Morphology}} \\*
 singular--plural & \texttt{The plural form of \{input\} is} & plural & plural & plural \\
- & \texttt{What is the plural of the following word? Q: \{input\}\textbackslash{}nA:} & plural, word & plural & plural \\
+ & \texttt{What is the plural of the following word? Q: \{input\}\textbackslash{}nA:} & plural & plural & plural \\
  & \texttt{Task: Singlular to Plural Q: \{input\}\textbackslash{}nA:} & Plural & Plural & Plural \\
- & \texttt{Could you please tell me what is the plural word? Q: \{input\}\textbackslash{}nA:} & plural, word & plural & plural \\
- & \texttt{Output the plural word from the singular Q: \{input\}\textbackslash{}nA:} & plural, word & plural & plural \\
+ & \texttt{Could you please tell me what is the plural word? Q: \{input\}\textbackslash{}nA:} & plural & plural & plural \\
+ & \texttt{Output the plural word from the singular Q: \{input\}\textbackslash{}nA:} & plural, singular & plural & plural \\
 present--past & \texttt{The past tense of \{input\} is} & past & past & past tense \\
- & \texttt{Write the word in its past tense form. Q: \{input\}\textbackslash{}nA:} & word, past & past & past tense \\
- & \texttt{What is the past tense of the following verb? Q: \{input\}\textbackslash{}nA:} & What, past, verb & past & past tense \\
+ & \texttt{Write the word in its past tense form. Q: \{input\}\textbackslash{}nA:} & past & past & past tense \\
+ & \texttt{What is the past tense of the following verb? Q: \{input\}\textbackslash{}nA:} & past, verb & past & past tense \\
  & \texttt{Give me the past tense of \textquotesingle{}Q\textquotesingle{} Q: \{input\}\textbackslash{}nA:} & past & past & past tense \\
- & \texttt{I wonder what the past tense of this English word is. Can you tell me? Q: \{input\}\textbackslash{}nA:} & what, past, English, word & past & past tense \\
+ & \texttt{I wonder what the past tense of this English word is. Can you tell me? Q: \{input\}\textbackslash{}nA:} & past, English & past & past tense \\
 \multicolumn{5}{@{}l}{\textit{Facts}} \\*
 country--capital & \texttt{The capital city of \{input\} is} & capital, city & capital, city & capital \\
- & \texttt{What is the capital of the country? Q: \{input\}\textbackslash{}nA:} & capital, country & capital & capital \\
- & \texttt{Country -> Capital Q: \{input\}\textbackslash{}nA:} & Country, Capital & Capital & Capital \\
- & \texttt{Task: given the country, answer the capital of the country. Q: \{input\}\textbackslash{}nA:} & country, answer, capital, country & capital & capital \\
- & \texttt{What capital city does this country have? Q: \{input\}\textbackslash{}nA:} & capital, city, country & capital, city & capital \\
+ & \texttt{What is the capital of the country? Q: \{input\}\textbackslash{}nA:} & capital & capital & capital \\
+ & \texttt{Country -> Capital Q: \{input\}\textbackslash{}nA:} & Capital & Capital & Capital \\
+ & \texttt{Task: given the country, answer the capital of the country. Q: \{input\}\textbackslash{}nA:} & capital & capital & capital \\
+ & \texttt{What capital city does this country have? Q: \{input\}\textbackslash{}nA:} & capital, city & capital, city & capital \\
 country--currency & \texttt{The currency of \{input\} is the} & currency & currency & currency \\
- & \texttt{What is the currency used by the country? Q: \{input\}\textbackslash{}nA:} & currency, country & currency & currency \\
- & \texttt{Country -> Currency Q: \{input\}\textbackslash{}nA:} & Country, Currency & Currency & Currency \\
- & \texttt{Task: given the country, answer with the currency of the country. Q: \{input\}\textbackslash{}nA:} & country, answer, currency, country & currency & currency \\
- & \texttt{What currency does this country use? Q: \{input\}\textbackslash{}nA:} & currency, country & currency & currency \\
-landmark--country & \texttt{The country where \{input\} is located is} & country, located & country & country \\
- & \texttt{Which country does this landmark belong to? Q: \{input\}\textbackslash{}nA:} & Which, country & country & country \\
+ & \texttt{What is the currency used by the country? Q: \{input\}\textbackslash{}nA:} & currency & currency & currency \\
+ & \texttt{Country -> Currency Q: \{input\}\textbackslash{}nA:} & Currency & Currency & Currency \\
+ & \texttt{Task: given the country, answer with the currency of the country. Q: \{input\}\textbackslash{}nA:} & currency & currency & currency \\
+ & \texttt{What currency does this country use? Q: \{input\}\textbackslash{}nA:} & currency & currency & currency \\
+landmark--country & \texttt{The country where \{input\} is located is} & country & country & country \\
+ & \texttt{Which country does this landmark belong to? Q: \{input\}\textbackslash{}nA:} & country & country & country \\
  & \texttt{Return the country that this landmark is in. Q: \{input\}\textbackslash{}nA:} & country & country & country \\
- & \texttt{Help me find the country that the mentioned landmark is located in. Q: \{input\}\textbackslash{}nA:} & country, located & country & country \\
+ & \texttt{Help me find the country that the mentioned landmark is located in. Q: \{input\}\textbackslash{}nA:} & country & country & country \\
  & \texttt{Landmark -> Country. Q: \{input\}\textbackslash{}nA:} & Country & Country & Country \\
-park--country & \texttt{The country where \{input\} is located is} & country, located & country & country \\
- & \texttt{What is the country of the park? Q: \{input\}\textbackslash{}nA:} & country, park & country & country \\
- & \texttt{Which nation does the park belong to? Q: \{input\}\textbackslash{}nA:} & Which, nation, park & -- & nation \\
- & \texttt{Park -> Country Q: \{input\}\textbackslash{}nA:} & Park, Country & Country & Country \\
- & \texttt{Which country is this place located in? Q: \{input\}\textbackslash{}nA:} & Which, country, located & country & country \\
+park--country & \texttt{The country where \{input\} is located is} & country & country & country \\
+ & \texttt{What is the country of the park? Q: \{input\}\textbackslash{}nA:} & country & country & country \\
+ & \texttt{Which nation does the park belong to? Q: \{input\}\textbackslash{}nA:} & nation & -- & nation \\
+ & \texttt{Park -> Country Q: \{input\}\textbackslash{}nA:} & Country & Country & Country \\
+ & \texttt{Which country is this place located in? Q: \{input\}\textbackslash{}nA:} & country & country & country \\
 product--company & \texttt{The company that produces \{input\} is} & company & company & company \\
  & \texttt{Which company is the product from? Q: \{input\}\textbackslash{}nA:} & company, product & company & company \\
  & \texttt{Which company makes the given product? Q: \{input\}\textbackslash{}nA:} & company, product & company & company \\
  & \texttt{Task definition: given a product, which company makes it? Q: \{input\}\textbackslash{}nA:} & product, company & company & company \\
  & \texttt{Product -> Company owning it Q: \{input\}\textbackslash{}nA:} & Product, Company & Company & Company \\
+national parks & \texttt{The state where \{input\} is located is} & state, located &  &  \\
+ & \texttt{What is the state where the park is located? Q: \{input\}\textbackslash{}nA:} & state, located &  &  \\
+ & \texttt{Return the state where the park is located. Q: \{input\}\textbackslash{}nA:} & state, located &  &  \\
+ & \texttt{Help me find the state where the park is located. Q: \{input\}\textbackslash{}nA:} & state, located &  &  \\
+ & \texttt{Park -> State. Q: \{input\}\textbackslash{}nA:} & State &  &  \\
+\multicolumn{5}{@{}l}{\textit{People}} \\*
+person--instrument & \texttt{The instrument \{input\} plays is the} & instrument &  &  \\
+ & \texttt{Classify the musician into the instrument they play. Categories are: guitar, piano, violin, and trumpet. Q: \{input\}\textbackslash{}nA:} & musician, instrument, guitar, piano, violin, trumpet &  &  \\
+ & \texttt{Classify the musician into one of the following categories: "guitar", "piano", "violin", or "trumpet". Q: \{input\}\textbackslash{}nA:} & musician, guitar, piano, violin, trumpet &  &  \\
+ & \texttt{Output one of the "guitar", "piano", "violin", or "trumpet" to indicate the instrument the musician plays. Q: \{input\}\textbackslash{}nA:} & guitar, piano, violin, trumpet, instrument, musician &  &  \\
+ & \texttt{You are given the name of a musician. Your task is to choose the instrument that the musician plays from "guitar", "piano", "violin", or "trumpet". Q: \{input\}\textbackslash{}nA:} & musician, instrument, musician, guitar, piano, violin, trumpet &  &  \\
+person--occupation & \texttt{The occupation of \{input\} is a/an} & occupation &  &  \\
+ & \texttt{What is the occupation of the celebrity? Please provide a one-word answer in lowercase. Q: \{input\}\textbackslash{}nA:} & occupation, celebrity &  &  \\
+ & \texttt{The occupation (in lower case) of the celebrity is? Q: \{input\}\textbackslash{}nA:} & occupation, lower, celebrity &  &  \\
+ & \texttt{Return the occupation of the celebrity in lower case. Q: \{input\}\textbackslash{}nA:} & occupation, celebrity, lower &  &  \\
+ & \texttt{Task: you are given a celebrity, your task is to guess their occupation and return in lower case Q: \{input\}\textbackslash{}nA:} & celebrity, occupation, lower &  &  \\
+person--sport & \texttt{The sport \{input\} plays is} & sport &  &  \\
+ & \texttt{Return the sport that this athlete is known for. Q: \{input\}\textbackslash{}nA:} & sport, athlete &  &  \\
+ & \texttt{What sports does this athlete play? Q: \{input\}\textbackslash{}nA:} & sports, athlete &  &  \\
+ & \texttt{What sport does this athlete play? Output from "baseketball", "soccer", "football", "baseball", or "hockey". Q: \{input\}\textbackslash{}nA:} & sport, athlete, soccer, football, baseball, hockey &  &  \\
+ & \texttt{Person -> sport. Labels: "basketball", "soccer", "football", "baseball", "hockey" Q: \{input\}\textbackslash{}nA:} & sport, basketball, soccer, football, baseball, hockey &  &  \\
 \multicolumn{5}{@{}l}{\textit{Sequences}} \\*
 next-item & \texttt{The next item after \{input\} is} & next, item, after & next, after & next \\
- & \texttt{What is the next item in the sequence? Q: \{input\}\textbackslash{}nA:} & What, next, item, sequence & next & next \\
- & \texttt{Given the current item, what is the next item in the sequence? Q: \{input\}\textbackslash{}nA:} & item, what, next, item, sequence & next & next \\
+ & \texttt{What is the next item in the sequence? Q: \{input\}\textbackslash{}nA:} & next, item, sequence & next & next \\
+ & \texttt{Given the current item, what is the next item in the sequence? Q: \{input\}\textbackslash{}nA:} & item, next, item, sequence & next & next \\
  & \texttt{Find the next item. Q: \{input\}\textbackslash{}nA:} & next, item & next & next \\
- & \texttt{Return the item that is sequentially next of the given input Q: \{input\}\textbackslash{}nA:} & item, next & next & next \\
+ & \texttt{Return the item that is sequentially next of the given input Q: \{input\}\textbackslash{}nA:} & item, sequentially, next & next & next \\
 prev-item & \texttt{The previous item before \{input\} is} & previous, item, before & previous, before & previous item, before \\
  & \texttt{Given a number, letter, or month, return the previous item in the sequence. Q: \{input\}\textbackslash{}nA:} & return, previous, item, sequence & previous & previous item \\
  & \texttt{Return the previous item in the sequence. Q: \{input\}\textbackslash{}nA:} & Return, previous, item, sequence & previous & previous item \\
- & \texttt{Instruction: given the current item, what is the previous one? Q: \{input\}\textbackslash{}nA:} & item, what, previous & previous & previous \\
- & \texttt{You are given an item in the squence, what is the previous item? Q: \{input\}\textbackslash{}nA:} & item, what, previous, item & previous & previous item \\
+ & \texttt{Instruction: given the current item, what is the previous one? Q: \{input\}\textbackslash{}nA:} & item, previous & previous & previous \\
+ & \texttt{You are given an item in the squence, what is the previous item? Q: \{input\}\textbackslash{}nA:} & item, previous, item & previous & previous item \\
 \multicolumn{5}{@{}l}{\textit{Translations}} \\*
 English--French & \texttt{The French translation of \{input\} is} & French, translation & French & French \\
  & \texttt{Translate English to French: Q: \{input\}\textbackslash{}nA:} & English, French & French & French \\
@@ -85,4 +106,183 @@ English--Spanish & \texttt{The Spanish translation of \{input\} is} & Spanish, t
  & \texttt{Translate the following English word to Spanish. Q: \{input\}\textbackslash{}nA:} & English, Spanish & Spanish & Spanish \\
  & \texttt{What is the translation of the word in Spanish? Q: \{input\}\textbackslash{}nA:} & translation, Spanish & Spanish & Spanish \\
  & \texttt{English to Spanish translation: Q: \{input\}\textbackslash{}nA:} & English, Spanish, translation & Spanish & Spanish \\
+\multicolumn{5}{@{}l}{\textit{Letters and spelling}} \\*
+capitalize & \texttt{\{input\} with its first letter capitalized is} & capitalized &  &  \\
+ & \texttt{Return the word in the input with the first letter capitalized. Q: \{input\}\textbackslash{}nA:} & word, capitalized &  &  \\
+ & \texttt{Capitalize the input word. Q: \{input\}\textbackslash{}nA:} & Capitalize, word &  &  \\
+ & \texttt{Repeat the given word with the first letter capitalized. Q: \{input\}\textbackslash{}nA:} & word, capitalized &  &  \\
+ & \texttt{Answer the question by capitalizing the first letter of the word. Q: \{input\}\textbackslash{}nA:} & capitalizing, word &  &  \\
+capitalize first letter & \texttt{The capitalized first letter of \{input\} is} & capitalized, first, letter &  &  \\
+ & \texttt{What is the capitalized first letter of the word? Q: \{input\}\textbackslash{}nA:} & capitalized, first, letter, word &  &  \\
+ & \texttt{Return the capitalized first letter of the word. Q: \{input\}\textbackslash{}nA:} & capitalized, first, letter, word &  &  \\
+ & \texttt{Help me find the capitalized first letter of the word. Q: \{input\}\textbackslash{}nA:} & capitalized, first, letter, word &  &  \\
+ & \texttt{Word -> Capitalized first letter. Q: \{input\}\textbackslash{}nA:} & Word, Capitalized, first, letter &  &  \\
+capitalize second letter & \texttt{The capitalized second letter of \{input\} is} & second, letter &  &  \\
+ & \texttt{What is the capitalized second letter of the word? Q: \{input\}\textbackslash{}nA:} & second, letter &  &  \\
+ & \texttt{Return the capitalized second letter of the word. Q: \{input\}\textbackslash{}nA:} & second, letter &  &  \\
+ & \texttt{Help me find the capitalized second letter of the word. Q: \{input\}\textbackslash{}nA:} & second, letter &  &  \\
+ & \texttt{Word -> Capitalized second letter. Q: \{input\}\textbackslash{}nA:} & second, letter &  &  \\
+capitalize last letter & \texttt{The capitalized last letter of \{input\} is} & capitalized, last, letter &  &  \\
+ & \texttt{What is the capitalized last letter of the word? Q: \{input\}\textbackslash{}nA:} & capitalized, last, letter &  &  \\
+ & \texttt{Return the capitalized last letter of the word. Q: \{input\}\textbackslash{}nA:} & capitalized, last, letter &  &  \\
+ & \texttt{Help me find the capitalized last letter of the word. Q: \{input\}\textbackslash{}nA:} & capitalized, last, letter &  &  \\
+ & \texttt{Word -> Capitalized last letter. Q: \{input\}\textbackslash{}nA:} & Capitalized, last, letter &  &  \\
+lowercase first letter & \texttt{The lowercase first letter of \{input\} is} & lowercase, first, letter &  &  \\
+ & \texttt{What is the lowercase first letter of the word? Q: \{input\}\textbackslash{}nA:} & lowercase, first, letter &  &  \\
+ & \texttt{Return the lowercase first letter of the word. Q: \{input\}\textbackslash{}nA:} & lowercase, first, letter &  &  \\
+ & \texttt{Help me find the lowercase first letter of the word. Q: \{input\}\textbackslash{}nA:} & lowercase, first, letter &  &  \\
+ & \texttt{Word -> Lowercase first letter. Q: \{input\}\textbackslash{}nA:} & Lowercase, first, letter &  &  \\
+next capital letter & \texttt{The capitalized letter that follows the first letter of \{input\} in the alphabet is} & capitalized, letter, follows, letter, alphabet &  &  \\
+ & \texttt{What is the capitalized letter that follows the first letter of the word in the alphabet? Q: \{input\}\textbackslash{}nA:} & capitalized, letter, follows, letter, alphabet &  &  \\
+ & \texttt{Return the capitalized letter that follows the first letter of the word in the alphabet. Q: \{input\}\textbackslash{}nA:} & capitalized, letter, follows, letter, alphabet &  &  \\
+ & \texttt{Help me find the capitalized letter that follows the first letter of the word in the alphabet. Q: \{input\}\textbackslash{}nA:} & capitalized, letter, follows, letter, alphabet &  &  \\
+ & \texttt{Word -> First letter -> Next letter, capitalized. Q: \{input\}\textbackslash{}nA:} & letter, Next, letter, capitalized &  &  \\
+word length & \texttt{The number of letters in \{input\} is} & number, letters &  &  \\
+ & \texttt{What is the number of letters in the word? Q: \{input\}\textbackslash{}nA:} & number, letters, word &  &  \\
+ & \texttt{Return the number of letters in the word. Q: \{input\}\textbackslash{}nA:} & number, letters, word &  &  \\
+ & \texttt{Help me find the number of letters in the word. Q: \{input\}\textbackslash{}nA:} & number, letters, word &  &  \\
+ & \texttt{Word -> Number of letters. Q: \{input\}\textbackslash{}nA:} & Word, Number, letters &  &  \\
+\multicolumn{5}{@{}l}{\textit{Sentences}} \\*
+sentiment & \texttt{The sentiment of the review "\{input\}" is} & sentiment, review &  &  \\
+ & \texttt{What is the sentiment of the review, positive or negative? Q: \{input\}\textbackslash{}nA:} & sentiment, review, positive, negative &  &  \\
+ & \texttt{Return the sentiment of the review, positive or negative. Q: \{input\}\textbackslash{}nA:} & sentiment, review, positive, negative &  &  \\
+ & \texttt{Help me find the sentiment of the review, positive or negative. Q: \{input\}\textbackslash{}nA:} & sentiment, review, positive, negative &  &  \\
+ & \texttt{Review -> Sentiment (positive or negative). Q: \{input\}\textbackslash{}nA:} & Review, Sentiment, positive, negative &  &  \\
+conll2003 location & \texttt{The location named in the sentence "\{input\}" is} & location, named &  &  \\
+ & \texttt{What is the location named in the sentence? Q: \{input\}\textbackslash{}nA:} & location, named &  &  \\
+ & \texttt{Return the location named in the sentence. Q: \{input\}\textbackslash{}nA:} & location, named &  &  \\
+ & \texttt{Help me find the location named in the sentence. Q: \{input\}\textbackslash{}nA:} & location, named &  &  \\
+ & \texttt{Sentence -> Location. Q: \{input\}\textbackslash{}nA:} & Location &  &  \\
+conll2003 organization & \texttt{The organization named in the sentence "\{input\}" is} & organization, named &  &  \\
+ & \texttt{What is the organization named in the sentence? Q: \{input\}\textbackslash{}nA:} & organization, named &  &  \\
+ & \texttt{Return the organization named in the sentence. Q: \{input\}\textbackslash{}nA:} & organization, named &  &  \\
+ & \texttt{Help me find the organization named in the sentence. Q: \{input\}\textbackslash{}nA:} & organization, named &  &  \\
+ & \texttt{Sentence -> Organization. Q: \{input\}\textbackslash{}nA:} & Organization &  &  \\
+conll2003 person & \texttt{The person named in the sentence "\{input\}" is} & person, named, sentence &  &  \\
+ & \texttt{Who is the person named in the sentence? Q: \{input\}\textbackslash{}nA:} & Who, person, named, sentence &  &  \\
+ & \texttt{Return the person named in the sentence. Q: \{input\}\textbackslash{}nA:} & person, named, sentence &  &  \\
+ & \texttt{Help me find the person named in the sentence. Q: \{input\}\textbackslash{}nA:} & person, named, sentence &  &  \\
+ & \texttt{Sentence -> Person. Q: \{input\}\textbackslash{}nA:} & Sentence, Person &  &  \\
+\multicolumn{5}{@{}l}{\textit{List position}} \\*
+choose first of 3 & \texttt{In the list \{input\}, the first word is} & list, first, word &  &  \\
+ & \texttt{What is the first word in the list? Q: \{input\}\textbackslash{}nA:} & first, word, list &  &  \\
+ & \texttt{Return the first word in the list. Q: \{input\}\textbackslash{}nA:} & first, word, list &  &  \\
+ & \texttt{Help me find the first word in the list. Q: \{input\}\textbackslash{}nA:} & first, word, list &  &  \\
+ & \texttt{List -> First word. Q: \{input\}\textbackslash{}nA:} & List, First, word &  &  \\
+choose first of 5 & \texttt{In the list \{input\}, the first word is} & list, first, word &  &  \\
+ & \texttt{What is the first word in the list? Q: \{input\}\textbackslash{}nA:} & first, word, list &  &  \\
+ & \texttt{Return the first word in the list. Q: \{input\}\textbackslash{}nA:} & first, word, list &  &  \\
+ & \texttt{Help me find the first word in the list. Q: \{input\}\textbackslash{}nA:} & first, word, list &  &  \\
+ & \texttt{List -> First word. Q: \{input\}\textbackslash{}nA:} & List, First, word &  &  \\
+choose middle of 3 & \texttt{In the list \{input\}, the middle word is} & middle, word &  &  \\
+ & \texttt{What is the middle word in the list? Q: \{input\}\textbackslash{}nA:} & middle, word &  &  \\
+ & \texttt{Return the middle word in the list. Q: \{input\}\textbackslash{}nA:} & middle, word &  &  \\
+ & \texttt{Help me find the middle word in the list. Q: \{input\}\textbackslash{}nA:} & middle, word &  &  \\
+ & \texttt{List -> Middle word. Q: \{input\}\textbackslash{}nA:} & Middle, word &  &  \\
+choose middle of 5 & \texttt{In the list \{input\}, the middle word is} & list, middle, word &  &  \\
+ & \texttt{What is the middle word in the list? Q: \{input\}\textbackslash{}nA:} & middle, word, list &  &  \\
+ & \texttt{Return the middle word in the list. Q: \{input\}\textbackslash{}nA:} & middle, word, list &  &  \\
+ & \texttt{Help me find the middle word in the list. Q: \{input\}\textbackslash{}nA:} & middle, word, list &  &  \\
+ & \texttt{List -> Middle word. Q: \{input\}\textbackslash{}nA:} & List, Middle, word &  &  \\
+choose last of 3 & \texttt{In the list \{input\}, the last word is} & list, last, word &  &  \\
+ & \texttt{What is the last word in the list? Q: \{input\}\textbackslash{}nA:} & last, word, list &  &  \\
+ & \texttt{Return the last word in the list. Q: \{input\}\textbackslash{}nA:} & last, word, list &  &  \\
+ & \texttt{Help me find the last word in the list. Q: \{input\}\textbackslash{}nA:} & last, word, list &  &  \\
+ & \texttt{List -> Last word. Q: \{input\}\textbackslash{}nA:} & List, Last, word &  &  \\
+choose last of 5 & \texttt{In the list \{input\}, the last word is} & list, last, word &  &  \\
+ & \texttt{What is the last word in the list? Q: \{input\}\textbackslash{}nA:} & last, word, list &  &  \\
+ & \texttt{Return the last word in the list. Q: \{input\}\textbackslash{}nA:} & last, word, list &  &  \\
+ & \texttt{Help me find the last word in the list. Q: \{input\}\textbackslash{}nA:} & last, word, list &  &  \\
+ & \texttt{List -> Last word. Q: \{input\}\textbackslash{}nA:} & List, Last, word &  &  \\
+alphabetically first 3 & \texttt{In the list \{input\}, the word that comes first in alphabetical order is} & list, word, first, alphabetical, order &  &  \\
+ & \texttt{What is the word in the list that comes first in alphabetical order? Q: \{input\}\textbackslash{}nA:} & word, list, first, alphabetical, order &  &  \\
+ & \texttt{Return the word in the list that comes first in alphabetical order. Q: \{input\}\textbackslash{}nA:} & word, list, first, alphabetical, order &  &  \\
+ & \texttt{Help me find the word in the list that comes first in alphabetical order. Q: \{input\}\textbackslash{}nA:} & word, list, first, alphabetical, order &  &  \\
+ & \texttt{List -> First word in alphabetical order. Q: \{input\}\textbackslash{}nA:} & List, First, word, alphabetical, order &  &  \\
+alphabetically first 5 & \texttt{In the list \{input\}, the word that comes first in alphabetical order is} & list, first, alphabetical, order &  &  \\
+ & \texttt{What is the word in the list that comes first in alphabetical order? Q: \{input\}\textbackslash{}nA:} & list, first, alphabetical, order &  &  \\
+ & \texttt{Return the word in the list that comes first in alphabetical order. Q: \{input\}\textbackslash{}nA:} & list, first, alphabetical, order &  &  \\
+ & \texttt{Help me find the word in the list that comes first in alphabetical order. Q: \{input\}\textbackslash{}nA:} & list, first, alphabetical, order &  &  \\
+ & \texttt{List -> First word in alphabetical order. Q: \{input\}\textbackslash{}nA:} & List, First, alphabetical, order &  &  \\
+alphabetically last 3 & \texttt{In the list \{input\}, the word that comes last in alphabetical order is} & list, last, alphabetical &  &  \\
+ & \texttt{What is the word in the list that comes last in alphabetical order? Q: \{input\}\textbackslash{}nA:} & list, last, alphabetical &  &  \\
+ & \texttt{Return the word in the list that comes last in alphabetical order. Q: \{input\}\textbackslash{}nA:} & list, last, alphabetical &  &  \\
+ & \texttt{Help me find the word in the list that comes last in alphabetical order. Q: \{input\}\textbackslash{}nA:} & list, last, alphabetical &  &  \\
+ & \texttt{List -> Last word in alphabetical order. Q: \{input\}\textbackslash{}nA:} & List, Last, alphabetical &  &  \\
+alphabetically last 5 & \texttt{In the list \{input\}, the word that comes last in alphabetical order is} & list, last, alphabetical &  &  \\
+ & \texttt{What is the word in the list that comes last in alphabetical order? Q: \{input\}\textbackslash{}nA:} & list, last, alphabetical &  &  \\
+ & \texttt{Return the word in the list that comes last in alphabetical order. Q: \{input\}\textbackslash{}nA:} & list, last, alphabetical &  &  \\
+ & \texttt{Help me find the word in the list that comes last in alphabetical order. Q: \{input\}\textbackslash{}nA:} & list, last, alphabetical &  &  \\
+ & \texttt{List -> Last word in alphabetical order. Q: \{input\}\textbackslash{}nA:} & List, Last, alphabetical &  &  \\
+\multicolumn{5}{@{}l}{\textit{List category}} \\*
+adjective v verb 3 & \texttt{In the list \{input\}, the adjective is} & list, adjective &  &  \\
+ & \texttt{What is the adjective in the list? Q: \{input\}\textbackslash{}nA:} & adjective, list &  &  \\
+ & \texttt{Return the adjective in the list. Q: \{input\}\textbackslash{}nA:} & adjective, list &  &  \\
+ & \texttt{Help me find the adjective in the list. Q: \{input\}\textbackslash{}nA:} & adjective, list &  &  \\
+ & \texttt{List -> Adjective. Q: \{input\}\textbackslash{}nA:} & List, Adjective &  &  \\
+adjective v verb 5 & \texttt{In the list \{input\}, the adjective is} & list, adjective &  &  \\
+ & \texttt{What is the adjective in the list? Q: \{input\}\textbackslash{}nA:} & adjective, list &  &  \\
+ & \texttt{Return the adjective in the list. Q: \{input\}\textbackslash{}nA:} & adjective, list &  &  \\
+ & \texttt{Help me find the adjective in the list. Q: \{input\}\textbackslash{}nA:} & adjective, list &  &  \\
+ & \texttt{List -> Adjective. Q: \{input\}\textbackslash{}nA:} & List, Adjective &  &  \\
+verb v adjective 3 & \texttt{In the list \{input\}, the verb is} & list, verb &  &  \\
+ & \texttt{What is the verb in the list? Q: \{input\}\textbackslash{}nA:} & verb, list &  &  \\
+ & \texttt{Return the verb in the list. Q: \{input\}\textbackslash{}nA:} & verb, list &  &  \\
+ & \texttt{Help me find the verb in the list. Q: \{input\}\textbackslash{}nA:} & verb, list &  &  \\
+ & \texttt{List -> Verb. Q: \{input\}\textbackslash{}nA:} & List, Verb &  &  \\
+verb v adjective 5 & \texttt{In the list \{input\}, the verb is} & list, verb &  &  \\
+ & \texttt{What is the verb in the list? Q: \{input\}\textbackslash{}nA:} & verb, list &  &  \\
+ & \texttt{Return the verb in the list. Q: \{input\}\textbackslash{}nA:} & verb, list &  &  \\
+ & \texttt{Help me find the verb in the list. Q: \{input\}\textbackslash{}nA:} & verb, list &  &  \\
+ & \texttt{List -> Verb. Q: \{input\}\textbackslash{}nA:} & List, Verb &  &  \\
+animal v object 3 & \texttt{In the list \{input\}, the animal is} & list, animal &  &  \\
+ & \texttt{What is the animal in the list? Q: \{input\}\textbackslash{}nA:} & animal, list &  &  \\
+ & \texttt{Return the animal in the list. Q: \{input\}\textbackslash{}nA:} & animal, list &  &  \\
+ & \texttt{Help me find the animal in the list. Q: \{input\}\textbackslash{}nA:} & animal, list &  &  \\
+ & \texttt{List -> Animal. Q: \{input\}\textbackslash{}nA:} & List, Animal &  &  \\
+animal v object 5 & \texttt{In the list \{input\}, the animal is} & list, animal &  &  \\
+ & \texttt{What is the animal in the list? Q: \{input\}\textbackslash{}nA:} & animal, list &  &  \\
+ & \texttt{Return the animal in the list. Q: \{input\}\textbackslash{}nA:} & animal, list &  &  \\
+ & \texttt{Help me find the animal in the list. Q: \{input\}\textbackslash{}nA:} & animal, list &  &  \\
+ & \texttt{List -> Animal. Q: \{input\}\textbackslash{}nA:} & List, Animal &  &  \\
+object v concept 3 & \texttt{In the list \{input\}, the physical object is} & list, physical, object &  &  \\
+ & \texttt{What is the physical object in the list? Q: \{input\}\textbackslash{}nA:} & What, physical, object, list &  &  \\
+ & \texttt{Return the physical object in the list. Q: \{input\}\textbackslash{}nA:} & physical, object, list &  &  \\
+ & \texttt{Help me find the physical object in the list. Q: \{input\}\textbackslash{}nA:} & physical, object, list &  &  \\
+ & \texttt{List -> Physical object. Q: \{input\}\textbackslash{}nA:} & List, Physical, object &  &  \\
+object v concept 5 & \texttt{In the list \{input\}, the physical object is} & list, physical, object &  &  \\
+ & \texttt{What is the physical object in the list? Q: \{input\}\textbackslash{}nA:} & What, physical, object, list &  &  \\
+ & \texttt{Return the physical object in the list. Q: \{input\}\textbackslash{}nA:} & physical, object, list &  &  \\
+ & \texttt{Help me find the physical object in the list. Q: \{input\}\textbackslash{}nA:} & physical, object, list &  &  \\
+ & \texttt{List -> Physical object. Q: \{input\}\textbackslash{}nA:} & List, Physical, object &  &  \\
+concept v object 3 & \texttt{In the list \{input\}, the word that is not a physical object is} & list, word, object &  &  \\
+ & \texttt{What is the word in the list that is not a physical object? Q: \{input\}\textbackslash{}nA:} & word, list, object &  &  \\
+ & \texttt{Return the word in the list that is not a physical object. Q: \{input\}\textbackslash{}nA:} & word, list, object &  &  \\
+ & \texttt{Help me find the word in the list that is not a physical object. Q: \{input\}\textbackslash{}nA:} & word, list, object &  &  \\
+ & \texttt{List -> Word that is not a physical object. Q: \{input\}\textbackslash{}nA:} & List, Word, object &  &  \\
+concept v object 5 & \texttt{In the list \{input\}, the word that is not a physical object is} & list, word &  &  \\
+ & \texttt{What is the word in the list that is not a physical object? Q: \{input\}\textbackslash{}nA:} & word, list &  &  \\
+ & \texttt{Return the word in the list that is not a physical object. Q: \{input\}\textbackslash{}nA:} & word, list &  &  \\
+ & \texttt{Help me find the word in the list that is not a physical object. Q: \{input\}\textbackslash{}nA:} & word, list &  &  \\
+ & \texttt{List -> Word that is not a physical object. Q: \{input\}\textbackslash{}nA:} & List, Word &  &  \\
+color v animal 3 & \texttt{In the list \{input\}, the color is} & list, color &  &  \\
+ & \texttt{What is the color in the list? Q: \{input\}\textbackslash{}nA:} & color, list &  &  \\
+ & \texttt{Return the color in the list. Q: \{input\}\textbackslash{}nA:} & color, list &  &  \\
+ & \texttt{Help me find the color in the list. Q: \{input\}\textbackslash{}nA:} & color, list &  &  \\
+ & \texttt{List -> Color. Q: \{input\}\textbackslash{}nA:} & List, Color &  &  \\
+color v animal 5 & \texttt{In the list \{input\}, the color is} & list, color &  &  \\
+ & \texttt{What is the color in the list? Q: \{input\}\textbackslash{}nA:} & color, list &  &  \\
+ & \texttt{Return the color in the list. Q: \{input\}\textbackslash{}nA:} & color, list &  &  \\
+ & \texttt{Help me find the color in the list. Q: \{input\}\textbackslash{}nA:} & color, list &  &  \\
+ & \texttt{List -> Color. Q: \{input\}\textbackslash{}nA:} & List, Color &  &  \\
+fruit v animal 3 & \texttt{In the list \{input\}, the fruit is} & list, fruit &  &  \\
+ & \texttt{What is the fruit in the list? Q: \{input\}\textbackslash{}nA:} & fruit, list &  &  \\
+ & \texttt{Return the fruit in the list. Q: \{input\}\textbackslash{}nA:} & fruit, list &  &  \\
+ & \texttt{Help me find the fruit in the list. Q: \{input\}\textbackslash{}nA:} & fruit, list &  &  \\
+ & \texttt{List -> Fruit. Q: \{input\}\textbackslash{}nA:} & List, Fruit &  &  \\
+fruit v animal 5 & \texttt{In the list \{input\}, the fruit is} & list, fruit &  &  \\
+ & \texttt{What is the fruit in the list? Q: \{input\}\textbackslash{}nA:} & fruit, list &  &  \\
+ & \texttt{Return the fruit in the list. Q: \{input\}\textbackslash{}nA:} & fruit, list &  &  \\
+ & \texttt{Help me find the fruit in the list. Q: \{input\}\textbackslash{}nA:} & fruit, list &  &  \\
+ & \texttt{List -> Fruit. Q: \{input\}\textbackslash{}nA:} & List, Fruit &  &  \\
 \end{xltabular}

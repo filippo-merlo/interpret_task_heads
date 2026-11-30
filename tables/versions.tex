@@ -1,0 +1,29 @@
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{20 heads} & \multicolumn{3}{c}{40 heads} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Task & Unpatched & TF-IDF & Yang & Pham & TF-IDF & Yang & Pham \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Word relations}} \\
+antonym & 0.00 & 0.56 & 0.55 & 0.55 & 0.62 & 0.61 & 0.61 \\
+synonym & 0.03 & 0.34 & 0.34 & 0.34 & 0.61 & 0.60 & 0.60 \\
+\multicolumn{8}{@{}l}{\textit{Morphology}} \\
+singular--plural & 0.00 & 0.80 & 0.71 & 0.71 & 0.90 & 0.89 & 0.89 \\
+present--past & 0.00 & 0.39 & 0.29 & 0.32 & 0.56 & 0.42 & 0.83 \\
+\multicolumn{8}{@{}l}{\textit{Facts}} \\
+country--capital & 0.00 & 0.99 & 0.99 & 0.98 & 0.98 & 0.98 & 0.98 \\
+country--currency & 0.00 & 0.52 & 0.52 & 0.52 & 0.69 & 0.69 & 0.69 \\
+landmark--country & 0.00 & 0.93 & 0.93 & 0.93 & 0.95 & 0.95 & 0.95 \\
+park--country & 0.00 & 0.75 & 0.67 & 0.75 & 0.88 & 0.85 & 0.88 \\
+product--company & 0.04 & 0.88 & 0.88 & 0.88 & 0.91 & 0.91 & 0.91 \\
+\multicolumn{8}{@{}l}{\textit{Sequences}} \\
+next-item & 0.00 & 0.03 & 0.10 & 0.02 & 0.17 & 0.16 & 0.11 \\
+prev-item & 0.00 & 0.06 & 0.09 & 0.09 & 0.22 & 0.29 & 0.19 \\
+\multicolumn{8}{@{}l}{\textit{Translations}} \\
+English--French & 0.00 & 0.35 & 0.30 & 0.30 & 0.69 & 0.64 & 0.64 \\
+English--German & 0.00 & 0.36 & 0.37 & 0.37 & 0.69 & 0.62 & 0.62 \\
+English--Spanish & 0.00 & 0.57 & 0.50 & 0.50 & 0.80 & 0.78 & 0.78 \\
+\midrule
+Mean & 0.01 & 0.54 & 0.52 & 0.52 & 0.69 & 0.67 & 0.69 \\
+\bottomrule
+\end{tabular}
