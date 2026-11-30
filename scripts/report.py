@@ -3,11 +3,8 @@ the stage it reports; tasks are grouped by type (``tasks.TYPES``).
 
 - ``results/accuracy.csv``: per task, version and size, the patched accuracy averaged over the template
   means, with the unpatched accuracy of the same items;
-- ``tables/versions.tex``: that table for the tasks that have every version (only ``tfidf`` covers every
-  task), with the mean over them;
 - ``tables/patching.tex``: the ``tfidf`` sets of every patched task, grouped by type, with the mean (a long
   table that breaks across pages, with its caption);
-- ``tables/overlap.tex``: heads that two versions' sets share, mean over the tasks that have every version;
 - ``tables/behaviour.tex``: unpatched accuracy of the simple tasks under every wording, on all items (a long
   table, with its caption);
 - ``tables/task_words.tex``: the task words of every template and version (``materials/task_words.json``).
@@ -18,14 +15,13 @@ the stage it reports; tasks are grouped by type (``tasks.TYPES``).
 from __future__ import annotations
 
 import csv
-import itertools
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ith import RESULTS, ROOT, behaviour, tasks  # noqa: E402
-from ith.identify import HEADS, SIZES, head_sets  # noqa: E402
+from ith.identify import HEADS, SIZES  # noqa: E402
 from ith.patch import PATCHING  # noqa: E402
 
 TABLES = ROOT / "tables"
@@ -90,26 +86,6 @@ def write_accuracy(acc: dict) -> None:
                     writer.writerow([task, version, n, f"{acc[(task, version, n)]:.4f}", f"{acc[(task, '', 0)]:.4f}"])
 
 
-def table_versions(acc: dict) -> str:
-    """Every version at every size, on the tasks that have every version."""
-    cols = [(n, v) for n in SIZES for v in tasks.VERSIONS]
-    head = (" & & " + " & ".join(f"\\multicolumn{{{len(tasks.VERSIONS)}}}{{c}}{{{n} heads}}" for n in SIZES)
-            + " \\\\\n"
-            + "".join(f"\\cmidrule(lr){{{3 + i * len(tasks.VERSIONS)}-{2 + (i + 1) * len(tasks.VERSIONS)}}}"
-                      for i in range(len(SIZES)))
-            + "\nTask & Unpatched & " + " & ".join(VERSION_NAMES[v] for _, v in cols) + " \\\\\n\\midrule\n")
-    body = ""
-    for group, members in groups(FULL).items():
-        body += f"\\multicolumn{{{2 + len(cols)}}}{{@{{}}l}}{{\\textit{{{group}}}}} \\\\\n"
-        for task in members:
-            body += f"{name(task)} & {acc[(task, '', 0)]:.2f} & " + " & ".join(
-                f"{acc[(task, v, n)]:.2f}" for n, v in cols) + " \\\\\n"
-    keys = [("", 0), *[(v, n) for n, v in cols]]
-    body += "\\midrule\nMean & " + " & ".join(f"{sum(acc[(t, *k)] for t in FULL) / len(FULL):.2f}" for k in keys) + " \\\\\n"
-    return (f"\\begin{{tabular}}{{@{{}}l{'c' * (1 + len(cols))}@{{}}}}\n\\toprule\n{head}{body}"
-            "\\bottomrule\n\\end{tabular}\n")
-
-
 def table_patching(acc: dict) -> str:
     """The tfidf sets of every patched task, as a long table."""
     head = "Task & Unpatched & " + " & ".join(f"{n} heads" for n in SIZES) + " \\\\\n\\midrule\n"
@@ -127,21 +103,6 @@ def table_patching(acc: dict) -> str:
     return (f"\\begin{{longtable}}{{@{{}}l{'c' * (1 + len(SIZES))}@{{}}}}\n"
             f"\\caption{{{caption}}}\\label{{tab:patching}}\\\\\n\\toprule\n{head}\\endfirsthead\n"
             f"\\toprule\n{head}\\endhead\n\\bottomrule\n\\endfoot\n{body}\\end{{longtable}}\n")
-
-
-def table_overlap() -> str:
-    full = [t for t in IDENTIFIED if tasks.versions(t) == tasks.VERSIONS]
-    sets = {t: head_sets(t) for t in full}
-    pairs = list(itertools.combinations(tasks.VERSIONS, 2))
-    head = ("Heads & " + " & ".join(f"{VERSION_NAMES[a]} and {VERSION_NAMES[b]}" for a, b in pairs)
-            + " \\\\\n\\midrule\n")
-    body = ""
-    for n in SIZES:
-        means = [sum(len(set(sets[t][a][str(n)]) & set(sets[t][b][str(n)])) for t in full) / len(full)
-                 for a, b in pairs]
-        body += f"{n} & " + " & ".join(f"{m:.1f}" for m in means) + " \\\\\n"
-    return (f"\\begin{{tabular}}{{@{{}}r{'c' * len(pairs)}@{{}}}}\n\\toprule\n{head}{body}"
-            "\\bottomrule\n\\end{tabular}\n")
 
 
 def table_behaviour() -> str:
@@ -192,9 +153,7 @@ def main() -> None:
     acc = accuracy()
     write_accuracy(acc)
     TABLES.mkdir(exist_ok=True)
-    (TABLES / "versions.tex").write_text(table_versions(acc))
     (TABLES / "patching.tex").write_text(table_patching(acc))
-    (TABLES / "overlap.tex").write_text(table_overlap())
     (TABLES / "behaviour.tex").write_text(table_behaviour())
     (TABLES / "task_words.tex").write_text(table_task_words())
     print(f"{len(PATCHED)} of {len(tasks.TASKS)} tasks patched, {len(IDENTIFIED)} identified, "
