@@ -19,7 +19,9 @@ exactly (same input and output) is never patched (``copies_of_a``).
 
 Task words (``materials/task_words.json``): for each version and task, the five templates with the task
 words in brackets. A prompt token is a task word when it overlaps a bracketed span; the query and BOS
-never are. Not every task has task words yet (``has_task_words``).
+never are. ``tfidf`` covers every simple task with identification prompts (``scripts/task_words.py``, the
+method of ``tfidf_words.tex``); ``yang`` and ``pham`` cover the first 14 tasks only (``versions``). A task
+without any is not identified yet (``has_task_words``).
 """
 
 from __future__ import annotations
@@ -127,10 +129,15 @@ def task_word_spans(version: str, task: str, template: str) -> tuple[str, tuple[
     return text, tuple(spans)
 
 
-def has_task_words(task: str) -> bool:
-    """Whether every version gives task words for ``task``."""
+def versions(task: str) -> tuple[str, ...]:
+    """The versions that give task words for ``task``, in ``VERSIONS`` order."""
     marked = json.loads((MATERIALS / "task_words.json").read_text())
-    return all(task in marked[v] for v in VERSIONS)
+    return tuple(v for v in VERSIONS if task in marked.get(v, {}))
+
+
+def has_task_words(task: str) -> bool:
+    """Whether some version gives task words for ``task``."""
+    return bool(versions(task))
 
 
 def task_word_mask(version: str, task: str, template: str, query: str, offsets: list[tuple[int, int]]) -> np.ndarray:

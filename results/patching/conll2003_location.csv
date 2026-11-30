@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+conll2003_location,,0,,0,90,0.03333333333333333
+conll2003_location,tfidf,20,inst0,100,90,0.35555555555555557
+conll2003_location,tfidf,20,inst1,100,90,0.4777777777777778
+conll2003_location,tfidf,20,inst2,100,90,0.3888888888888889
+conll2003_location,tfidf,20,inst3,100,90,0.35555555555555557
+conll2003_location,tfidf,20,inst4,100,90,0.24444444444444444
+conll2003_location,tfidf,40,inst0,100,90,0.6333333333333333
+conll2003_location,tfidf,40,inst1,100,90,0.6
+conll2003_location,tfidf,40,inst2,100,90,0.5111111111111111
+conll2003_location,tfidf,40,inst3,100,90,0.43333333333333335
+conll2003_location,tfidf,40,inst4,100,90,0.3

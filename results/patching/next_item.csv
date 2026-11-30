@@ -5,10 +5,10 @@ next_item,tfidf,20,inst1,27,58,0.0
 next_item,tfidf,20,inst2,58,58,0.017241379310344827
 next_item,tfidf,20,inst3,49,58,0.0
 next_item,tfidf,20,inst4,18,58,0.0
-next_item,tfidf,40,inst0,72,58,0.7068965517241379
+next_item,tfidf,40,inst0,72,58,0.6896551724137931
 next_item,tfidf,40,inst1,27,58,0.0
-next_item,tfidf,40,inst2,58,58,0.08620689655172414
-next_item,tfidf,40,inst3,49,58,0.034482758620689655
+next_item,tfidf,40,inst2,58,58,0.10344827586206896
+next_item,tfidf,40,inst3,49,58,0.05172413793103448
 next_item,tfidf,40,inst4,18,58,0.0
 next_item,yang,20,inst0,72,58,0.4827586206896552
 next_item,yang,20,inst1,27,58,0.0

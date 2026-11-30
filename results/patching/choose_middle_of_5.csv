@@ -1,0 +1,8 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+choose_middle_of_5,,0,,0,100,0.01
+choose_middle_of_5,tfidf,20,inst0,100,100,0.43
+choose_middle_of_5,tfidf,20,inst2,13,100,0.18
+choose_middle_of_5,tfidf,20,inst4,100,100,0.35
+choose_middle_of_5,tfidf,40,inst0,100,100,0.5
+choose_middle_of_5,tfidf,40,inst2,13,100,0.28
+choose_middle_of_5,tfidf,40,inst4,100,100,0.49

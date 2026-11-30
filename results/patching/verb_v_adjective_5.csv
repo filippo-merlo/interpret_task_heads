@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+verb_v_adjective_5,,0,,0,100,0.0
+verb_v_adjective_5,tfidf,20,inst0,75,100,0.28
+verb_v_adjective_5,tfidf,20,inst1,100,100,0.32
+verb_v_adjective_5,tfidf,20,inst2,100,100,0.03
+verb_v_adjective_5,tfidf,20,inst3,100,100,0.25
+verb_v_adjective_5,tfidf,20,inst4,65,100,0.0
+verb_v_adjective_5,tfidf,40,inst0,75,100,0.42
+verb_v_adjective_5,tfidf,40,inst1,100,100,0.31
+verb_v_adjective_5,tfidf,40,inst2,100,100,0.05
+verb_v_adjective_5,tfidf,40,inst3,100,100,0.11
+verb_v_adjective_5,tfidf,40,inst4,65,100,0.02

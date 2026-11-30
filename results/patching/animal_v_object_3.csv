@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+animal_v_object_3,,0,,0,100,0.04
+animal_v_object_3,tfidf,20,inst0,100,100,0.12
+animal_v_object_3,tfidf,20,inst1,100,100,0.02
+animal_v_object_3,tfidf,20,inst2,100,100,0.06
+animal_v_object_3,tfidf,20,inst3,100,100,0.0
+animal_v_object_3,tfidf,20,inst4,100,100,0.02
+animal_v_object_3,tfidf,40,inst0,100,100,0.39
+animal_v_object_3,tfidf,40,inst1,100,100,0.36
+animal_v_object_3,tfidf,40,inst2,100,100,0.74
+animal_v_object_3,tfidf,40,inst3,100,100,0.5
+animal_v_object_3,tfidf,40,inst4,100,100,0.09

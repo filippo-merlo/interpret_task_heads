@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+choose_first_of_5,,0,,0,100,0.0
+choose_first_of_5,tfidf,20,inst0,100,100,0.89
+choose_first_of_5,tfidf,20,inst1,100,100,0.32
+choose_first_of_5,tfidf,20,inst2,100,100,0.41
+choose_first_of_5,tfidf,20,inst3,100,100,0.21
+choose_first_of_5,tfidf,20,inst4,36,100,0.05
+choose_first_of_5,tfidf,40,inst0,100,100,0.94
+choose_first_of_5,tfidf,40,inst1,100,100,0.53
+choose_first_of_5,tfidf,40,inst2,100,100,0.54
+choose_first_of_5,tfidf,40,inst3,100,100,0.43
+choose_first_of_5,tfidf,40,inst4,36,100,0.26

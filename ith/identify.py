@@ -6,7 +6,7 @@ Identification pool: the task's half A under the five templates; a template with
 
 For every pool prompt, one forward and one AttnLRP backward pass from the logit of the first token of the
 answer gives the relevance ``R_j`` of the last position's attention to each position ``j``, for every head
-(``ith.lrp``); the rows are kept in ``data/relevance/<task>.npz``. For each version of the task words,
+(``ith.lrp``); the rows are kept in ``data/relevance/<task>.npz``. For each version of the task words that the task has,
 a head's score is ``sum over task-word positions of max(R_j, 0)``, averaged over the pool prompts that
 hold a task word. The set of size ``N`` is the ``N`` best-scoring heads, ties to the lower layer, then head.
 
@@ -97,7 +97,7 @@ def run(lm, task: str) -> None:
                     "per_template": {w: int((rel["templates"] == w).sum()) for w in tasks.TEMPLATES},
                     "target_top1": float((rel["rank"] == 1).mean())},
            "versions": {}}
-    for version in tasks.VERSIONS:
+    for version in tasks.versions(task):
         score, count = scores(lm, task, version, rel)
         order = np.argsort(-score, kind="stable")  # ties: lower index = lower layer, then head
         out["versions"][version] = {

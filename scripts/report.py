@@ -3,8 +3,9 @@ the stage it reports; tasks are grouped by type (``tasks.TYPES``).
 
 - ``results/accuracy.csv``: per task, version and size, the patched accuracy averaged over the template
   means, with the unpatched accuracy of the same items;
-- ``tables/patching.tex``: that table, tasks grouped by type, with the mean over tasks;
-- ``tables/overlap.tex``: heads that two versions' sets share, mean over tasks;
+- ``tables/patching.tex``: that table, tasks grouped by type, with the mean over all tasks and, when some
+  tasks lack a version (only ``tfidf`` covers every task), the mean over the tasks that have every version;
+- ``tables/overlap.tex``: heads that two versions' sets share, mean over the tasks that have every version;
 - ``tables/behaviour.tex``: unpatched accuracy under every wording, on all items;
 - ``tables/task_words.tex``: the task words of every template and version (``materials/task_words.json``).
 
@@ -59,6 +60,9 @@ def tex(s: str) -> str:
         .replace("}", "\\}").replace("#", "\\#").replace("'", "\\textquotesingle{}").replace("\n", "\\textbackslash{}n")
 
 
+FULL = [t for t in PATCHED if tasks.versions(t) == tasks.VERSIONS]  # tasks with every version
+
+
 def accuracy() -> dict:
     """(task, version, size) -> patched accuracy, mean over template means; (task, '', 0) -> unpatched."""
     out = {}
@@ -66,7 +70,7 @@ def accuracy() -> dict:
         with (PATCHING / f"{task}.csv").open() as f:
             rows = list(csv.DictReader(f))
         out[(task, "", 0)] = float(rows[0]["accuracy"])
-        for version in tasks.VERSIONS:
+        for version in tasks.versions(task):
             for n in SIZES:
                 acc = [float(r["accuracy"]) for r in rows if r["version"] == version and int(r["n_heads"]) == n]
                 out[(task, version, n)] = sum(acc) / len(acc)
@@ -78,7 +82,7 @@ def write_accuracy(acc: dict) -> None:
         writer = csv.writer(f)
         writer.writerow(["task", "version", "n_heads", "accuracy", "unpatched"])
         for task in PATCHED:
-            for version in tasks.VERSIONS:
+            for version in tasks.versions(task):
                 for n in SIZES:
                     writer.writerow([task, version, n, f"{acc[(task, version, n)]:.4f}", f"{acc[(task, '', 0)]:.4f}"])
 
@@ -95,23 +99,28 @@ def table_patching(acc: dict) -> str:
         body += f"\\multicolumn{{{2 + len(cols)}}}{{@{{}}l}}{{\\textit{{{group}}}}} \\\\\n"
         for task in members:
             body += f"{name(task)} & {acc[(task, '', 0)]:.2f} & " + " & ".join(
-                f"{acc[(task, v, n)]:.2f}" for n, v in cols) + " \\\\\n"
+                f"{acc[(task, v, n)]:.2f}" if (task, v, n) in acc else "--" for n, v in cols) + " \\\\\n"
     keys = [("", 0), *[(v, n) for n, v in cols]]
-    mean = {k: sum(acc[(t, *k)] for t in PATCHED) / len(PATCHED) for k in keys}
-    body += ("\\midrule\nMean & " + f"{mean[('', 0)]:.2f} & "
-             + " & ".join(f"{mean[(v, n)]:.2f}" for n, v in cols) + " \\\\\n")
+    body += "\\midrule\n"
+    for label, members in ((f"Mean, {len(PATCHED)} tasks", PATCHED),
+                           *([(f"Mean, {len(FULL)} tasks with every version", FULL)]
+                             if FULL and len(FULL) < len(PATCHED) else [])):
+        cells = [f"{sum(acc[(t, *k)] for t in members) / len(members):.2f}"
+                 if all((t, *k) in acc for t in members) else "--" for k in keys]
+        body += f"{label} & " + " & ".join(cells) + " \\\\\n"
     return (f"\\begin{{tabular}}{{@{{}}l{'c' * (1 + len(cols))}@{{}}}}\n\\toprule\n{head}{body}"
             "\\bottomrule\n\\end{tabular}\n")
 
 
 def table_overlap() -> str:
-    sets = {t: head_sets(t) for t in IDENTIFIED}
+    full = [t for t in IDENTIFIED if tasks.versions(t) == tasks.VERSIONS]
+    sets = {t: head_sets(t) for t in full}
     pairs = list(itertools.combinations(tasks.VERSIONS, 2))
     head = ("Heads & " + " & ".join(f"{VERSION_NAMES[a]} and {VERSION_NAMES[b]}" for a, b in pairs)
             + " \\\\\n\\midrule\n")
     body = ""
     for n in SIZES:
-        means = [sum(len(set(sets[t][a][str(n)]) & set(sets[t][b][str(n)])) for t in IDENTIFIED) / len(IDENTIFIED)
+        means = [sum(len(set(sets[t][a][str(n)]) & set(sets[t][b][str(n)])) for t in full) / len(full)
                  for a, b in pairs]
         body += f"{n} & " + " & ".join(f"{m:.1f}" for m in means) + " \\\\\n"
     return (f"\\begin{{tabular}}{{@{{}}r{'c' * len(pairs)}@{{}}}}\n\\toprule\n{head}{body}"
@@ -143,6 +152,9 @@ def table_task_words() -> str:
                 plain = tasks.task_word_spans("tfidf", task, w)[0]
                 words = []
                 for v in tasks.VERSIONS:
+                    if v not in tasks.versions(task):
+                        words.append("")
+                        continue
                     text, spans = tasks.task_word_spans(v, task, w)
                     words.append(", ".join(tex(text[s:e]) for s, e in spans) or "--")
                 label = name(task) if k == 0 else ""
@@ -152,7 +164,7 @@ def table_task_words() -> str:
             ">{\\raggedright\\arraybackslash}p{1.9cm}@{}")
     head = "\\toprule\nTask & Template & TF-IDF & Yang terms & Pham frame \\\\\n\\midrule\n"
     return (f"\\begin{{xltabular}}{{\\textwidth}}{{{cols}}}\n"
-            "\\caption{The task words of each template under each version; --: none.}\\label{tab:words}\\\\\n"
+            "\\caption{The task words of each template under each version; --: none; blank: the version does not cover the task.}\\label{tab:words}\\\\\n"
             f"{head}\\endfirsthead\n{head}\\endhead\n\\bottomrule\n\\endfoot\n{rows}\\end{{xltabular}}\n")
 
 
@@ -166,10 +178,14 @@ def main() -> None:
     (TABLES / "task_words.tex").write_text(table_task_words())
     print(f"{len(PATCHED)} of {len(tasks.TASKS)} tasks patched, {len(IDENTIFIED)} identified, "
           f"{len(BEHAVED)} with replies, {len(WORDED)} with task words")
-    for n in SIZES:
-        means = {v: sum(acc[(t, v, n)] for t in PATCHED) / len(PATCHED) for v in tasks.VERSIONS}
-        print(f"{n} heads: " + ", ".join(f"{VERSION_NAMES[v]} {m:.3f}" for v, m in means.items()))
-    print(f"unpatched: {sum(acc[(t, '', 0)] for t in PATCHED) / len(PATCHED):.3f}")
+    for label, members in (("all patched", PATCHED), ("with every version", FULL)):
+        if not members:
+            continue
+        print(f"{label} ({len(members)} tasks): unpatched {sum(acc[(t, '', 0)] for t in members) / len(members):.3f}")
+        for n in SIZES:
+            means = {v: sum(acc[(t, v, n)] for t in members) / len(members) for v in tasks.VERSIONS
+                     if all((t, v, n) in acc for t in members)}
+            print(f"  {n} heads: " + ", ".join(f"{VERSION_NAMES[v]} {m:.3f}" for v, m in means.items()))
 
 
 if __name__ == "__main__":

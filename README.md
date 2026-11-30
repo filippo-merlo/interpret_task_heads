@@ -15,18 +15,20 @@ et al.'s own where they wrote them, ours elsewhere. For each task the pipeline:
    output at the last token is replaced by twice its mean over prompts of the task, and the model's
    reply is scored.
 
-The task words come in three versions (`materials/task_words.json`, so far for 14 of the tasks):
+The task words come in three versions (`materials/task_words.json`):
 
-- `tfidf`: from what heads decode on the task's prompts. This is the default.
-- `yang`: Yang et al.'s task-descriptive terms.
-- `pham`: Pham et al.'s intensional frame.
+- `tfidf`: from what heads decode on the task's prompts, by the method of `tfidf_words.pdf`. This is the
+  default, and the only version for most tasks: it covers the 53 simple tasks (not two-hop) that have
+  identification prompts.
+- `yang`: Yang et al.'s task-descriptive terms, for the first 14 tasks.
+- `pham`: Pham et al.'s intensional frame, for the first 14 tasks.
 
-Each version gives its own head sets. `design.pdf` gives the background, the method and the setup.
+Each version gives its own head sets. The two-hop tasks have no task words yet. `design.pdf` gives the background, the method and the setup.
 
 `tfidf_words.pdf` gives the TF-IDF method for choosing task words. `scripts/task_words.py` runs it on every
 simple task (not two-hop) with identification prompts: J-head readings on one GPU (`read`, a few seconds per
 task, into `data/readings/`), then the lists and the template words they mark (`lists`, CPU), written to
-`materials/word_lists.json`. The WikiText passages it compares with are in `materials/wikitext.json`.
+`materials/word_lists.json` and to the `tfidf` version of `materials/task_words.json`. The WikiText passages it compares with are in `materials/wikitext.json`.
 
 ```bash
 .venv/bin/python scripts/task_words.py read --gpu 0 --wikitext
@@ -62,8 +64,10 @@ Each task runs three stages, and a stage whose output exists is skipped:
 | identify: relevance rows, then scores and sets once the task has task words | `data/relevance/<task>.npz`, `results/heads/<task>.json` |
 | patch: patched replies on half B, once the sets exist | `results/patching/<task>.csv`, `results/answers/<task>.jsonl.gz` |
 
-The report writes `results/accuracy.csv` and `tables/*.tex`, for the tasks that have finished. The 14
-tasks with task words take about an hour on three A100s.
+The report writes `results/accuracy.csv` and `tables/*.tex`, for the tasks that have finished. Once the
+replies and relevance rows exist, identifying and patching the 53 tasks with task words takes about ten
+minutes on three A100s. To redo a task's sets and patching (say, after its task words change), delete
+`results/heads/<task>.json`, `results/patching/<task>.csv` and `results/answers/<task>.jsonl.gz`.
 
 ## Look at a head
 

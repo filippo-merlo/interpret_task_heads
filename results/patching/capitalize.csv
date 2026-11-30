@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+capitalize,,0,,0,100,0.0
+capitalize,tfidf,20,inst0,100,100,0.47
+capitalize,tfidf,20,inst1,100,100,0.52
+capitalize,tfidf,20,inst2,100,100,0.44
+capitalize,tfidf,20,inst3,100,100,0.56
+capitalize,tfidf,20,inst4,100,100,0.7
+capitalize,tfidf,40,inst0,100,100,0.8
+capitalize,tfidf,40,inst1,100,100,0.87
+capitalize,tfidf,40,inst2,100,100,0.58
+capitalize,tfidf,40,inst3,100,100,0.89
+capitalize,tfidf,40,inst4,100,100,0.84

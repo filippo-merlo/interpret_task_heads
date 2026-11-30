@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+sentiment,,0,,0,100,0.0
+sentiment,tfidf,20,inst0,100,100,0.0
+sentiment,tfidf,20,inst1,45,100,0.62
+sentiment,tfidf,20,inst2,100,100,0.67
+sentiment,tfidf,20,inst3,31,100,0.6
+sentiment,tfidf,20,inst4,100,100,0.5
+sentiment,tfidf,40,inst0,100,100,0.01
+sentiment,tfidf,40,inst1,45,100,0.56
+sentiment,tfidf,40,inst2,100,100,0.46
+sentiment,tfidf,40,inst3,31,100,0.6
+sentiment,tfidf,40,inst4,100,100,0.53

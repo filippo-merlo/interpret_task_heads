@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+color_v_animal_3,,0,,0,100,0.0
+color_v_animal_3,tfidf,20,inst0,50,100,0.33
+color_v_animal_3,tfidf,20,inst1,100,100,0.26
+color_v_animal_3,tfidf,20,inst2,100,100,0.21
+color_v_animal_3,tfidf,20,inst3,100,100,0.1
+color_v_animal_3,tfidf,20,inst4,100,100,0.17
+color_v_animal_3,tfidf,40,inst0,50,100,0.51
+color_v_animal_3,tfidf,40,inst1,100,100,0.61
+color_v_animal_3,tfidf,40,inst2,100,100,0.58
+color_v_animal_3,tfidf,40,inst3,100,100,0.48
+color_v_animal_3,tfidf,40,inst4,100,100,0.46
