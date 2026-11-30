@@ -23,6 +23,16 @@ The task words come in three versions (`materials/task_words.json`, so far for 1
 
 Each version gives its own head sets. `design.pdf` gives the background, the method and the setup.
 
+`tfidf_words.pdf` gives the TF-IDF method for choosing task words. `scripts/task_words.py` runs it on every
+simple task (not two-hop) with identification prompts: J-head readings on one GPU (`read`, a few seconds per
+task, into `data/readings/`), then the lists and the template words they mark (`lists`, CPU), written to
+`materials/word_lists.json`. The WikiText passages it compares with are in `materials/wikitext.json`.
+
+```bash
+.venv/bin/python scripts/task_words.py read --gpu 0 --wikitext
+.venv/bin/python scripts/task_words.py lists
+```
+
 ## Install
 
 Needs a CUDA GPU with about 20 GB free, [uv](https://docs.astral.sh/uv/), and a checkout of
@@ -83,4 +93,5 @@ ith/behaviour.py   stage 1
 ith/identify.py    stage 2
 ith/patch.py       stage 3
 ith/headvis.py     computations behind the notebook
+ith/words.py       task words by TF-IDF: J-head readings, lists, marked template words
 ```
