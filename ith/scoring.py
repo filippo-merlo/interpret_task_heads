@@ -26,22 +26,25 @@ def complete(text: str) -> bool:
     return answer(text) != text
 
 
-def normalise(text: str) -> str:
+def normalise(text: str, cased: bool = False) -> str:
     """Lower case, without a leading article or "to", accents or punctuation.
 
     A hyphen or apostrophe inside a word joins it (``non-corresponding``), a possessive ``'s`` is dropped,
-    and any other punctuation separates words (``petit(e)``, ``Peru/Ecuador``).
+    and any other punctuation separates words (``petit(e)``, ``Peru/Ecuador``). With ``cased``, letter case
+    is kept and no article is removed: the answer is then a letter or a word in a given case, and ``a`` is
+    an answer there, not an article.
     """
-    text = _ARTICLE.sub("", _LEADING.sub("", text.lower()))
+    text = _LEADING.sub("", text)
+    text = text if cased else _ARTICLE.sub("", text.lower())
     text = _JOINER.sub("", _POSSESSIVE.sub("", text))
     text = "".join(" " if unicodedata.category(c)[0] == "P" else c for c in unicodedata.normalize("NFD", text)
                    if unicodedata.category(c)[0] != "M" and unicodedata.category(c) != "Lm")
     return " ".join(text.split())
 
 
-def correct(answer_text: str, reference: str) -> bool:
+def correct(answer_text: str, reference: str, cased: bool = False) -> bool:
     """The answer begins with the whole reference, as words; a parenthesis in the reference is optional
-    (``Euro (EUR)``)."""
-    reply = normalise(answer_text)
-    references = {normalise(reference), normalise(_PARENTHESIS.sub(" ", reference))} - {""}
+    (``Euro (EUR)``). With ``cased`` (``tasks.CASED``), letter case counts."""
+    reply = normalise(answer_text, cased)
+    references = {normalise(reference, cased), normalise(_PARENTHESIS.sub(" ", reference), cased)} - {""}
     return any(reply == ref or reply.startswith(ref + " ") for ref in references)

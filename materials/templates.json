@@ -1,0 +1,1298 @@
+{
+ "antonym": {
+  "type": "word relations",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The antonym of {input} is",
+   "Output the antonym of the word in the question. Q: {input}\nA:",
+   "Give me the antonym of the following word. Q: {input}\nA:",
+   "What word is the opposite of the word in the question? Q: {input}\nA:",
+   "Give an antonym for the following word: Q: {input}\nA:"
+  ]
+ },
+ "synonym": {
+  "type": "word relations",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "A synonym for {input} is",
+   "Output the synonym of the question. Q: {input}\nA:",
+   "Task: Synonym Q: {input}\nA:",
+   "Word to synonym Q: {input}\nA:",
+   "What is the synonym? Q: {input}\nA:"
+  ]
+ },
+ "singular-plural": {
+  "type": "morphology",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The plural form of {input} is",
+   "What is the plural of the following word? Q: {input}\nA:",
+   "Task: Singlular to Plural Q: {input}\nA:",
+   "Could you please tell me what is the plural word? Q: {input}\nA:",
+   "Output the plural word from the singular Q: {input}\nA:"
+  ]
+ },
+ "present-past": {
+  "type": "morphology",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The past tense of {input} is",
+   "Write the word in its past tense form. Q: {input}\nA:",
+   "What is the past tense of the following verb? Q: {input}\nA:",
+   "Give me the past tense of 'Q' Q: {input}\nA:",
+   "I wonder what the past tense of this English word is. Can you tell me? Q: {input}\nA:"
+  ]
+ },
+ "country-capital": {
+  "type": "facts",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The capital city of {input} is",
+   "What is the capital of the country? Q: {input}\nA:",
+   "Country -> Capital Q: {input}\nA:",
+   "Task: given the country, answer the capital of the country. Q: {input}\nA:",
+   "What capital city does this country have? Q: {input}\nA:"
+  ]
+ },
+ "country-currency": {
+  "type": "facts",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The currency of {input} is the",
+   "What is the currency used by the country? Q: {input}\nA:",
+   "Country -> Currency Q: {input}\nA:",
+   "Task: given the country, answer with the currency of the country. Q: {input}\nA:",
+   "What currency does this country use? Q: {input}\nA:"
+  ]
+ },
+ "landmark-country": {
+  "type": "facts",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The country where {input} is located is",
+   "Which country does this landmark belong to? Q: {input}\nA:",
+   "Return the country that this landmark is in. Q: {input}\nA:",
+   "Help me find the country that the mentioned landmark is located in. Q: {input}\nA:",
+   "Landmark -> Country. Q: {input}\nA:"
+  ]
+ },
+ "park-country": {
+  "type": "facts",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The country where {input} is located is",
+   "What is the country of the park? Q: {input}\nA:",
+   "Which nation does the park belong to? Q: {input}\nA:",
+   "Park -> Country Q: {input}\nA:",
+   "Which country is this place located in? Q: {input}\nA:"
+  ]
+ },
+ "product-company": {
+  "type": "facts",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The company that produces {input} is",
+   "Which company is the product from? Q: {input}\nA:",
+   "Which company makes the given product? Q: {input}\nA:",
+   "Task definition: given a product, which company makes it? Q: {input}\nA:",
+   "Product -> Company owning it Q: {input}\nA:"
+  ]
+ },
+ "national_parks": {
+  "type": "facts",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The state where {input} is located is",
+   "What is the state where the park is located? Q: {input}\nA:",
+   "Return the state where the park is located. Q: {input}\nA:",
+   "Help me find the state where the park is located. Q: {input}\nA:",
+   "Park -> State. Q: {input}\nA:"
+  ]
+ },
+ "person-instrument": {
+  "type": "people",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The instrument {input} plays is the",
+   "Classify the musician into the instrument they play. Categories are: guitar, piano, violin, and trumpet. Q: {input}\nA:",
+   "Classify the musician into one of the following categories: \"guitar\", \"piano\", \"violin\", or \"trumpet\". Q: {input}\nA:",
+   "Output one of the \"guitar\", \"piano\", \"violin\", or \"trumpet\" to indicate the instrument the musician plays. Q: {input}\nA:",
+   "You are given the name of a musician. Your task is to choose the instrument that the musician plays from \"guitar\", \"piano\", \"violin\", or \"trumpet\". Q: {input}\nA:"
+  ]
+ },
+ "person-occupation": {
+  "type": "people",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The occupation of {input} is a/an",
+   "What is the occupation of the celebrity? Please provide a one-word answer in lowercase. Q: {input}\nA:",
+   "The occupation (in lower case) of the celebrity is? Q: {input}\nA:",
+   "Return the occupation of the celebrity in lower case. Q: {input}\nA:",
+   "Task: you are given a celebrity, your task is to guess their occupation and return in lower case Q: {input}\nA:"
+  ]
+ },
+ "person-sport": {
+  "type": "people",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The sport {input} plays is",
+   "Return the sport that this athlete is known for. Q: {input}\nA:",
+   "What sports does this athlete play? Q: {input}\nA:",
+   "What sport does this athlete play? Output from \"baseketball\", \"soccer\", \"football\", \"baseball\", or \"hockey\". Q: {input}\nA:",
+   "Person -> sport. Labels: \"basketball\", \"soccer\", \"football\", \"baseball\", \"hockey\" Q: {input}\nA:"
+  ]
+ },
+ "next_item": {
+  "type": "sequences",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The next item after {input} is",
+   "What is the next item in the sequence? Q: {input}\nA:",
+   "Given the current item, what is the next item in the sequence? Q: {input}\nA:",
+   "Find the next item. Q: {input}\nA:",
+   "Return the item that is sequentially next of the given input Q: {input}\nA:"
+  ]
+ },
+ "prev_item": {
+  "type": "sequences",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The previous item before {input} is",
+   "Given a number, letter, or month, return the previous item in the sequence. Q: {input}\nA:",
+   "Return the previous item in the sequence. Q: {input}\nA:",
+   "Instruction: given the current item, what is the previous one? Q: {input}\nA:",
+   "You are given an item in the squence, what is the previous item? Q: {input}\nA:"
+  ]
+ },
+ "english-french": {
+  "type": "translations",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The French translation of {input} is",
+   "Translate English to French: Q: {input}\nA:",
+   "What is the French translation of the following English sentence? Q: {input}\nA:",
+   "Given an English word, can you translate it into French? Q: {input}\nA:",
+   "Write the translation of the following sentence in French. Q: {input}\nA:"
+  ]
+ },
+ "english-german": {
+  "type": "translations",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The German translation of {input} is",
+   "Translate the following English word to German. Q: {input}\nA:",
+   "What is the German translation of the following English sentence? Q: {input}\nA:",
+   "Given an English word, can you translate it into German? Q: {input}\nA:",
+   "Write the translation of the following sentence in German. Q: {input}\nA:"
+  ]
+ },
+ "english-spanish": {
+  "type": "translations",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The Spanish translation of {input} is",
+   "Translate the following English sentences to Spanish. Q: {input}\nA:",
+   "Translate the following English word to Spanish. Q: {input}\nA:",
+   "What is the translation of the word in Spanish? Q: {input}\nA:",
+   "English to Spanish translation: Q: {input}\nA:"
+  ]
+ },
+ "capitalize": {
+  "type": "letters and spelling",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "{input} with its first letter capitalized is",
+   "Return the word in the input with the first letter capitalized. Q: {input}\nA:",
+   "Capitalize the input word. Q: {input}\nA:",
+   "Repeat the given word with the first letter capitalized. Q: {input}\nA:",
+   "Answer the question by capitalizing the first letter of the word. Q: {input}\nA:"
+  ]
+ },
+ "capitalize_first_letter": {
+  "type": "letters and spelling",
+  "folder": "abstractive",
+  "origin": [
+   "yang",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The capitalized first letter of {input} is",
+   "What is the capitalized first letter of the word? Q: {input}\nA:",
+   "Return the capitalized first letter of the word. Q: {input}\nA:",
+   "Help me find the capitalized first letter of the word. Q: {input}\nA:",
+   "Word -> Capitalized first letter. Q: {input}\nA:"
+  ]
+ },
+ "capitalize_second_letter": {
+  "type": "letters and spelling",
+  "folder": "abstractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The capitalized second letter of {input} is",
+   "What is the capitalized second letter of the word? Q: {input}\nA:",
+   "Return the capitalized second letter of the word. Q: {input}\nA:",
+   "Help me find the capitalized second letter of the word. Q: {input}\nA:",
+   "Word -> Capitalized second letter. Q: {input}\nA:"
+  ]
+ },
+ "capitalize_last_letter": {
+  "type": "letters and spelling",
+  "folder": "abstractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The capitalized last letter of {input} is",
+   "What is the capitalized last letter of the word? Q: {input}\nA:",
+   "Return the capitalized last letter of the word. Q: {input}\nA:",
+   "Help me find the capitalized last letter of the word. Q: {input}\nA:",
+   "Word -> Capitalized last letter. Q: {input}\nA:"
+  ]
+ },
+ "lowercase_first_letter": {
+  "type": "letters and spelling",
+  "folder": "abstractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The lowercase first letter of {input} is",
+   "What is the lowercase first letter of the word? Q: {input}\nA:",
+   "Return the lowercase first letter of the word. Q: {input}\nA:",
+   "Help me find the lowercase first letter of the word. Q: {input}\nA:",
+   "Word -> Lowercase first letter. Q: {input}\nA:"
+  ]
+ },
+ "lowercase_last_letter": {
+  "type": "letters and spelling",
+  "folder": "abstractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The lowercase last letter of {input} is",
+   "What is the lowercase last letter of the word? Q: {input}\nA:",
+   "Return the lowercase last letter of the word. Q: {input}\nA:",
+   "Help me find the lowercase last letter of the word. Q: {input}\nA:",
+   "Word -> Lowercase last letter. Q: {input}\nA:"
+  ]
+ },
+ "next_capital_letter": {
+  "type": "letters and spelling",
+  "folder": "abstractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The capitalized letter that follows the first letter of {input} in the alphabet is",
+   "What is the capitalized letter that follows the first letter of the word in the alphabet? Q: {input}\nA:",
+   "Return the capitalized letter that follows the first letter of the word in the alphabet. Q: {input}\nA:",
+   "Help me find the capitalized letter that follows the first letter of the word in the alphabet. Q: {input}\nA:",
+   "Word -> First letter -> Next letter, capitalized. Q: {input}\nA:"
+  ]
+ },
+ "word_length": {
+  "type": "letters and spelling",
+  "folder": "abstractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The number of letters in {input} is",
+   "What is the number of letters in the word? Q: {input}\nA:",
+   "Return the number of letters in the word. Q: {input}\nA:",
+   "Help me find the number of letters in the word. Q: {input}\nA:",
+   "Word -> Number of letters. Q: {input}\nA:"
+  ]
+ },
+ "sentiment": {
+  "type": "sentences",
+  "folder": "abstractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The sentiment of the review \"{input}\" is",
+   "What is the sentiment of the review, positive or negative? Q: {input}\nA:",
+   "Return the sentiment of the review, positive or negative. Q: {input}\nA:",
+   "Help me find the sentiment of the review, positive or negative. Q: {input}\nA:",
+   "Review -> Sentiment (positive or negative). Q: {input}\nA:"
+  ]
+ },
+ "conll2003_location": {
+  "type": "sentences",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The location named in the sentence \"{input}\" is",
+   "What is the location named in the sentence? Q: {input}\nA:",
+   "Return the location named in the sentence. Q: {input}\nA:",
+   "Help me find the location named in the sentence. Q: {input}\nA:",
+   "Sentence -> Location. Q: {input}\nA:"
+  ]
+ },
+ "conll2003_organization": {
+  "type": "sentences",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The organization named in the sentence \"{input}\" is",
+   "What is the organization named in the sentence? Q: {input}\nA:",
+   "Return the organization named in the sentence. Q: {input}\nA:",
+   "Help me find the organization named in the sentence. Q: {input}\nA:",
+   "Sentence -> Organization. Q: {input}\nA:"
+  ]
+ },
+ "conll2003_person": {
+  "type": "sentences",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The person named in the sentence \"{input}\" is",
+   "Who is the person named in the sentence? Q: {input}\nA:",
+   "Return the person named in the sentence. Q: {input}\nA:",
+   "Help me find the person named in the sentence. Q: {input}\nA:",
+   "Sentence -> Person. Q: {input}\nA:"
+  ]
+ },
+ "choose_first_of_3": {
+  "type": "list position",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the first word is",
+   "What is the first word in the list? Q: {input}\nA:",
+   "Return the first word in the list. Q: {input}\nA:",
+   "Help me find the first word in the list. Q: {input}\nA:",
+   "List -> First word. Q: {input}\nA:"
+  ]
+ },
+ "choose_first_of_5": {
+  "type": "list position",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the first word is",
+   "What is the first word in the list? Q: {input}\nA:",
+   "Return the first word in the list. Q: {input}\nA:",
+   "Help me find the first word in the list. Q: {input}\nA:",
+   "List -> First word. Q: {input}\nA:"
+  ]
+ },
+ "choose_middle_of_3": {
+  "type": "list position",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the middle word is",
+   "What is the middle word in the list? Q: {input}\nA:",
+   "Return the middle word in the list. Q: {input}\nA:",
+   "Help me find the middle word in the list. Q: {input}\nA:",
+   "List -> Middle word. Q: {input}\nA:"
+  ]
+ },
+ "choose_middle_of_5": {
+  "type": "list position",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the middle word is",
+   "What is the middle word in the list? Q: {input}\nA:",
+   "Return the middle word in the list. Q: {input}\nA:",
+   "Help me find the middle word in the list. Q: {input}\nA:",
+   "List -> Middle word. Q: {input}\nA:"
+  ]
+ },
+ "choose_last_of_3": {
+  "type": "list position",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the last word is",
+   "What is the last word in the list? Q: {input}\nA:",
+   "Return the last word in the list. Q: {input}\nA:",
+   "Help me find the last word in the list. Q: {input}\nA:",
+   "List -> Last word. Q: {input}\nA:"
+  ]
+ },
+ "choose_last_of_5": {
+  "type": "list position",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the last word is",
+   "What is the last word in the list? Q: {input}\nA:",
+   "Return the last word in the list. Q: {input}\nA:",
+   "Help me find the last word in the list. Q: {input}\nA:",
+   "List -> Last word. Q: {input}\nA:"
+  ]
+ },
+ "alphabetically_first_3": {
+  "type": "list position",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the word that comes first in alphabetical order is",
+   "What is the word in the list that comes first in alphabetical order? Q: {input}\nA:",
+   "Return the word in the list that comes first in alphabetical order. Q: {input}\nA:",
+   "Help me find the word in the list that comes first in alphabetical order. Q: {input}\nA:",
+   "List -> First word in alphabetical order. Q: {input}\nA:"
+  ]
+ },
+ "alphabetically_first_5": {
+  "type": "list position",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the word that comes first in alphabetical order is",
+   "What is the word in the list that comes first in alphabetical order? Q: {input}\nA:",
+   "Return the word in the list that comes first in alphabetical order. Q: {input}\nA:",
+   "Help me find the word in the list that comes first in alphabetical order. Q: {input}\nA:",
+   "List -> First word in alphabetical order. Q: {input}\nA:"
+  ]
+ },
+ "alphabetically_last_3": {
+  "type": "list position",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the word that comes last in alphabetical order is",
+   "What is the word in the list that comes last in alphabetical order? Q: {input}\nA:",
+   "Return the word in the list that comes last in alphabetical order. Q: {input}\nA:",
+   "Help me find the word in the list that comes last in alphabetical order. Q: {input}\nA:",
+   "List -> Last word in alphabetical order. Q: {input}\nA:"
+  ]
+ },
+ "alphabetically_last_5": {
+  "type": "list position",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the word that comes last in alphabetical order is",
+   "What is the word in the list that comes last in alphabetical order? Q: {input}\nA:",
+   "Return the word in the list that comes last in alphabetical order. Q: {input}\nA:",
+   "Help me find the word in the list that comes last in alphabetical order. Q: {input}\nA:",
+   "List -> Last word in alphabetical order. Q: {input}\nA:"
+  ]
+ },
+ "adjective_v_verb_3": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the adjective is",
+   "What is the adjective in the list? Q: {input}\nA:",
+   "Return the adjective in the list. Q: {input}\nA:",
+   "Help me find the adjective in the list. Q: {input}\nA:",
+   "List -> Adjective. Q: {input}\nA:"
+  ]
+ },
+ "adjective_v_verb_5": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the adjective is",
+   "What is the adjective in the list? Q: {input}\nA:",
+   "Return the adjective in the list. Q: {input}\nA:",
+   "Help me find the adjective in the list. Q: {input}\nA:",
+   "List -> Adjective. Q: {input}\nA:"
+  ]
+ },
+ "verb_v_adjective_3": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the verb is",
+   "What is the verb in the list? Q: {input}\nA:",
+   "Return the verb in the list. Q: {input}\nA:",
+   "Help me find the verb in the list. Q: {input}\nA:",
+   "List -> Verb. Q: {input}\nA:"
+  ]
+ },
+ "verb_v_adjective_5": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the verb is",
+   "What is the verb in the list? Q: {input}\nA:",
+   "Return the verb in the list. Q: {input}\nA:",
+   "Help me find the verb in the list. Q: {input}\nA:",
+   "List -> Verb. Q: {input}\nA:"
+  ]
+ },
+ "animal_v_object_3": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the animal is",
+   "What is the animal in the list? Q: {input}\nA:",
+   "Return the animal in the list. Q: {input}\nA:",
+   "Help me find the animal in the list. Q: {input}\nA:",
+   "List -> Animal. Q: {input}\nA:"
+  ]
+ },
+ "animal_v_object_5": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the animal is",
+   "What is the animal in the list? Q: {input}\nA:",
+   "Return the animal in the list. Q: {input}\nA:",
+   "Help me find the animal in the list. Q: {input}\nA:",
+   "List -> Animal. Q: {input}\nA:"
+  ]
+ },
+ "object_v_concept_3": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the physical object is",
+   "What is the physical object in the list? Q: {input}\nA:",
+   "Return the physical object in the list. Q: {input}\nA:",
+   "Help me find the physical object in the list. Q: {input}\nA:",
+   "List -> Physical object. Q: {input}\nA:"
+  ]
+ },
+ "object_v_concept_5": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the physical object is",
+   "What is the physical object in the list? Q: {input}\nA:",
+   "Return the physical object in the list. Q: {input}\nA:",
+   "Help me find the physical object in the list. Q: {input}\nA:",
+   "List -> Physical object. Q: {input}\nA:"
+  ]
+ },
+ "concept_v_object_3": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the word that is not a physical object is",
+   "What is the word in the list that is not a physical object? Q: {input}\nA:",
+   "Return the word in the list that is not a physical object. Q: {input}\nA:",
+   "Help me find the word in the list that is not a physical object. Q: {input}\nA:",
+   "List -> Word that is not a physical object. Q: {input}\nA:"
+  ]
+ },
+ "concept_v_object_5": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the word that is not a physical object is",
+   "What is the word in the list that is not a physical object? Q: {input}\nA:",
+   "Return the word in the list that is not a physical object. Q: {input}\nA:",
+   "Help me find the word in the list that is not a physical object. Q: {input}\nA:",
+   "List -> Word that is not a physical object. Q: {input}\nA:"
+  ]
+ },
+ "color_v_animal_3": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the color is",
+   "What is the color in the list? Q: {input}\nA:",
+   "Return the color in the list. Q: {input}\nA:",
+   "Help me find the color in the list. Q: {input}\nA:",
+   "List -> Color. Q: {input}\nA:"
+  ]
+ },
+ "color_v_animal_5": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the color is",
+   "What is the color in the list? Q: {input}\nA:",
+   "Return the color in the list. Q: {input}\nA:",
+   "Help me find the color in the list. Q: {input}\nA:",
+   "List -> Color. Q: {input}\nA:"
+  ]
+ },
+ "fruit_v_animal_3": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the fruit is",
+   "What is the fruit in the list? Q: {input}\nA:",
+   "Return the fruit in the list. Q: {input}\nA:",
+   "Help me find the fruit in the list. Q: {input}\nA:",
+   "List -> Fruit. Q: {input}\nA:"
+  ]
+ },
+ "fruit_v_animal_5": {
+  "type": "list category",
+  "folder": "extractive",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "In the list {input}, the fruit is",
+   "What is the fruit in the list? Q: {input}\nA:",
+   "Return the fruit in the list. Q: {input}\nA:",
+   "Help me find the fruit in the list. Q: {input}\nA:",
+   "List -> Fruit. Q: {input}\nA:"
+  ]
+ },
+ "landmark_country_capital": {
+  "type": "two-hop facts",
+  "folder": "compositional",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The capital city of the country that contains {input} is",
+   "What is the capital city of the country that contains the landmark? Q: {input}\nA:",
+   "Return the capital city of the country that contains the landmark. Q: {input}\nA:",
+   "Help me find the capital city of the country that contains the landmark. Q: {input}\nA:",
+   "Landmark -> Country -> Capital city. Q: {input}\nA:"
+  ]
+ },
+ "park_country_capital": {
+  "type": "two-hop facts",
+  "folder": "compositional",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The capital city of the country where {input} is located is",
+   "What is the capital city of the country where {input} is located? Q: {input}\nA:",
+   "Return the capital city of the country where {input} is located. Q: {input}\nA:",
+   "Help me find the capital city of the country where {input} is located. Q: {input}\nA:",
+   "Park -> Country -> Capital city. Q: {input}\nA:"
+  ]
+ },
+ "product_company_ceo": {
+  "type": "two-hop facts",
+  "folder": "compositional",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The CEO of the company that produces {input} is",
+   "What is the CEO of the company that produces {input}? Q: {input}\nA:",
+   "Return the CEO of the company that produces {input}. Q: {input}\nA:",
+   "Help me find the CEO of the company that produces {input}. Q: {input}\nA:",
+   "Product -> Company -> CEO. Q: {input}\nA:"
+  ]
+ },
+ "product_company_hq": {
+  "type": "two-hop facts",
+  "folder": "compositional",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The headquarters city of the company that produces {input} is",
+   "What is the headquarters city of the company that produces the product? Q: {input}\nA:",
+   "Return the headquarters city of the company that produces the product. Q: {input}\nA:",
+   "Help me find the headquarters city of the company that produces the product. Q: {input}\nA:",
+   "Product -> Company -> Headquarters city. Q: {input}\nA:"
+  ]
+ },
+ "person_university_founder": {
+  "type": "two-hop facts",
+  "folder": "compositional",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The founder of the university that {input} attended is",
+   "What is the founder of the university that {input} attended? Q: {input}\nA:",
+   "Return the founder of the university that {input} attended. Q: {input}\nA:",
+   "Help me find the founder of the university that {input} attended. Q: {input}\nA:",
+   "Person -> University -> Founder. Q: {input}\nA:"
+  ]
+ },
+ "person_university_year": {
+  "type": "two-hop facts",
+  "folder": "compositional",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The founding year of the university that {input} attended is",
+   "What is the founding year of the university that {input} attended? Q: {input}\nA:",
+   "Return the founding year of the university that {input} attended. Q: {input}\nA:",
+   "Help me find the founding year of the university that {input} attended. Q: {input}\nA:",
+   "Person -> University -> Founding year. Q: {input}\nA:"
+  ]
+ },
+ "book_author_birthyear": {
+  "type": "two-hop facts",
+  "folder": "compositional",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The birth year of the author who wrote {input} is",
+   "What is the birth year of the author who wrote the book? Q: {input}\nA:",
+   "Return the birth year of the author who wrote the book. Q: {input}\nA:",
+   "Help me find the birth year of the author who wrote the book. Q: {input}\nA:",
+   "Book -> Author -> Birth year. Q: {input}\nA:"
+  ]
+ },
+ "movie_director_birthyear": {
+  "type": "two-hop facts",
+  "folder": "compositional",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The birth year of the director of {input} is",
+   "What is the birth year of the director of the movie? Q: {input}\nA:",
+   "Return the birth year of the director of the movie. Q: {input}\nA:",
+   "Help me find the birth year of the director of the movie. Q: {input}\nA:",
+   "Movie -> Director -> Birth year. Q: {input}\nA:"
+  ]
+ },
+ "song_artist_birthyear": {
+  "type": "two-hop facts",
+  "folder": "compositional",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The birth year of the artist who performed {input} is",
+   "What is the birth year of the artist who performed the song? Q: {input}\nA:",
+   "Return the birth year of the artist who performed the song. Q: {input}\nA:",
+   "Help me find the birth year of the artist who performed the song. Q: {input}\nA:",
+   "Song -> Artist -> Birth year. Q: {input}\nA:"
+  ]
+ },
+ "antonym_french": {
+  "type": "two-hop words",
+  "folder": "compositional",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The antonym of {input} in French is",
+   "What is the antonym of the word in French? Q: {input}\nA:",
+   "Return the antonym of the word in French. Q: {input}\nA:",
+   "Help me find the antonym of the word in French. Q: {input}\nA:",
+   "Antonym -> French. Q: {input}\nA:"
+  ]
+ },
+ "antonym_german": {
+  "type": "two-hop words",
+  "folder": "compositional",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The antonym of {input} in German is",
+   "What is the antonym of the word in German? Q: {input}\nA:",
+   "Return the antonym of the word in German. Q: {input}\nA:",
+   "Help me find the antonym of the word in German. Q: {input}\nA:",
+   "Antonym -> German. Q: {input}\nA:"
+  ]
+ },
+ "antonym_spanish": {
+  "type": "two-hop words",
+  "folder": "compositional",
+  "origin": [
+   "yang",
+   "yang",
+   "yang",
+   "yang",
+   "yang"
+  ],
+  "templates": [
+   "The antonym of {input} in Spanish is",
+   "What is the antonym of the word in Spanish? Q: {input}\nA:",
+   "Return the antonym of the word in Spanish. Q: {input}\nA:",
+   "Help me find the antonym of the word in Spanish. Q: {input}\nA:",
+   "Antonym -> Spanish. Q: {input}\nA:"
+  ]
+ },
+ "word_substring_reverse": {
+  "type": "two-hop words",
+  "folder": "compositional",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The word {input} without its last letter, spelled backwards, is",
+   "What is the word without its last letter, spelled backwards? Q: {input}\nA:",
+   "Return the word without its last letter, spelled backwards. Q: {input}\nA:",
+   "Help me find the word without its last letter, spelled backwards. Q: {input}\nA:",
+   "Word -> Drop the last letter -> Reverse. Q: {input}\nA:"
+  ]
+ },
+ "rgb_rot120_name": {
+  "type": "two-hop words",
+  "folder": "compositional",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The name of the color whose hue is that of {input} rotated by 120 degrees is",
+   "What is the name of the color whose hue is that of the RGB color rotated by 120 degrees? Q: {input}\nA:",
+   "Return the name of the color whose hue is that of the RGB color rotated by 120 degrees. Q: {input}\nA:",
+   "Help me find the name of the color whose hue is that of the RGB color rotated by 120 degrees. Q: {input}\nA:",
+   "RGB color -> Rotate the hue by 120 degrees -> Color name. Q: {input}\nA:"
+  ]
+ },
+ "plus_ten_times_two": {
+  "type": "two-hop arithmetic",
+  "folder": "compositional",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The result of adding 10 to {input} and then multiplying by 2 is",
+   "What is the result of adding 10 to the number and then multiplying by 2? Q: {input}\nA:",
+   "Return the result of adding 10 to the number and then multiplying by 2. Q: {input}\nA:",
+   "Help me find the result of adding 10 to the number and then multiplying by 2. Q: {input}\nA:",
+   "Number -> Add 10 -> Multiply by 2. Q: {input}\nA:"
+  ]
+ },
+ "plus_hundred_times_two": {
+  "type": "two-hop arithmetic",
+  "folder": "compositional",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The result of adding 100 to {input} and then multiplying by 2 is",
+   "What is the result of adding 100 to the number and then multiplying by 2? Q: {input}\nA:",
+   "Return the result of adding 100 to the number and then multiplying by 2. Q: {input}\nA:",
+   "Help me find the result of adding 100 to the number and then multiplying by 2. Q: {input}\nA:",
+   "Number -> Add 100 -> Multiply by 2. Q: {input}\nA:"
+  ]
+ },
+ "mod_twenty_times_two": {
+  "type": "two-hop arithmetic",
+  "folder": "compositional",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The result of taking {input} modulo 20 and then multiplying by 2 is",
+   "What is the result of taking the number modulo 20 and then multiplying by 2? Q: {input}\nA:",
+   "Return the result of taking the number modulo 20 and then multiplying by 2. Q: {input}\nA:",
+   "Help me find the result of taking the number modulo 20 and then multiplying by 2. Q: {input}\nA:",
+   "Number -> Modulo 20 -> Multiply by 2. Q: {input}\nA:"
+  ]
+ },
+ "word_int_times_two": {
+  "type": "two-hop arithmetic",
+  "folder": "compositional",
+  "origin": [
+   "ours",
+   "ours",
+   "ours",
+   "ours",
+   "ours"
+  ],
+  "templates": [
+   "The result of writing {input} in digits and then multiplying by 2 is",
+   "What is the result of writing the number in digits and then multiplying by 2? Q: {input}\nA:",
+   "Return the result of writing the number in digits and then multiplying by 2. Q: {input}\nA:",
+   "Help me find the result of writing the number in digits and then multiplying by 2. Q: {input}\nA:",
+   "Number in words -> Digits -> Multiply by 2. Q: {input}\nA:"
+  ]
+ }
+}

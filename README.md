@@ -2,7 +2,11 @@
 
 Attention heads that trigger simple tasks in Llama-3.1-8B-Instruct, and tools to see what they do.
 
-For each of 14 simple tasks (antonym, country–capital, English–French, …) the pipeline:
+The tasks are the 54 of Todd et al. that Davidson et al. give instructions for (antonym, country–capital,
+English–French, capitalize, choose-first-of-3, …) and Yang et al.'s 18 two-hop tasks
+(landmark–country–capital, antonym in French, …): 72 in all. Each has five instruction templates in Yang
+et al.'s form, a cloze and four `"<instruction> Q: {x}\nA:"`, in `materials/templates.json`. They are Yang
+et al.'s own where they wrote them, ours elsewhere. For each task the pipeline:
 
 1. **identifies** the task's heads with **LRP-T**. A head's score is the AttnLRP relevance, for the
    answer, of the last token's attention to the task words of the instruction. The set is the 20 or
@@ -11,7 +15,7 @@ For each of 14 simple tasks (antonym, country–capital, English–French, …) 
    output at the last token is replaced by twice its mean over prompts of the task, and the model's
    reply is scored.
 
-The task words come in three versions (`materials/task_words.json`):
+The task words come in three versions (`materials/task_words.json`, so far for 14 of the tasks):
 
 - `tfidf`: from what heads decode on the task's prompts. This is the default.
 - `yang`: Yang et al.'s task-descriptive terms.
@@ -34,7 +38,8 @@ scripts/fetch_data.sh        # Yang et al.'s datasets and templates, pinned, int
 ## Run
 
 ```bash
-scripts/run.sh 0 3 5                         # all 14 tasks over GPUs 0, 3 and 5, then the report
+scripts/run.sh 0 3 5                         # every task with a stage left, over GPUs 0, 3 and 5, then the report
+.venv/bin/python scripts/pipeline.py --pending # which tasks those are
 .venv/bin/python scripts/pipeline.py --gpu 0 --tasks antonym   # one task on one GPU
 .venv/bin/python scripts/report.py           # tables from whatever has finished
 ```
@@ -44,11 +49,11 @@ Each task runs three stages, and a stage whose output exists is skipped:
 | Stage | Writes |
 |---|---|
 | behaviour: unpatched replies to every prompt | `data/behaviour/<task>/<wording>.jsonl.gz` |
-| identify: relevance rows, scores and sets | `data/relevance/<task>.npz`, `results/heads/<task>.json` |
-| patch: patched replies on half B | `results/patching/<task>.csv`, `results/answers/<task>.jsonl.gz` |
+| identify: relevance rows, then scores and sets once the task has task words | `data/relevance/<task>.npz`, `results/heads/<task>.json` |
+| patch: patched replies on half B, once the sets exist | `results/patching/<task>.csv`, `results/answers/<task>.jsonl.gz` |
 
-The report writes `results/accuracy.csv` and `tables/*.tex`. The whole run takes about an hour on
-three A100s.
+The report writes `results/accuracy.csv` and `tables/*.tex`, for the tasks that have finished. The 14
+tasks with task words take about an hour on three A100s.
 
 ## Look at a head
 

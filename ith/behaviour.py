@@ -3,7 +3,8 @@
 Every item under every wording (``tasks.WORDINGS``), in Yang et al.'s batches of 20, greedy; a reply stops
 at the example delimiter ``;``, at a newline once begun, at EOS or after ``MAX_NEW_TOKENS`` tokens.
 Writes ``data/behaviour/<task>/<wording>.jsonl.gz``: one line per item with the prompt, the reference
-(``" " + output``), the reply, the answer read from it and whether it is correct.
+(``" " + output``), the reply, the answer read from it and whether it is correct (letter case counts on
+``tasks.CASED``).
 """
 
 from __future__ import annotations
@@ -49,7 +50,8 @@ def run(lm, task: str) -> None:
                 text = lm.tokenizer.decode(reply, skip_special_tokens=True)
                 answer = scoring.answer(text)
                 rows.append({"item": i, "prompt": texts[i], "reference": answers[i], "reply": text,
-                             "answer": answer, "correct": scoring.correct(answer, answers[i])})
+                             "answer": answer,
+                             "correct": scoring.correct(answer, answers[i], task in tasks.CASED)})
         out.parent.mkdir(parents=True, exist_ok=True)
         partial = out.with_suffix(".partial")
         with gzip.open(partial, "wt") as f:

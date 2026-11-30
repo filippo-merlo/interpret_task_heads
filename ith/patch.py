@@ -9,7 +9,7 @@ output at the last prompt token replaced by ``ALPHA`` times its mean, one templa
 reply is then generated greedily from the patched prompt and scored as in stage 1. A set that two versions
 share is patched once.
 
-Writes ``results/patching/<task>.csv`` (one row per version, size and template, plus the unpatched baseline,
+Runs once the task's head sets exist. Writes ``results/patching/<task>.csv`` (one row per version, size and template, plus the unpatched baseline,
 ``version`` empty) and ``results/answers/<task>.jsonl.gz`` (every reply behind those rows).
 """
 
@@ -23,7 +23,7 @@ import time
 import torch
 
 from ith import RESULTS, behaviour, scoring, tasks
-from ith.identify import head_sets
+from ith.identify import HEADS, head_sets
 
 ALPHA = 2.0
 MAX_NEW_TOKENS = 16
@@ -55,10 +55,13 @@ def patched_replies(lm, prompts: list[list[int]], heads, mean) -> list[str]:
 
 def run(lm, task: str) -> None:
     out = PATCHING / f"{task}.csv"
-    if out.exists():
+    if out.exists() or not (HEADS / f"{task}.json").exists():
         return
     start = time.time()
     items = [i for i in behaviour.correct_items(task, tasks.SHOT1, "B")[:tasks.CAP] if i not in tasks.copies_of_a(task)]
+    if not items:
+        print(f"patch {task}: no item of half B is answered correctly with one example; not patched", flush=True)
+        return
     texts, answers = tasks.prompts(task, tasks.ZERO)
     prompts = [lm.tokenizer(texts[i]).input_ids for i in items]
     unpatched = {r["item"]: r for r in behaviour.load(task, tasks.ZERO)}
@@ -83,7 +86,7 @@ def run(lm, task: str) -> None:
         for w, (n_mean, mean) in means.items():
             replies = patched_replies(lm, prompts, sorted(heads), mean)
             got = [scoring.answer(r) for r in replies]
-            hits = [scoring.correct(a, answers[i]) for a, i in zip(got, items)]
+            hits = [scoring.correct(a, answers[i], task in tasks.CASED) for a, i in zip(got, items)]
             for version, n in users:
                 rows.append(dict(task=task, version=version, n_heads=int(n), template=w, n_mean=n_mean,
                                  n_items=len(items), accuracy=sum(hits) / len(items)))

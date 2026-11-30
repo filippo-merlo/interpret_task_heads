@@ -1,17 +1,25 @@
-"""The 14 simple tasks of Yang et al. (2026): datasets, prompts, the item split and the task words.
+"""The tasks: datasets, prompts, the item split and the task words.
 
-Prompts are raw text with BOS, built as in Yang et al.'s ``src/Shared_utils/prompt_utils.py`` (f81ef39):
-- ``inst0`` ... ``inst4``: their first five instruction templates (the sixth is unused in their code and paper);
+72 tasks: the 54 of Todd et al. (2024) that Davidson et al. (2025) give instructions for, and the 18 two-hop
+tasks of Yang et al. (2026), all as released by Yang et al. (f81ef39, ``datasets/<folder>/<task>.json``).
+Items whose input holds ``;`` or a line break are left out (34 items, none of the first 14 tasks): they
+would break the one-shot and zero-shot prompts.
+
+Prompts are raw text with BOS, built as in Yang et al.'s ``src/Shared_utils/prompt_utils.py``:
+- ``inst0`` ... ``inst4``: five instruction templates per task (``materials/templates.json``), a cloze and
+  four of the form ``"<instruction> Q: {input}\nA:"``. Yang et al.'s first five where they wrote them
+  (marked ``yang``, checked against their ``instruction_dict.json``), ours elsewhere (``ours``). A template
+  may hold the query more than once;
 - ``shot1``: one ``" in: out;"`` example (the previous item in file order, wrapping round) before ``" query:"``;
 - ``zero``: ``" query:"``, the zero-shot prompt that head sets are patched into.
 
 Each task's items are shuffled once (seed 0) and cut into two halves: heads and means come from half A,
 the patched items from half B. Some datasets list an item twice; a half-B item that repeats a half-A item
-exactly (same input and output) is never patched (``copies_of_a``; 12 items of product-company, none elsewhere).
+exactly (same input and output) is never patched (``copies_of_a``).
 
 Task words (``materials/task_words.json``): for each version and task, the five templates with the task
 words in brackets. A prompt token is a task word when it overlaps a bracketed span; the query and BOS
-never are.
+never are. Not every task has task words yet (``has_task_words``).
 """
 
 from __future__ import annotations
@@ -24,9 +32,6 @@ import numpy as np
 
 from ith import MATERIALS, YANG
 
-TASKS = ("antonym", "synonym", "singular-plural", "present-past", "country-capital", "country-currency",
-         "landmark-country", "park-country", "product-company", "next_item", "prev_item",
-         "english-french", "english-german", "english-spanish")
 TEMPLATES = tuple(f"inst{i}" for i in range(5))
 SHOT1, ZERO = "shot1", "zero"
 WORDINGS = (*TEMPLATES, SHOT1, ZERO)
@@ -34,16 +39,38 @@ VERSIONS = ("tfidf", "yang", "pham")  # sources of the task words; tfidf is the 
 SPLIT_SEED = 0
 CAP = 100  # prompts per mean, and patched items per task
 BATCH = 20  # Yang et al.'s batch size
+# Tasks whose answer is a letter or a word in a given case: their score keeps letter case, since ignoring it
+# would count the input's own letter (or the input itself, for capitalize) as correct.
+CASED = frozenset({"capitalize", "capitalize_first_letter", "capitalize_second_letter", "capitalize_last_letter",
+                   "lowercase_first_letter", "lowercase_last_letter", "next_capital_letter"})
+
+
+@functools.cache
+def _materials() -> dict:
+    """Every task's type, dataset folder and five templates with their origin, in display order."""
+    out = json.loads((MATERIALS / "templates.json").read_text())
+    yang = json.loads((YANG / "datasets" / "dataset_info" / "instruction_dict.json").read_text())
+    for task, m in out.items():
+        assert len(m["templates"]) == len(TEMPLATES) and all("{input}" in t for t in m["templates"]), task
+        for i, (t, origin) in enumerate(zip(m["templates"], m["origin"])):
+            assert origin in ("yang", "ours") and (origin == "ours" or yang[task][str(i)] == t), (task, i)
+    return out
+
+
+TASKS = tuple(_materials())
+TYPES = {task: m["type"] for task, m in _materials().items()}
+
+
+def template_text(task: str, wording: str) -> str:
+    """The instruction template ``inst<k>`` of a task, with ``{input}`` where the query goes."""
+    return _materials()[task]["templates"][TEMPLATES.index(wording)]
 
 
 @functools.cache
 def dataset(task: str) -> list[dict]:
-    return json.loads((YANG / "datasets" / "abstractive" / f"{task}.json").read_text())
-
-
-@functools.cache
-def instruction_dict() -> dict:
-    return json.loads((YANG / "datasets" / "dataset_info" / "instruction_dict.json").read_text())
+    """The task's items in file order, less those whose input holds ``;`` or a line break."""
+    path = YANG / "datasets" / _materials()[task]["folder"] / f"{task}.json"
+    return [d for d in json.loads(path.read_text()) if ";" not in d["input"] and "\n" not in d["input"]]
 
 
 def prompts(task: str, wording: str) -> tuple[list[str], list[str]]:
@@ -54,8 +81,8 @@ def prompts(task: str, wording: str) -> tuple[list[str], list[str]]:
     if wording == SHOT1:
         texts = [f" {data[i - 1]['input']}: {data[i - 1]['output']}; {data[i]['input']}:" for i in range(len(data))]
         return texts, [" " + d["output"] for d in data]
-    template = instruction_dict()[task][wording[4:]]
-    return [template.format(input=d["input"]) for d in data], [" " + d["output"] for d in data]
+    text = template_text(task, wording)
+    return [text.format(input=d["input"]) for d in data], [" " + d["output"] for d in data]
 
 
 @functools.cache
@@ -95,14 +122,23 @@ def task_word_spans(version: str, task: str, template: str) -> tuple[str, tuple[
         last = m.end()
     plain.append(marked[last:])
     text = "".join(plain)
-    assert text == instruction_dict()[task][template[4:]], (version, task, template)
+    assert text == template_text(task, template), (version, task, template)
+    assert all("{input}" not in text[a:b] for a, b in spans), (version, task, template)
     return text, tuple(spans)
 
 
+def has_task_words(task: str) -> bool:
+    """Whether every version gives task words for ``task``."""
+    marked = json.loads((MATERIALS / "task_words.json").read_text())
+    return all(task in marked[v] for v in VERSIONS)
+
+
 def task_word_mask(version: str, task: str, template: str, query: str, offsets: list[tuple[int, int]]) -> np.ndarray:
-    """Which tokens of the prompt ``template.format(input=query)`` are task words (tokenizer offsets given)."""
+    """Which tokens of the prompt ``template.format(input=query)`` are task words (tokenizer offsets given).
+
+    Each span is shifted by the length the query adds at every ``{input}`` before it."""
     text, spans = task_word_spans(version, task, template)
-    at = text.index("{input}")
-    shift = len(query) - len("{input}")
-    spans = [(s, e) if e <= at else (s + shift, e + shift) for s, e in spans]
-    return np.array([i > 0 and any(a < e and b > s for s, e in spans) for i, (a, b) in enumerate(offsets)])
+    slots = [m.start() for m in re.finditer(re.escape("{input}"), text)]
+    grow = len(query) - len("{input}")
+    shifted = [(s + grow * sum(at < s for at in slots), e + grow * sum(at < s for at in slots)) for s, e in spans]
+    return np.array([i > 0 and any(a < e and b > s for s, e in shifted) for i, (a, b) in enumerate(offsets)])

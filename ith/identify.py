@@ -11,7 +11,9 @@ a head's score is ``sum over task-word positions of max(R_j, 0)``, averaged over
 hold a task word. The set of size ``N`` is the ``N`` best-scoring heads, ties to the lower layer, then head.
 
 Writes ``results/heads/<task>.json``: the pool, and per version the score of every head
-(index ``layer * n_heads + head``) and the sets of ``SIZES`` heads as ``[layer, head]`` pairs.
+(index ``layer * n_heads + head``) and the sets of ``SIZES`` heads as ``[layer, head]`` pairs. A task with no
+usable template is not identified; a task without task words (``tasks.has_task_words``) gets its relevance
+rows only, and its scores and sets once the words exist.
 """
 
 from __future__ import annotations
@@ -33,6 +35,8 @@ def pool(task: str) -> list[tuple[str, int]]:
     """The identification prompts as (template, item)."""
     correct = {w: behaviour.correct_items(task, w, "A")[:tasks.CAP] for w in tasks.TEMPLATES}
     used = [w for w in tasks.TEMPLATES if len(correct[w]) >= MIN_CORRECT]
+    if not used:
+        return []
     per = POOL // len(used)
     return [(w, i) for w in used for i in correct[w][:per]]
 
@@ -81,7 +85,13 @@ def run(lm, task: str) -> None:
     path = HEADS / f"{task}.json"
     if path.exists():
         return
+    if not pool(task):
+        print(f"identify {task}: no template has {MIN_CORRECT} correct prompts on half A; not identified", flush=True)
+        return
     rel = relevance(lm, task)
+    if not tasks.has_task_words(task):
+        print(f"identify {task}: relevance rows kept; no task words yet, so no scores or sets", flush=True)
+        return
     n_heads = lm.spec.n_heads
     out = {"pool": {"prompts": len(rel["items"]),
                     "per_template": {w: int((rel["templates"] == w).sum()) for w in tasks.TEMPLATES},
