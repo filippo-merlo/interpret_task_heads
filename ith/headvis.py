@@ -16,6 +16,7 @@ and "max" scores skip the BOS key, where most heads park most of their attention
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 
 import numpy as np
@@ -362,8 +363,8 @@ def decoded_chips_html(frame: pd.DataFrame) -> str:
 
 # ---- head sets: what every head of a set writes, on one task or several ---------------------------
 #
-# The readouts end in the model's final norm, which undoes any scale, so the mean decodes as the patched
-# vector (``ALPHA`` times the mean) does.
+# The readouts end in the model's final norm, which undoes any scale, so the mean decodes as the vector that
+# stage 3 adds (``patch.SCALE`` times the mean) does.
 
 TIE_CUT = 100  # a top-k is cut from a top-100 ranking, as in the task-word readings (bf16 logits tie)
 _KEPT: dict = {}  # task_states and patched_mean results, kept for the kernel's life
@@ -417,21 +418,18 @@ def task_states(lm, task: str, wording: str, first: int, count: int) -> torch.Te
     return _keep(("states", task, wording, first, count), make)
 
 
-def patched_mean(lm, task: str, wording: str) -> tuple[torch.Tensor | None, int]:
-    """The mean ``z`` that stage 3 patches in -- ``patch.mean_z`` over the first ``tasks.CAP`` correctly
-    answered prompts of half A -- as ``[1, n_layers, d_source]``, and how many prompts it averages. None when
-    the wording has no behaviour run or fewer than ``patch.MIN_MEAN`` such prompts."""
-    from ith import behaviour, patch, tasks
+def patched_mean(lm, task: str) -> tuple[torch.Tensor | None, int]:
+    """The task's mean ``z``, the one stage 3 adds to the heads (``patch.mean_z``), as ``[1, n_layers,
+    d_source]``, and how many prompts it averages; None and 0 for a task that is not studied."""
+    from ith import patch, ranks
 
     def make():
-        found = behaviour.path(task, wording).exists()
-        items = behaviour.correct_items(task, wording, "A")[:tasks.CAP] if found else []
-        if len(items) < patch.MIN_MEAN:
-            return None, len(items)
-        texts = tasks.prompts(task, wording)[0]
-        return patch.mean_z(lm, [lm.tokenizer(texts[i]).input_ids for i in items])[None], len(items)
+        if not ranks.studied(task):
+            return None, 0
+        n, mean = patch.mean_z(lm, task)
+        return mean[None], n
 
-    return _keep(("mean", task, wording), make)
+    return _keep(("mean", task), make)
 
 
 @torch.no_grad()
@@ -480,7 +478,7 @@ def _chip(token: str, shade: float, label: str, title: str, mark: str | None = N
             + (f" <b>{label}</b>" if label else "") + "</span>")
 
 
-def _marker(lists: dict[str, frozenset[str]], prompt_task: str | None, set_task: str | None):
+def list_marker(lists: dict[str, frozenset[str]], prompt_task: str | None, set_task: str | None):
     """word -> "prompt" (in the prompt task's list), "set" (in the set task's list), or None."""
     own = lists.get(prompt_task, frozenset())
     other = lists.get(set_task, frozenset()) if set_task != prompt_task else frozenset()
@@ -529,10 +527,12 @@ _TABLE_CSS = ("border-collapse:collapse;font-size:12px;width:100%",
 
 def set_panel_html(tops: dict[tuple[int, int], np.ndarray], heads: list[tuple[int, int]], score: np.ndarray,
                    n_heads: int, k: int, tokenizer, *, lists: dict[str, frozenset[str]], prompt_task: str | None,
-                   set_task: str, n_chips: int = 8, unit: str = "prompts") -> tuple[str, str, str]:
-    """The set view: chips pooled over the set, a table of each head's top tokens in the order of ``heads``,
-    and a line on which list the outlines and the task-word column use."""
-    marker = _marker(lists, prompt_task, set_task)
+                   set_task: str, n_chips: int | None = None, unit: str = "prompts") -> tuple[str, str, str]:
+    """The set view: chips pooled over the set, a table of each head's ``n_chips`` (by default ``k``) most
+    frequent top tokens in the order of ``heads``, and a line on which list the outlines and the task-word
+    column use."""
+    n_chips = n_chips or k
+    marker = list_marker(lists, prompt_task, set_task)
     ref_task = prompt_task if prompt_task in lists else set_task if set_task in lists else None
     words = lists.get(ref_task, frozenset())
     ranks = lrp_ranks(score, n_heads)
@@ -549,7 +549,8 @@ def set_panel_html(tops: dict[tuple[int, int], np.ndarray], heads: list[tuple[in
     summary = (_chips(pooled, tokenizer, marker, 30, unit="head readouts")
                + (f'<div style="font-size:12px;opacity:.8;margin-top:4px">{line}</div>' if ref_task else ""))
     table, th, td = _TABLE_CSS
-    head_cells = ["LRP-T rank", "head", "LRP-T score", f"task words<br>({ref_task or '—'})", f"top {k} tokens"]
+    head_cells = ["LRP-T rank", "head", "LRP-T score", f"task words<br>({ref_task or '—'})",
+                  f"top {k} tokens" + (f" (the {n_chips} most frequent)" if rows > 1 and n_chips != k else "")]
     body = []
     for h in heads:
         hit = "—" if not ref_task else (f"{hits[h]:.0%}" if rows > 1 else ("yes" if hits[h] else "no"))
@@ -589,11 +590,172 @@ def across_html(columns: list[tuple[str, str, dict | None]], heads: list[tuple[i
             if tops is None:
                 cells.append(f'<td style="{td}">—</td>')
                 continue
-            marker = _marker(lists, task, task)
+            marker = list_marker(lists, task, task)
             cells.append(f'<td style="{td};min-width:150px">{_chips(tops[h], tokenizer, marker, n_chips, size=11)}</td>')
         body.append("<tr>" + "".join(cells) + "</tr>")
     return (f'<div style="overflow-x:auto"><table style="{table}"><thead><tr>{"".join(head_row)}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div>')
+
+
+# ---- sums of heads: added head outputs, read with J-head or Logit-head -------------------------------
+#
+# A head's readout vector is its slice of z times its columns of J^z (J-head) or W_O (Logit-head). Vectors of
+# several heads, each times a coefficient, are added and the sum goes through the final norm and the
+# unembedding, as any readout. The norm only rescales (by 1/rms of the sum) before its gain g, so the sum's
+# logit of a token t is exactly the sum over terms of (w_t * g) . v_i / rms(sum): what each term adds.
+
+_TERM = re.compile(r"(?P<sign>[+-])?\s*(?:(?P<coef>\d+(?:\.\d*)?|\.\d+)\s*\*?\s*)?"
+                   r"(?P<what>L\d+\s*H\d+|set\b|[\w\-]+/\w+/\d+)(?:\s*@\s*(?P<src>[\w\-]+))?", re.IGNORECASE)
+_SEPARATORS = " \t\n,;"
+LOGIT_CHUNK = 16384  # vocabulary rows multiplied at once in float32
+
+
+def _term_label(coef: float, name: str, source: str | None) -> str:
+    size = "" if abs(coef) == 1 else f"{abs(coef):g} "
+    return ("−" if coef < 0 else "+") + f" {size}{name}" + (f" @ {source}" if source else "")
+
+
+def parse_terms(text: str, *, sets: dict[str, list], current: list[tuple[int, int]], n_layers: int,
+                n_heads: int) -> tuple[list[dict], str]:
+    """The terms of a sum: each a signed coefficient (1 by default), then a head (``L13H22``), ``set`` (the
+    set ``current``) or an identified set (``antonym/tfidf/40``, a key of ``sets``), then optionally
+    ``@ task`` to read that task's mean instead of the default activations. Terms are separated by line
+    breaks, commas or their signs. Returns the terms (``coef``, ``heads``, ``source``, ``label``) and an
+    empty string, or no terms and what could not be read."""
+    from ith import tasks
+
+    terms, last = [], 0
+
+    def leftover(part):
+        return part.strip(_SEPARATORS)
+
+    for m in _TERM.finditer(text):
+        if leftover(text[last:m.start()]):
+            return [], f"Not a term: `{leftover(text[last:m.start()])}`"
+        last = m.end()
+        coef = float(m["coef"]) if m["coef"] else 1.0
+        coef = -coef if m["sign"] == "-" else coef
+        what = re.sub(r"\s+", "", m["what"])
+        if what.lower() == "set":
+            if not current:
+                return [], "`set` stands for the set of the Head set tab, and there is none."
+            heads, name = list(current), "set"
+        elif "/" in what:
+            if what not in sets:
+                return [], f"No identified set `{what}` (they are listed under Identified sets)."
+            heads, name = list(sets[what]), what
+        else:
+            layer, head = parse_heads(what)[0]
+            if not (0 <= layer < n_layers and 0 <= head < n_heads):
+                return [], f"No head `{what}`."
+            heads, name = [(layer, head)], head_label(layer, head)
+        source = m["src"]
+        if source is not None and source not in tasks.TASKS:
+            return [], f"No task `{source}`."
+        terms.append({"coef": coef, "heads": heads, "source": source, "label": _term_label(coef, name, source)})
+    if leftover(text[last:]):
+        return [], f"Not a term: `{leftover(text[last:])}`"
+    return terms, ""
+
+
+@torch.no_grad()
+def head_sum(lm, z: torch.Tensor, heads: list[tuple[int, int]], readout: str) -> torch.Tensor:
+    """The readout vectors of ``heads`` added up, ``[d_model]`` in float32, from ``z`` ``[n_layers, d_source]``:
+    ``all_heads_transported`` per layer, then the heads asked for."""
+    from src.readout import all_heads_transported
+
+    total = torch.zeros(lm.spec.d_model, dtype=torch.float32, device=lm.device)
+    for layer in sorted({l for l, _ in heads}):
+        hs = [h for l, h in heads if l == layer]
+        vectors = all_heads_transported(lm.jz[layer], z[layer].to(lm.device), lm.spec, arm=readout,
+                                        w_o=lm.w_o[layer])
+        total += vectors[hs].float().sum(0)
+    return total
+
+
+def _final(lm):
+    """The unembedding matrix, the final norm's gain in float32 (None without one) and its epsilon."""
+    from src.heads import norm_gain
+
+    norm, head = lm.model._final_norm, lm.model._lm_head
+    if getattr(head, "bias", None) is not None:
+        raise ValueError("an unembedding with a bias is not split into terms")
+    gain = norm_gain(norm).float() if any(True for _ in norm.parameters()) else None
+    return head.weight, gain, float(getattr(norm, "variance_epsilon", getattr(norm, "eps", 1e-6)))
+
+
+@torch.no_grad()
+def sum_readout(lm, vectors: list[torch.Tensor], k: int) -> dict[str, np.ndarray]:
+    """The readout of the sum of ``vectors`` (one ``[d_model]`` per term), in float32: its top ``k`` tokens
+    (``top``) and their logits (``logit``), each term's part of those logits (``parts`` ``[k, terms]``, adding
+    up to ``logit``), and each term's own top ``k`` read alone (``own`` ``[terms, k]``)."""
+    weight, gain, eps = _final(lm)
+    stack = torch.stack(vectors).to(lm.device, torch.float32)
+
+    def into_unembedding(x):  # the final norm: x / rms(x), times the gain
+        y = x * torch.rsqrt(x.pow(2).mean() + eps)
+        return y if gain is None else y * gain
+
+    def logits(x):
+        y = into_unembedding(x)
+        return torch.cat([weight[i:i + LOGIT_CHUNK].float() @ y for i in range(0, len(weight), LOGIT_CHUNK)])
+
+    total = stack.sum(0)
+    full = logits(total)
+    top = full.topk(k).indices
+    rows = weight[top].float() * (1 if gain is None else gain)
+    parts = (rows @ stack.T) * torch.rsqrt(total.pow(2).mean() + eps)
+    own = np.stack([logits(v).topk(k).indices.cpu().numpy() for v in stack])
+    return {"top": top.cpu().numpy(), "logit": full[top].cpu().numpy(), "parts": parts.cpu().numpy(), "own": own}
+
+
+def terms_html(terms: list[dict], sources: list[str], own: np.ndarray, tokenizer, marker, n: int = 10) -> str:
+    """One row per term: its label, how many heads, where its activations come from, its own top ``n``."""
+    import html
+
+    table, th, td = _TABLE_CSS
+    heads = ["#", "term", "heads", "activations", f"read alone, top {n}"]
+    body = []
+    for i, (term, source) in enumerate(zip(terms, sources)):
+        cells = [str(i + 1), html.escape(term["label"]), str(len(term["heads"])), html.escape(source),
+                 _chips(own[i][None, :n], tokenizer, marker, n)]
+        body.append("<tr>" + "".join(f'<td style="{td}">{c}</td>' for c in cells) + "</tr>")
+    return (f'<table style="{table}"><thead><tr>' + "".join(f'<th style="{th}">{c}</th>' for c in heads)
+            + "</tr></thead><tbody>" + "".join(body) + "</tbody></table>")
+
+
+def sum_html(result: dict[str, np.ndarray], terms: list[dict], tokenizer, marker) -> tuple[str, str]:
+    """The sum's top tokens as chips (in rank order), and a table splitting each one's logit into what each
+    term adds (blue: raises it, orange: lowers it; shade relative to the largest part shown)."""
+    import html
+
+    top, logit, parts, own = result["top"], result["logit"], result["parts"], result["own"]
+    chips = _chips(top[None], tokenizer, marker, len(top))
+    table, th, td = _TABLE_CSS
+    biggest = float(np.abs(parts).max()) or 1.0
+    head_row = (f'<th style="{th}">rank</th><th style="{th}">token</th><th style="{th};text-align:right">logit</th>'
+                + "".join(f'<th style="{th};text-align:right" title="{html.escape(t["label"])}">#{i + 1}<br>'
+                          f'<span style="font-weight:400;opacity:.75">{html.escape(t["label"])}</span></th>'
+                          for i, t in enumerate(terms))
+                + f'<th style="{th}">in the own top {len(top)} of</th>')
+    body = []
+    for r, t in enumerate(top):
+        token = tokenizer.decode([int(t)])
+        cells = [f'<td style="{td}">{r}</td>',
+                 f'<td style="{td}">{_chip(token, 0, "", f"token id {int(t)}", marker(token_word(int(t))))}</td>',
+                 f'<td style="{td};text-align:right"><b>{logit[r]:.2f}</b></td>']
+        for i in range(len(terms)):
+            v = float(parts[r, i])
+            color = "42,120,214" if v >= 0 else "235,104,52"
+            cells.append(f'<td style="{td};text-align:right;background:rgba({color},{0.8 * abs(v) / biggest:.3f})">'
+                         f"{v:+.2f}</td>")
+        found = [str(i + 1) for i in range(len(terms)) if int(t) in own[i]]
+        cells.append(f'<td style="{td}">' + (", ".join(f"#{x}" for x in found) if found else "<i>only the sum</i>")
+                     + "</td>")
+        body.append("<tr>" + "".join(cells) + "</tr>")
+    breakdown = (f'<div style="overflow-x:auto"><table style="{table}"><thead><tr>{head_row}</tr></thead>'
+                 f'<tbody>{"".join(body)}</tbody></table></div>')
+    return chips, breakdown
 
 
 VIEWER_THRESHOLD = 0.002  # attention below this is left out of the page (BOS is always kept)

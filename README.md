@@ -79,7 +79,9 @@ it shows:
 
 The identified sets are listed under "Identified sets". The "Head set" tab shows what every head of a
 set writes (a task's LRP-T set, or the shared set), with the words of the task's list outlined: at the
-last token of the prompts, at the mean that is patched in, and on other tasks side by side. From a laptop, run
+last token of the prompts, at the mean that is patched in, and on other tasks side by side. The "Add heads"
+tab adds head outputs (single heads or sets, with coefficients, optionally from another task's mean), reads
+the sum with J-head or Logit-head, and splits each top token's logit into what each term adds. From a laptop, run
 `ssh -N -L 2719:localhost:2719 <node>` and open http://localhost:2719. You can also open the
 notebook in VS Code's marimo extension with this repository's `.venv`.
 

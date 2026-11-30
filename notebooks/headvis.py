@@ -1,8 +1,9 @@
 """HeadVis on the task prompts: what one attention head attends to and writes, Neuronpedia-style.
 
-Two views: *One head* (attention, scores and readouts of a head) and *Head set* (what every head of an
+Three views: *One head* (attention, scores and readouts of a head), *Head set* (what every head of an
 identified LRP-T set writes, per task or shared: at the last token of the prompts, at the mean that is
-patched in, and on other tasks).
+patched in, and on other tasks) and *Add heads* (head outputs times coefficients, added up and read with
+J-head or Logit-head, with each term's part of every logit).
 
     uv run marimo run  notebooks/headvis.py --headless --port 2719   # app view
     uv run marimo edit notebooks/headvis.py --headless --port 2719   # with the code
@@ -102,7 +103,7 @@ def _(headvis, mo, tasks):
                              label="Custom text: one prompt per block, blocks separated by a line `---`")
     chat = mo.ui.checkbox(label="chat template")
     task_choice = mo.ui.dropdown(options=list(tasks.TASKS), value="antonym", label="Task")
-    wording = mo.ui.dropdown(options=list(tasks.WORDINGS), value="inst1", label="Wording")
+    wording = mo.ui.dropdown(options=[*tasks.WORDINGS, tasks.QA], value="inst1", label="Wording")
     first = mo.ui.number(start=0, stop=5000, value=0, label="From item")
     count = mo.ui.number(start=1, stop=50, value=10, label="Items")
 
@@ -116,6 +117,7 @@ def _(headvis, mo, tasks):
     target_text = mo.ui.text(value="", placeholder="e.g.  cold", label="Rank a token")
     decoded_where = mo.ui.radio(options=["at the last token", "at every position"], value="at the last token",
                                 inline=True)
+    decoded_k = mo.ui.number(start=5, stop=headvis.TIE_CUT, value=10, label="top")
     word = mo.ui.text(value="", placeholder="e.g.  cold", label="Word")
     word_variants = mo.ui.checkbox(value=True, label="case and leading-space variants")
     word_k = mo.ui.number(start=1, stop=1000, value=10, label="in the top")
@@ -129,6 +131,7 @@ def _(headvis, mo, tasks):
         chat,
         count,
         custom,
+        decoded_k,
         decoded_where,
         first,
         lowest,
@@ -154,20 +157,23 @@ def _(headvis, mo, tasks):
     FOLLOW = "the prompts' task"
     _sizes = sorted({n for by in SET_DATA.values() for d in by.values() for n in d["sets"]}) or [40]
     set_task = mo.ui.dropdown(options=[FOLLOW, *SET_DATA], value=FOLLOW, searchable=True, label="Heads of")
-    set_version = mo.ui.dropdown(options=list(tasks.VERSIONS), value="tfidf", label="task words")
+    _versions = [v for v in tasks.VERSIONS if any(v in by for by in SET_DATA.values())] or ["tfidf"]
+    set_version = mo.ui.dropdown(options=_versions, value=_versions[0], label="task words")
     set_size = mo.ui.dropdown(options=[str(n) for n in _sizes], value=str(_sizes[-1]), label="size")
     set_order = mo.ui.dropdown(options={"LRP-T score": "score", "layer": "layer"}, value="LRP-T score",
                                label="order by")
     set_readout = mo.ui.radio(options={"J-head": "jhead", "Logit-head": "logithead"}, value="J-head", inline=True)
     set_k = mo.ui.number(start=1, stop=headvis.TIE_CUT, value=10, label="top")
     set_mode = mo.ui.radio(options={"the last token of each prompt": "prompts",
-                                    "the mean over correct half-A prompts (what is patched in)": "mean"},
+                                    "the task's mean (what is patched in)": "mean"},
                            value="the last token of each prompt", inline=True)
     across_on = mo.ui.switch(value=False, label="Decode on other tasks")
+    across_n = mo.ui.number(start=1, stop=headvis.TIE_CUT, value=3, label="tokens per cell")
     return (
         FOLLOW,
         LISTS,
         SET_DATA,
+        across_n,
         across_on,
         set_k,
         set_mode,
@@ -232,10 +238,19 @@ def _(chat, count, custom, first, lm, mo, re, source, task_choice, tasks, wordin
 
 
 @app.cell(hide_code=True)
+def _(headvis, lm, mo, prompts):
+    # Every layer's z at the last token of each prompt, for the Head set and Add heads tabs.
+    with mo.status.spinner(f"Reading the last token of {len(prompts)} prompt(s)"):
+        prompt_states = headvis.last_states(lm, [ids for _, ids in prompts])
+    return (prompt_states,)
+
+
+@app.cell(hide_code=True)
 def _(
     headvis,
     lm,
     mo,
+    prompt_states,
     prompts,
     set_heads,
     set_k,
@@ -245,30 +260,25 @@ def _(
     set_version,
     source,
     task_choice,
-    tasks,
     wording,
 ):
-    # What every head of the set writes: one readout per prompt, or one of the mean that is patched in.
+    # What every head of the set writes: one readout per prompt, or one of the task's mean.
     set_tops, set_source, set_unit, set_message = None, "", "prompts", ""
     if not set_heads:
         set_message = (f"No set of this size from the **{set_version.value}** task words for **{set_of}**. "
                        "Pick another task, task words or size.")
     elif set_mode.value == "mean" and source.value != "task":
-        set_message = "The patched mean needs task prompts: set *Prompts* to task."
+        set_message = "The task's mean needs task prompts: set *Prompts* to task."
     else:
         if set_mode.value == "mean":
-            with mo.status.spinner(f"Mean over the correct half-A prompts of {task_choice.value} {wording.value}"):
-                _z, _n = headvis.patched_mean(lm, task_choice.value, wording.value)
-            set_source = (f"the mean over the {_n} correctly answered half-A prompts of {task_choice.value} "
-                          f"{wording.value}" + ("" if wording.value in tasks.TEMPLATES else
-                                                " (only the five templates' means are patched)"))
+            with mo.status.spinner(f"The mean of {task_choice.value}"):
+                _z, _n = headvis.patched_mean(lm, task_choice.value)
+            set_source = f"the mean of {task_choice.value} ({_n} prompts, the one patched in)"
             if _z is None:
-                set_message = (f"{task_choice.value} {wording.value} has {_n} correctly answered prompts in half A, "
-                               "too few for a mean.")
+                set_message = f"{task_choice.value} is not studied, so it has no mean."
             set_unit = "means"
         else:
-            with mo.status.spinner(f"Reading {len(set_heads)} heads on {len(prompts)} prompt(s)"):
-                _z = headvis.last_states(lm, [ids for _, ids in prompts])
+            _z = prompt_states
             set_source = (f"the last token of {len(prompts)} prompt(s)"
                           + (f" of {task_choice.value} {wording.value}" if source.value == "task" else ""))
         if _z is not None:
@@ -316,6 +326,7 @@ def _(
 @app.cell(hide_code=True)
 def _(
     LISTS,
+    across_n,
     across_on,
     across_tasks,
     count,
@@ -332,8 +343,8 @@ def _(
     wording,
 ):
     # The same heads on other tasks: each task's own prompts (the wording and items above) or own mean.
-    _controls = mo.hstack([across_on, across_tasks], justify="start", gap=2, align="center")
-    _what = (f"each task's own patched mean under {wording.value}" if set_mode.value == "mean" else
+    _controls = mo.hstack([across_on, across_tasks, across_n], justify="start", gap=2, align="center")
+    _what = ("each task's own mean" if set_mode.value == "mean" else
              f"items {int(first.value)}–{int(first.value) + int(count.value) - 1} of each task under {wording.value}")
     if not set_heads:
         across_panel = mo.md("")
@@ -344,8 +355,8 @@ def _(
         with mo.status.spinner(f"Reading {len(set_heads)} heads on {len(across_tasks.value)} task(s)"):
             for _t in across_tasks.value:
                 if set_mode.value == "mean":
-                    _z, _n = headvis.patched_mean(lm, _t, wording.value)
-                    _note = f"mean of {_n} prompts" if _z is not None else f"{_n} correct, no mean"
+                    _z, _n = headvis.patched_mean(lm, _t)
+                    _note = f"mean of {_n} prompts" if _z is not None else "not studied, no mean"
                 else:
                     _z = headvis.task_states(lm, _t, wording.value, int(first.value), int(count.value))
                     _note = "no items" if _z is None else f"{len(_z)} prompts"
@@ -353,13 +364,93 @@ def _(
                 _columns.append((_t, _note, _tops))
         across_panel = mo.vstack([
             _controls,
-            mo.md(f"Read on {_what}. Each cell: the head's 3 most frequent top-{int(set_k.value)} tokens on that "
+            mo.md(f"Read on {_what}. Each cell: the head's {int(across_n.value)} most frequent "
+                  f"top-{int(set_k.value)} tokens on that "
                   "task; outlined when they are words of that task's list. ★ the set's task; *task words*: share "
                   "of the column's head readouts holding a word of its list."),
             mo.Html(headvis.across_html(_columns, set_ordered, int(set_k.value), lm.tokenizer, lists=LISTS,
-                                        set_task=set_of)),
+                                        set_task=set_of, n_chips=int(across_n.value))),
         ], gap=0.5)
     return (across_panel,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    # The Add heads view: head outputs times coefficients, added up and read like one head.
+    sum_terms = mo.ui.text_area(value="L13H22\n+ L14H5\n- L14H12", rows=6, full_width=True,
+                                label="Terms (applied when the box loses focus)")
+    sum_source = mo.ui.radio(options={"the mean over the prompts above, at their last token": "prompts",
+                                      "the task's mean (what is patched in)": "mean"},
+                             value="the mean over the prompts above, at their last token", inline=True)
+    sum_readout = mo.ui.radio(options={"J-head": "jhead", "Logit-head": "logithead"}, value="J-head", inline=True)
+    sum_k = mo.ui.number(start=1, stop=100, value=20, label="top")
+    return sum_k, sum_readout, sum_source, sum_terms
+
+
+@app.cell(hide_code=True)
+def _(
+    LISTS,
+    SETS,
+    headvis,
+    lm,
+    mo,
+    prompt_states,
+    prompt_task,
+    prompts,
+    set_heads,
+    source,
+    sum_k,
+    sum_readout,
+    sum_source,
+    sum_terms,
+    task_choice,
+):
+    _terms, _error = headvis.parse_terms(sum_terms.value, sets=SETS, current=set_heads,
+                                         n_layers=lm.spec.n_layers, n_heads=lm.spec.n_heads)
+    if not _error and not _terms:
+        _error = "Type at least one term."
+    _default = task_choice.value if sum_source.value == "mean" else None  # None: the prompts above
+    if not _error and _default and source.value != "task" and any(t["source"] is None for t in _terms):
+        _error = "The task's mean needs task prompts: set *Prompts* to task, or give every term an `@ task`."
+    _z = {}
+    if not _error:
+        with mo.status.spinner("Activations"):
+            for _t in _terms:
+                _key = _t["source"] or _default
+                if _key in _z:
+                    continue
+                if _key is None:
+                    _z[None] = (prompt_states.float().mean(0),
+                                f"the {len(prompts)} prompt(s) above, mean at the last token")
+                    continue
+                _mean, _n = headvis.patched_mean(lm, _key)
+                if _mean is None:
+                    _error = f"`{_key}` is not studied, so it has no mean."
+                    break
+                _z[_key] = (_mean[0], f"the mean of {_key} ({_n} prompts)")
+    if _error:
+        sum_panel = mo.md(f"*{_error}*")
+    else:
+        _vectors = [t["coef"] * headvis.head_sum(lm, _z[t["source"] or _default][0], t["heads"], sum_readout.value)
+                    for t in _terms]
+        _k = int(sum_k.value)
+        _result = headvis.sum_readout(lm, _vectors, _k)
+        _marker = headvis.list_marker(LISTS, prompt_task, None)
+        _chips, _breakdown = headvis.sum_html(_result, _terms, lm.tokenizer, _marker)
+        _sources = [_z[t["source"] or _default][1] for t in _terms]
+        _readout = "J-head" if sum_readout.value == "jhead" else "Logit-head"
+        sum_panel = mo.vstack([
+            mo.md("**The terms**, each read alone with " + _readout
+                  + (f". Outlined: words of {prompt_task}'s list." if prompt_task in LISTS else ".")),
+            mo.Html(headvis.terms_html(_terms, _sources, _result["own"], lm.tokenizer, _marker, n=min(_k, 10))),
+            mo.md(f"**The sum**, read with {_readout} · top {_k}, in rank order"),
+            mo.Html(_chips),
+            mo.md("**What each term adds** to the sum's logit of each of its top tokens (blue raises it, orange "
+                  "lowers it); the parts add up to the logit. *In the own top k of*: the terms that rank the token "
+                  "in their own top k read alone."),
+            mo.Html(_breakdown),
+        ], gap=0.5)
+    return (sum_panel,)
 
 
 @app.cell(hide_code=True)
@@ -513,17 +604,20 @@ def _(all_scores, get_head, headvis, lm, mo, np, prompts):
 
 
 @app.cell(hide_code=True)
-def _(detail, head, headvis, lm, mo):
+def _(decoded_k, detail, head, headvis, lm, mo):
     with mo.status.spinner("Decoding the head at every position"):
-        decodes = [headvis.decode(lm, s.ids, head) for s in detail]
+        decodes = [headvis.decode(lm, s.ids, head, k=int(decoded_k.value)) for s in detail]
     return (decodes,)
 
 
 @app.cell(hide_code=True)
-def _(decoded_where, decodes, headvis, lm, mo):
-    top_decoded = headvis.top_decoded(decodes, lm.tokenizer, last_only=decoded_where.value == "at the last token")
+def _(decoded_k, decoded_where, decodes, headvis, lm, mo):
+    _k = int(decoded_k.value)
+    top_decoded = headvis.top_decoded(decodes, lm.tokenizer, last_only=decoded_where.value == "at the last token",
+                                      n=max(15, _k))
     decoded = mo.vstack([
-        mo.hstack([mo.md("**Top decoded tokens** · % of prompts (positions) with it in the head's top 10"), decoded_where], justify="start", gap=2, align="center"),
+        mo.hstack([mo.md(f"**Top decoded tokens** · % of prompts (positions) with it in the head's top {_k}"),
+                   decoded_k, decoded_where], justify="start", gap=2, align="center"),
         mo.hstack([mo.vstack([mo.md("Logit-head"), mo.Html(headvis.decoded_chips_html(top_decoded["logithead"]))]),
                    mo.vstack([mo.md("J-head"), mo.Html(headvis.decoded_chips_html(top_decoded["jhead"]))])],
                   widths="equal", gap=2, align="start"),
@@ -628,6 +722,11 @@ def _(
     set_version,
     set_view,
     source,
+    sum_k,
+    sum_panel,
+    sum_readout,
+    sum_source,
+    sum_terms,
     target_text,
     task_choice,
     tiles,
@@ -692,10 +791,10 @@ def _(
             "the shared set (`results/shared/heads.json`), ranked by the mean TF-IDF LRP-T score over its tasks. "
             "*LRP-T rank* counts over all heads (1 = best).\n"
             "- **At the last token of each prompt**: each head's output at the last token of every prompt above, "
-            "read with J-head (or Logit-head); a token's % is the share of prompts with it in the head's top *k*. "
-            "**At the mean**: the head's mean output over the first 100 correctly answered half-A prompts of the "
-            "task and wording, exactly the vector stage 3 writes into ` x:` (times α; the readout ends in the "
-            "final norm, so the scale does not change the ranking). Tokens are then in rank order.\n"
+            "read with J-head (or Logit-head); a token's % is the share of prompts with it in the head's top *k*, "
+            "and each head shows its *k* most frequent tokens. **At the task's mean**: the head's mean output, "
+            "the one stage 3 adds at the last token of the patched prompt (`patch.mean_z`; the scale does not "
+            "matter, since the readout ends in the final norm). Tokens are then in rank order.\n"
             "- **Task words**: the share of prompts on which the head's top *k* holds a word of the task's list "
             "(`materials/word_lists.json`, 30 words, the method of `tfidf_words.tex`; a token counts as a word by "
             "its lower-cased form, as there). The lists were themselves built from J-head readings of all heads, "
@@ -704,8 +803,31 @@ def _(
             "each task's own mean; outlines and *task words* use each column's own list.")}),
     ], gap=0.75)
     # A global name, or marimo never hears of a tab change (and a rebuild would fall back to One head).
+    _sum_view = mo.vstack([
+        mo.hstack([sum_terms, mo.md(
+            "One term per line, or several joined by `+` and `-`:\n\n"
+            "- `L13H22`: one head; with a coefficient `-L14H12`, `0.5 L13H21`, `2*L14H5`;\n"
+            "- `set`: every head of the set in the Head set tab; `antonym/tfidf/40`, `shared/tfidf/20`: an "
+            "identified set (names as under Identified sets);\n"
+            "- `@ synonym` after a term: read it from that task's mean instead of the activations below, e.g. "
+            "`L13H22 - L13H22 @ synonym`.")], widths=[1, 1.3], gap=2, align="start"),
+        mo.hstack([mo.md("Activations:"), sum_source], justify="start", gap=1, align="center"),
+        mo.hstack([mo.md("Read with"), sum_readout, sum_k], justify="start", gap=1, align="center"),
+        sum_panel,
+        mo.accordion({"How the sum is read": mo.md(
+            "- **A term** is one head, or a set of heads, times its coefficient. Each head's output (its slice of "
+            "`z` at the last token) is carried to the last layer by its columns of `J^z` for J-head, or by its "
+            "columns of `W_O` for Logit-head, and the vectors are added up.\n"
+            "- **Activations**: the mean of `z` over the prompts above (set *Items* to 1 for a single prompt), or "
+            "the task's mean, the one stage 3 adds; `@ task` gives a term that task's mean.\n"
+            "- **The sum** goes through the final norm and the unembedding, as any readout (in float32 here). "
+            "The norm divides by one number, the size of the sum, before its gain, so the logit of a token is "
+            "exactly the sum of what each term adds: (unembedding row × gain) · term / size of the sum. The "
+            "table splits the logit that way. Read alone, a term is divided by its own size instead, so its "
+            "parts here are its own logits times one factor.")}),
+    ], gap=0.75)
     views = mo.ui.tabs({"One head": mo.hstack([_sidebar, _main], widths=[1.6, 3], gap=2, align="start"),
-                        "Head set": _set_view}, value=get_view(), on_change=set_view)
+                        "Head set": _set_view, "Add heads": _sum_view}, value=get_view(), on_change=set_view)
     mo.vstack([_prompt_row, views])
     return (views,)
 
