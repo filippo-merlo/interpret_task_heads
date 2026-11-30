@@ -3,7 +3,9 @@
 Neuronpedia's HeadVis (e.g. neuronpedia.org/llama3.1-8b-it/head/25/7) gives each head a few
 attention scores and the corpus sequences it attends most strongly on. Here the same kind
 of data comes from live passes over prompts we choose, for every head at once, plus the
-full pattern of a few chosen heads. Exploration only: no number here is a result.
+full pattern of a few chosen heads, and what every head of an identified set writes (on the
+prompts, at the mean that is patched in, or on other tasks). Exploration only: no number here is a
+result.
 
 Attention weights exist only under eager attention, so :func:`scan` switches the model to
 eager for its pass and back afterwards; the readouts (:func:`readouts`) use the normal
@@ -63,16 +65,33 @@ def head_label(layer: int, head: int) -> str:
     return f"L{layer}H{head}"
 
 
-def head_sets() -> dict[str, list[tuple[int, int]]]:
-    """The identified sets (``results/heads/<task>.json``), keyed ``task/version/size``."""
+SHARED = "shared"  # the key of the shared set (``ith.shared``) among the tasks of ``set_data``
+
+
+def set_data() -> dict[str, dict[str, dict]]:
+    """Per task and version (``results/heads/<task>.json``): every head's LRP-T score (``score``, index
+    ``layer * n_heads + head``) and the sets (``sets``, size -> heads). Under ``SHARED``, the shared set
+    (``results/shared/heads.json``) with the mean score over its tasks, when it exists."""
     from ith.identify import HEADS
+    from ith.shared import SETS
+
+    def entry(data):
+        return {"score": np.asarray(data["score"]),
+                "sets": {int(n): [tuple(h) for h in heads] for n, heads in data["sets"].items()}}
 
     out = {}
+    if SETS.exists():
+        shared = json.loads(SETS.read_text())
+        out[SHARED] = {shared["version"]: entry(shared)}
     for path in sorted(HEADS.glob("*.json")):
-        for version, data in json.loads(path.read_text())["versions"].items():
-            for n, heads in data["sets"].items():
-                out[f"{path.stem}/{version}/{n}"] = [tuple(h) for h in heads]
+        out[path.stem] = {version: entry(data) for version, data in json.loads(path.read_text())["versions"].items()}
     return out
+
+
+def head_sets() -> dict[str, list[tuple[int, int]]]:
+    """The identified sets, keyed ``task/version/size``."""
+    return {f"{task}/{version}/{n}": heads for task, by_version in set_data().items()
+            for version, data in by_version.items() for n, heads in data["sets"].items()}
 
 
 def token_strings(tokenizer, ids: list[int]) -> list[str]:
@@ -339,6 +358,242 @@ def decoded_chips_html(frame: pd.DataFrame) -> str:
              f'font-size:12px;white-space:pre">{html.escape(repr(r["token"])[1:-1])}'
              f' <b>{r["share"]:.0%}</b></span>' for r in frame.to_dict("records")]
     return '<div style="display:flex;flex-wrap:wrap;gap:2px">' + ("".join(chips) or "<i>none</i>") + "</div>"
+
+
+# ---- head sets: what every head of a set writes, on one task or several ---------------------------
+#
+# The readouts end in the model's final norm, which undoes any scale, so the mean decodes as the patched
+# vector (``ALPHA`` times the mean) does.
+
+TIE_CUT = 100  # a top-k is cut from a top-100 ranking, as in the task-word readings (bf16 logits tie)
+_KEPT: dict = {}  # task_states and patched_mean results, kept for the kernel's life
+_KEPT_MAX = 400
+MARKS = {"prompt": "outline:2px solid #eb6834;outline-offset:-2px",  # a word of the prompt task's list
+         "set": "outline:2px dashed #eb6834;outline-offset:-2px"}  # a word of the set task's list
+
+
+def task_lists() -> dict[str, frozenset[str]]:
+    """Each task's list of task words (``materials/word_lists.json``, the method of ``tfidf_words.tex``)."""
+    from ith import MATERIALS
+
+    data = json.loads((MATERIALS / "word_lists.json").read_text())["tasks"]
+    return {task: frozenset(w for w, _ in d["words"]) for task, d in data.items()}
+
+
+def token_word(token: int) -> str | None:
+    """The word a token id stands for under the task-word rule (``ith.words``), or None."""
+    from ith import words
+
+    vocab, word_of = words.vocabulary()
+    return vocab[word_of[token]] if word_of[token] >= 0 else None
+
+
+def _keep(key, make):
+    if key not in _KEPT:
+        if len(_KEPT) >= _KEPT_MAX:
+            _KEPT.clear()
+        _KEPT[key] = make()
+    return _KEPT[key]
+
+
+@torch.no_grad()
+def last_states(lm, ids: list[list[int]]) -> torch.Tensor:
+    """``z`` at the last token of each prompt, ``[prompts, n_layers, d_source]``, in batches of ``tasks.BATCH``
+    as the identification readings."""
+    from ith import tasks
+
+    return torch.cat([lm.last_z(ids[b:b + tasks.BATCH]) for b in range(0, len(ids), tasks.BATCH)])
+
+
+def task_states(lm, task: str, wording: str, first: int, count: int) -> torch.Tensor | None:
+    """:func:`last_states` of a task's items ``first, ..., first + count - 1`` (file order) under ``wording``,
+    on the CPU; None when the task has no item there."""
+    from ith import tasks
+
+    def make():
+        texts = tasks.prompts(task, wording)[0][first:first + count]
+        return last_states(lm, [lm.tokenizer(t).input_ids for t in texts]).cpu() if texts else None
+
+    return _keep(("states", task, wording, first, count), make)
+
+
+def patched_mean(lm, task: str, wording: str) -> tuple[torch.Tensor | None, int]:
+    """The mean ``z`` that stage 3 patches in -- ``patch.mean_z`` over the first ``tasks.CAP`` correctly
+    answered prompts of half A -- as ``[1, n_layers, d_source]``, and how many prompts it averages. None when
+    the wording has no behaviour run or fewer than ``patch.MIN_MEAN`` such prompts."""
+    from ith import behaviour, patch, tasks
+
+    def make():
+        found = behaviour.path(task, wording).exists()
+        items = behaviour.correct_items(task, wording, "A")[:tasks.CAP] if found else []
+        if len(items) < patch.MIN_MEAN:
+            return None, len(items)
+        texts = tasks.prompts(task, wording)[0]
+        return patch.mean_z(lm, [lm.tokenizer(texts[i]).input_ids for i in items])[None], len(items)
+
+    return _keep(("mean", task, wording), make)
+
+
+@torch.no_grad()
+def set_top(lm, z: torch.Tensor, heads: list[tuple[int, int]], readout: str, k: int = 10
+            ) -> dict[tuple[int, int], np.ndarray]:
+    """Each head's top-``k`` token ids under ``readout`` for every row of ``z`` (``[rows, n_layers,
+    d_source]``), ``[rows, k]`` per head: ``all_heads_transported`` per row, then only ``heads`` unembedded."""
+    from src.readout import all_heads_transported
+
+    out = {}
+    for layer in sorted({l for l, _ in heads}):
+        hs = sorted(h for l, h in heads if l == layer)
+        vectors = torch.cat([all_heads_transported(lm.jz[layer], z[r, layer].to(lm.device), lm.spec, arm=readout,
+                                                   w_o=lm.w_o[layer])[hs] for r in range(len(z))])
+        top = torch.cat([lm.model.unembed(vectors[i:i + DECODE_CHUNK]).float().topk(TIE_CUT, dim=-1).indices[:, :k]
+                         for i in range(0, len(vectors), DECODE_CHUNK)])
+        top = top.view(len(z), len(hs), k).cpu().numpy()
+        for j, h in enumerate(hs):
+            out[(layer, h)] = top[:, j]
+    return out
+
+
+def token_shares(top: np.ndarray, n: int | None = None) -> pd.DataFrame:
+    """The tokens of top-k rows ``[rows, k]``: the rows holding each (``count``, ``share``) and its mean rank
+    there (0 = top), most frequent first."""
+    rows, k = top.shape
+    frame = pd.DataFrame({"id": top.ravel().astype(int), "rank": np.tile(np.arange(k), rows)})
+    frame = (frame.groupby("id").agg(count=("rank", "size"), mean_rank=("rank", "mean")).reset_index()
+             .sort_values(["count", "mean_rank"], ascending=[False, True]))
+    frame["share"] = frame["count"] / rows
+    return (frame if n is None else frame.head(n)).reset_index(drop=True)
+
+
+def list_hits(top: np.ndarray, words: frozenset[str]) -> np.ndarray:
+    """Per row of top-k token ids ``[rows, k]``: whether some token stands for a word of ``words``."""
+    return np.array([any(token_word(int(t)) in words for t in row) for row in top], dtype=bool)
+
+
+def _chip(token: str, shade: float, label: str, title: str, mark: str | None = None, size: int = 12) -> str:
+    import html
+
+    style = (f"display:inline-block;margin:2px;padding:1px 6px;border-radius:4px;"
+             f"background:rgba(42,120,214,{min(max(shade, 0.0), 1.0):.3f});font-family:ui-monospace,monospace;"
+             f"font-size:{size}px;white-space:pre;{MARKS.get(mark, '')}")
+    return (f'<span title="{html.escape(title)}" style="{style}">{html.escape(repr(token)[1:-1])}'
+            + (f" <b>{label}</b>" if label else "") + "</span>")
+
+
+def _marker(lists: dict[str, frozenset[str]], prompt_task: str | None, set_task: str | None):
+    """word -> "prompt" (in the prompt task's list), "set" (in the set task's list), or None."""
+    own = lists.get(prompt_task, frozenset())
+    other = lists.get(set_task, frozenset()) if set_task != prompt_task else frozenset()
+    return lambda w: None if w is None else "prompt" if w in own else "set" if w in other else None
+
+
+def _chips(top: np.ndarray, tokenizer, marker, n: int, size: int = 12, unit: str = "prompts") -> str:
+    """Chips for the ``n`` most frequent tokens of ``top`` ``[rows, k]``: shaded by share, or with one row by
+    rank (and in rank order, unlabelled)."""
+    rows, k = top.shape
+    chips = []
+    for r in token_shares(top, n).itertuples():
+        word = token_word(int(r.id))
+        if rows == 1:
+            shade, label, title = 1 - r.mean_rank / k, "", f"rank {int(r.mean_rank)} (0 = top)"
+        else:
+            shade, label = r.share, f"{r.share:.0%}"
+            title = f"in the top {k} on {r.count} of {rows} {unit}; mean rank {r.mean_rank:.1f} (0 = top)"
+        mark = marker(word)
+        if mark:
+            title += f"; '{word}' is on the {'prompt' if mark == 'prompt' else 'set'} task's list"
+        chips.append(_chip(tokenizer.decode([int(r.id)]), shade, label, title, mark, size))
+    return '<div style="display:flex;flex-wrap:wrap;gap:1px">' + ("".join(chips) or "<i>none</i>") + "</div>"
+
+
+def ordered_heads(heads: list[tuple[int, int]], score: np.ndarray, n_heads: int, by: str = "score"
+                  ) -> list[tuple[int, int]]:
+    """``heads`` by LRP-T score (best first; ties to the lower layer, then head) or by layer and head."""
+    if by == "layer":
+        return sorted(heads)
+    return sorted(heads, key=lambda lh: (-score[lh[0] * n_heads + lh[1]], lh))
+
+
+def lrp_ranks(score: np.ndarray, n_heads: int) -> dict[tuple[int, int], int]:
+    """Every head's LRP-T rank (1 = best), as ``identify``: ties to the lower layer, then head."""
+    order = sorted(range(len(score)), key=lambda i: (-score[i], i))
+    return {divmod(i, n_heads): r + 1 for r, i in enumerate(order)}
+
+
+_TABLE_CSS = ("border-collapse:collapse;font-size:12px;width:100%",
+              "text-align:left;padding:3px 6px;border-bottom:1px solid rgba(128,128,128,.45);"
+              "font-weight:600;white-space:nowrap;vertical-align:bottom",
+              "padding:2px 6px;border-bottom:1px solid rgba(128,128,128,.2);vertical-align:middle;"
+              "white-space:nowrap")
+
+
+def set_panel_html(tops: dict[tuple[int, int], np.ndarray], heads: list[tuple[int, int]], score: np.ndarray,
+                   n_heads: int, k: int, tokenizer, *, lists: dict[str, frozenset[str]], prompt_task: str | None,
+                   set_task: str, n_chips: int = 8, unit: str = "prompts") -> tuple[str, str, str]:
+    """The set view: chips pooled over the set, a table of each head's top tokens in the order of ``heads``,
+    and a line on which list the outlines and the task-word column use."""
+    marker = _marker(lists, prompt_task, set_task)
+    ref_task = prompt_task if prompt_task in lists else set_task if set_task in lists else None
+    words = lists.get(ref_task, frozenset())
+    ranks = lrp_ranks(score, n_heads)
+    rows = len(next(iter(tops.values())))
+    pooled = np.concatenate([tops[h] for h in heads])
+    hits = {h: list_hits(tops[h], words).mean() for h in heads}
+    if rows == 1:
+        n_hit = sum(v > 0 for v in hits.values())
+        line = f"{n_hit} of {len(heads)} heads have a word of {ref_task}'s list in their top {k}."
+    else:
+        n_hit = sum(v >= 0.5 for v in hits.values())
+        line = (f"{n_hit} of {len(heads)} heads have a word of {ref_task}'s list in their top {k} "
+                f"on at least half the {unit}.")
+    summary = (_chips(pooled, tokenizer, marker, 30, unit="head readouts")
+               + (f'<div style="font-size:12px;opacity:.8;margin-top:4px">{line}</div>' if ref_task else ""))
+    table, th, td = _TABLE_CSS
+    head_cells = ["LRP-T rank", "head", "LRP-T score", f"task words<br>({ref_task or '—'})", f"top {k} tokens"]
+    body = []
+    for h in heads:
+        hit = "—" if not ref_task else (f"{hits[h]:.0%}" if rows > 1 else ("yes" if hits[h] else "no"))
+        cells = [str(ranks[h]), head_label(*h), f"{score[h[0] * n_heads + h[1]]:.2e}", hit,
+                 _chips(tops[h], tokenizer, marker, n_chips, unit=unit)]
+        body.append("<tr>" + "".join(f'<td style="{td}">{c}</td>' for c in cells) + "</tr>")
+    html_table = (f'<table style="{table}"><thead><tr>' + "".join(f'<th style="{th}">{c}</th>' for c in head_cells)
+                  + "</tr></thead><tbody>" + "".join(body) + "</tbody></table>")
+    legend = ("Outlined tokens are words of a task list: solid, the prompt task's"
+              + (f" ({prompt_task})" if prompt_task else "")
+              + (f"; dashed, the set task's ({set_task})" if set_task != prompt_task and set_task in lists else "")
+              + ".")
+    return summary, html_table, legend
+
+
+def across_html(columns: list[tuple[str, str, dict | None]], heads: list[tuple[int, int]], k: int, tokenizer, *,
+                lists: dict[str, frozenset[str]], set_task: str, n_chips: int = 3) -> str:
+    """Heads (rows, in the order given) by tasks (columns): each cell the head's ``n_chips`` most frequent top-k
+    tokens on that task, outlined when they stand for a word of that task's list. ``columns``: (task, a note
+    on its prompts, ``set_top`` result or None)."""
+    import html
+
+    table, th, td = _TABLE_CSS
+    head_row = [f'<th style="{th}">head</th>']
+    for task, note, tops in columns:
+        words = lists.get(task)
+        if tops is not None and words:
+            share = np.concatenate([list_hits(tops[h], words) for h in heads]).mean()
+            note += f"<br>task words {share:.0%}"
+        star = " ★" if task == set_task else ""
+        head_row.append(f'<th style="{th}" title="{html.escape(task)}">{html.escape(task)}{star}<br>'
+                        f'<span style="font-weight:400;opacity:.75">{note}</span></th>')
+    body = []
+    for h in heads:
+        cells = [f'<td style="{td}"><b>{head_label(*h)}</b></td>']
+        for task, _, tops in columns:
+            if tops is None:
+                cells.append(f'<td style="{td}">—</td>')
+                continue
+            marker = _marker(lists, task, task)
+            cells.append(f'<td style="{td};min-width:150px">{_chips(tops[h], tokenizer, marker, n_chips, size=11)}</td>')
+        body.append("<tr>" + "".join(cells) + "</tr>")
+    return (f'<div style="overflow-x:auto"><table style="{table}"><thead><tr>{"".join(head_row)}</tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div>')
 
 
 VIEWER_THRESHOLD = 0.002  # attention below this is left out of the page (BOS is always kept)

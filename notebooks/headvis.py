@@ -1,5 +1,9 @@
 """HeadVis on the task prompts: what one attention head attends to and writes, Neuronpedia-style.
 
+Two views: *One head* (attention, scores and readouts of a head) and *Head set* (what every head of an
+identified LRP-T set writes, per task or shared: at the last token of the prompts, at the mean that is
+patched in, and on other tasks).
+
     uv run marimo run  notebooks/headvis.py --headless --port 2719   # app view
     uv run marimo edit notebooks/headvis.py --headless --port 2719   # with the code
 
@@ -86,7 +90,9 @@ def _(mo):
     get_head, set_head = mo.state((25, 7))
     # The finder tab in view, so rebuilding the finder (a new word, a new score) keeps it.
     get_tab, set_tab = mo.state("By score")
-    return get_head, get_tab, set_head, set_tab
+    # The view in front (one head, or a head set), kept the same way.
+    get_view, set_view = mo.state("One head")
+    return get_head, get_tab, get_view, set_head, set_tab, set_view
 
 
 @app.cell(hide_code=True)
@@ -141,6 +147,73 @@ def _(headvis, mo, tasks):
 
 
 @app.cell(hide_code=True)
+def _(headvis, mo, tasks):
+    # The head-set view: an identified set, read head by head.
+    SET_DATA = headvis.set_data()
+    LISTS = headvis.task_lists()
+    FOLLOW = "the prompts' task"
+    _sizes = sorted({n for by in SET_DATA.values() for d in by.values() for n in d["sets"]}) or [40]
+    set_task = mo.ui.dropdown(options=[FOLLOW, *SET_DATA], value=FOLLOW, searchable=True, label="Heads of")
+    set_version = mo.ui.dropdown(options=list(tasks.VERSIONS), value="tfidf", label="task words")
+    set_size = mo.ui.dropdown(options=[str(n) for n in _sizes], value=str(_sizes[-1]), label="size")
+    set_order = mo.ui.dropdown(options={"LRP-T score": "score", "layer": "layer"}, value="LRP-T score",
+                               label="order by")
+    set_readout = mo.ui.radio(options={"J-head": "jhead", "Logit-head": "logithead"}, value="J-head", inline=True)
+    set_k = mo.ui.number(start=1, stop=headvis.TIE_CUT, value=10, label="top")
+    set_mode = mo.ui.radio(options={"the last token of each prompt": "prompts",
+                                    "the mean over correct half-A prompts (what is patched in)": "mean"},
+                           value="the last token of each prompt", inline=True)
+    across_on = mo.ui.switch(value=False, label="Decode on other tasks")
+    return (
+        FOLLOW,
+        LISTS,
+        SET_DATA,
+        across_on,
+        set_k,
+        set_mode,
+        set_order,
+        set_readout,
+        set_size,
+        set_task,
+        set_version,
+    )
+
+
+@app.cell(hide_code=True)
+def _(FOLLOW, SET_DATA, set_size, set_task, set_version, source, task_choice):
+    set_of = task_choice.value if set_task.value == FOLLOW else set_task.value
+    prompt_task = task_choice.value if source.value == "task" else None
+    _entry = SET_DATA.get(set_of, {}).get(set_version.value)
+    set_heads = [] if _entry is None else _entry["sets"].get(int(set_size.value), [])
+    set_score = None if _entry is None else _entry["score"]
+    return prompt_task, set_heads, set_of, set_score
+
+
+@app.cell(hide_code=True)
+def _(mo, set_of, task_choice, tasks):
+    # By default the set's task and others of its type (the shared set: the prompts' task and its type).
+    _anchor = set_of if set_of in tasks.TYPES else task_choice.value
+    _same = [t for t in tasks.TASKS if tasks.TYPES[t] == tasks.TYPES[_anchor] and t != _anchor]
+    across_tasks = mo.ui.multiselect(options=list(tasks.TASKS), value=[_anchor, *_same][:6], label="Tasks")
+    return (across_tasks,)
+
+
+@app.cell(hide_code=True)
+def _(headvis, lm, mo, set_head, set_heads, set_order, set_score, set_view):
+    set_ordered = (headvis.ordered_heads(set_heads, set_score, lm.spec.n_heads, set_order.value)
+                   if set_heads else [])
+
+    def _open(label):
+        if label:
+            set_head(headvis.parse_heads(label)[0])
+            set_view("One head")
+
+    open_head = mo.ui.dropdown(options=[headvis.head_label(*h) for h in set_ordered], value=None,
+                               label="Open in One head", on_change=_open)
+    return open_head, set_ordered
+
+
+@app.cell(hide_code=True)
 def _(chat, count, custom, first, lm, mo, re, source, task_choice, tasks, wording):
     def _prompts():
         if source.value == "custom text":
@@ -156,6 +229,137 @@ def _(chat, count, custom, first, lm, mo, re, source, task_choice, tasks, wordin
     prompts = [(t, ids) for t, ids in _prompts() if len(ids) >= 3]
     mo.stop(not prompts, mo.md("*No prompt of at least 3 tokens.*"))
     return (prompts,)
+
+
+@app.cell(hide_code=True)
+def _(
+    headvis,
+    lm,
+    mo,
+    prompts,
+    set_heads,
+    set_k,
+    set_mode,
+    set_of,
+    set_readout,
+    set_version,
+    source,
+    task_choice,
+    tasks,
+    wording,
+):
+    # What every head of the set writes: one readout per prompt, or one of the mean that is patched in.
+    set_tops, set_source, set_unit, set_message = None, "", "prompts", ""
+    if not set_heads:
+        set_message = (f"No set of this size from the **{set_version.value}** task words for **{set_of}**. "
+                       "Pick another task, task words or size.")
+    elif set_mode.value == "mean" and source.value != "task":
+        set_message = "The patched mean needs task prompts: set *Prompts* to task."
+    else:
+        if set_mode.value == "mean":
+            with mo.status.spinner(f"Mean over the correct half-A prompts of {task_choice.value} {wording.value}"):
+                _z, _n = headvis.patched_mean(lm, task_choice.value, wording.value)
+            set_source = (f"the mean over the {_n} correctly answered half-A prompts of {task_choice.value} "
+                          f"{wording.value}" + ("" if wording.value in tasks.TEMPLATES else
+                                                " (only the five templates' means are patched)"))
+            if _z is None:
+                set_message = (f"{task_choice.value} {wording.value} has {_n} correctly answered prompts in half A, "
+                               "too few for a mean.")
+            set_unit = "means"
+        else:
+            with mo.status.spinner(f"Reading {len(set_heads)} heads on {len(prompts)} prompt(s)"):
+                _z = headvis.last_states(lm, [ids for _, ids in prompts])
+            set_source = (f"the last token of {len(prompts)} prompt(s)"
+                          + (f" of {task_choice.value} {wording.value}" if source.value == "task" else ""))
+        if _z is not None:
+            with mo.status.spinner("Decoding the set"):
+                set_tops = headvis.set_top(lm, _z, set_heads, set_readout.value, int(set_k.value))
+    return set_message, set_source, set_tops, set_unit
+
+
+@app.cell(hide_code=True)
+def _(
+    LISTS,
+    headvis,
+    lm,
+    mo,
+    open_head,
+    prompt_task,
+    set_k,
+    set_message,
+    set_of,
+    set_ordered,
+    set_readout,
+    set_score,
+    set_source,
+    set_tops,
+    set_unit,
+):
+    if set_tops is None:
+        set_panel = mo.md(f"*{set_message}*")
+    else:
+        _summary, _table, _legend = headvis.set_panel_html(
+            set_tops, set_ordered, set_score, lm.spec.n_heads, int(set_k.value), lm.tokenizer, lists=LISTS,
+            prompt_task=prompt_task, set_task=set_of, unit=set_unit)
+        _readout = "J-head" if set_readout.value == "jhead" else "Logit-head"
+        set_panel = mo.vstack([
+            mo.md(f"**{set_of}** set, {len(set_ordered)} heads, read with {_readout} at {set_source}. {_legend}"),
+            mo.md(f"**The whole set** · tokens most often in a head's top {int(set_k.value)}, "
+                  "as a share of the set's head readouts"),
+            mo.Html(_summary),
+            mo.hstack([mo.md("**Each head**"), open_head], justify="start", gap=2, align="center"),
+            mo.Html(_table),
+        ], gap=0.5)
+    return (set_panel,)
+
+
+@app.cell(hide_code=True)
+def _(
+    LISTS,
+    across_on,
+    across_tasks,
+    count,
+    first,
+    headvis,
+    lm,
+    mo,
+    set_heads,
+    set_k,
+    set_mode,
+    set_of,
+    set_ordered,
+    set_readout,
+    wording,
+):
+    # The same heads on other tasks: each task's own prompts (the wording and items above) or own mean.
+    _controls = mo.hstack([across_on, across_tasks], justify="start", gap=2, align="center")
+    _what = (f"each task's own patched mean under {wording.value}" if set_mode.value == "mean" else
+             f"items {int(first.value)}–{int(first.value) + int(count.value) - 1} of each task under {wording.value}")
+    if not set_heads:
+        across_panel = mo.md("")
+    elif not across_on.value:
+        across_panel = mo.vstack([_controls, mo.md(f"*Switch on to read the set on the chosen tasks ({_what}).*")])
+    else:
+        _columns = []
+        with mo.status.spinner(f"Reading {len(set_heads)} heads on {len(across_tasks.value)} task(s)"):
+            for _t in across_tasks.value:
+                if set_mode.value == "mean":
+                    _z, _n = headvis.patched_mean(lm, _t, wording.value)
+                    _note = f"mean of {_n} prompts" if _z is not None else f"{_n} correct, no mean"
+                else:
+                    _z = headvis.task_states(lm, _t, wording.value, int(first.value), int(count.value))
+                    _note = "no items" if _z is None else f"{len(_z)} prompts"
+                _tops = None if _z is None else headvis.set_top(lm, _z, set_heads, set_readout.value, int(set_k.value))
+                _columns.append((_t, _note, _tops))
+        across_panel = mo.vstack([
+            _controls,
+            mo.md(f"Read on {_what}. Each cell: the head's 3 most frequent top-{int(set_k.value)} tokens on that "
+                  "task; outlined when they are words of that task's list. ★ the set's task; *task words*: share "
+                  "of the column's head readouts holding a word of its list."),
+            mo.Html(headvis.across_html(_columns, set_ordered, int(set_k.value), lm.tokenizer, lists=LISTS,
+                                        set_task=set_of)),
+        ], gap=0.5)
+    return (across_panel,)
 
 
 @app.cell(hide_code=True)
@@ -391,6 +595,7 @@ def _(detail, head, headvis, lm, mo, order, pd, target_text):
 
 @app.cell(hide_code=True)
 def _(
+    across_panel,
     chat,
     chips,
     count,
@@ -400,6 +605,7 @@ def _(
     detail,
     finder,
     first,
+    get_view,
     head,
     head_scores,
     head_ui,
@@ -412,6 +618,15 @@ def _(
     prompts,
     readout_note,
     readout_table,
+    set_k,
+    set_mode,
+    set_order,
+    set_panel,
+    set_readout,
+    set_size,
+    set_task,
+    set_version,
+    set_view,
     source,
     target_text,
     task_choice,
@@ -463,8 +678,36 @@ def _(
             "but BOS; *%* is the share of prompts (positions) with the word in the top *k*, *median* its median "
             "rank. With variants, the best rank among the word's single-token forms.")}),
     ], gap=0.75)
-    mo.vstack([_prompt_row, mo.hstack([_sidebar, _main], widths=[1.6, 3], gap=2, align="start")])
-    return
+
+    _set_view = mo.vstack([
+        mo.hstack([set_task, set_version, set_size, set_order], justify="start", gap=2, align="center"),
+        mo.hstack([mo.md("Read with"), set_readout, set_k, mo.md("at"), set_mode], justify="start", gap=1,
+                  align="center"),
+        set_panel,
+        mo.md("**Across tasks** · the same heads on other tasks"),
+        across_panel,
+        mo.accordion({"How the set view works": mo.md(
+            "- **Sets**: the LRP-T sets of `results/heads/<task>.json`, the heads with the best LRP-T score for the "
+            "chosen task words; *Heads of* follows the task of the prompts unless a task is picked. *shared* is "
+            "the shared set (`results/shared/heads.json`), ranked by the mean TF-IDF LRP-T score over its tasks. "
+            "*LRP-T rank* counts over all heads (1 = best).\n"
+            "- **At the last token of each prompt**: each head's output at the last token of every prompt above, "
+            "read with J-head (or Logit-head); a token's % is the share of prompts with it in the head's top *k*. "
+            "**At the mean**: the head's mean output over the first 100 correctly answered half-A prompts of the "
+            "task and wording, exactly the vector stage 3 writes into ` x:` (times α; the readout ends in the "
+            "final norm, so the scale does not change the ranking). Tokens are then in rank order.\n"
+            "- **Task words**: the share of prompts on which the head's top *k* holds a word of the task's list "
+            "(`materials/word_lists.json`, 30 words, the method of `tfidf_words.tex`; a token counts as a word by "
+            "its lower-cased form, as there). The lists were themselves built from J-head readings of all heads, "
+            "so a J-head match is partly built in: read them as a guide, not as a test.\n"
+            "- **Across tasks**: the same heads on each chosen task's prompts (the wording and items above), or on "
+            "each task's own mean; outlines and *task words* use each column's own list.")}),
+    ], gap=0.75)
+    # A global name, or marimo never hears of a tab change (and a rebuild would fall back to One head).
+    views = mo.ui.tabs({"One head": mo.hstack([_sidebar, _main], widths=[1.6, 3], gap=2, align="start"),
+                        "Head set": _set_view}, value=get_view(), on_change=set_view)
+    mo.vstack([_prompt_row, views])
+    return (views,)
 
 
 if __name__ == "__main__":
