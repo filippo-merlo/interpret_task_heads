@@ -95,7 +95,7 @@ ith/identify.py      head scores and sets
 ith/patch.py         patching and scoring
 ith/words.py         task words by TF-IDF: J-head readings, lists, marked template words
 ith/shared.py        a shared set: mean score over tasks, patched into every task (results/shared/)
-ith/behaviour.py     free-text replies without a patch (tables/behaviour.tex)
+ith/behaviour.py     free-text replies without a patch (data/behaviour/; not used by the study)
 ith/scoring.py       answer cut and flexible score of those replies
 ith/headvis.py       computations behind the notebook
 ```

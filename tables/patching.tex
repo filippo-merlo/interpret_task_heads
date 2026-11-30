@@ -1,67 +1,71 @@
-\begin{longtable}{@{}lccc@{}}
-\caption{Top-1 accuracy of the answer's first token on each task's test items, prompted without instruction, unpatched and with the task's TF-IDF set steered (its mean added at scale 1).}\label{tab:patching}\\
+\begin{longtable}{@{}lccccc@{}}
+\caption{Top-1 accuracy of the answer's first token on each task's test items, prompted without instruction: unpatched, with the task's TF-IDF set and with the shared set added (scale 1). $^\dagger$Every answer begins with the bare space token.}\label{tab:patching}\\
 \toprule
-Task & Unpatched & 20 heads & 40 heads \\
+ & & \multicolumn{2}{c}{20 heads} & \multicolumn{2}{c}{40 heads} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Task & Unpatched & Task & Shared & Task & Shared \\
 \midrule
 \endfirsthead
 \toprule
-Task & Unpatched & 20 heads & 40 heads \\
+ & & \multicolumn{2}{c}{20 heads} & \multicolumn{2}{c}{40 heads} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Task & Unpatched & Task & Shared & Task & Shared \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-\multicolumn{4}{@{}l}{\textit{Word relations}} \\*
-antonym & 0.01 & 0.86 & 0.88 \\
-synonym & 0.55 & 0.85 & 0.86 \\
-\multicolumn{4}{@{}l}{\textit{Morphology}} \\*
-singular--plural & 0.03 & 0.98 & 0.98 \\
-present--past & 0.01 & 0.96 & 1.00 \\
-\multicolumn{4}{@{}l}{\textit{Facts}} \\*
-country--capital & 0.05 & 0.98 & 0.98 \\
-country--currency & 0.19 & 0.90 & 0.95 \\
-landmark--country & 0.00 & 0.88 & 0.91 \\
-park--country & 0.06 & 0.97 & 0.98 \\
-product--company & 0.03 & 0.92 & 0.97 \\
-national parks & 0.00 & 0.97 & 0.97 \\
-\multicolumn{4}{@{}l}{\textit{Sequences}} \\*
-next-item & 0.26 & 0.12 & 0.26 \\
-prev-item & 0.24 & 1.00 & 0.88 \\
-\multicolumn{4}{@{}l}{\textit{Translations}} \\*
-English--French & 0.01 & 0.95 & 0.96 \\
-English--German & 0.00 & 0.93 & 0.95 \\
-English--Spanish & 0.01 & 0.96 & 0.97 \\
-\multicolumn{4}{@{}l}{\textit{Letters and spelling}} \\*
-capitalize & 0.01 & 0.83 & 0.97 \\
-capitalize first letter & 0.01 & 0.83 & 0.94 \\
-capitalize last letter & 0.05 & 0.83 & 0.91 \\
-word length & 0.00 & 0.12 & 0.31 \\
-\multicolumn{4}{@{}l}{\textit{Sentences}} \\*
-conll2003 location & 0.09 & 0.38 & 0.79 \\
-conll2003 organization & 0.60 & 0.88 & 0.92 \\
-conll2003 person & 0.24 & 0.89 & 0.92 \\
-\multicolumn{4}{@{}l}{\textit{List position}} \\*
-choose first of 3 & 0.21 & 0.85 & 0.93 \\
-choose first of 5 & 0.12 & 0.90 & 0.91 \\
-choose middle of 3 & 0.15 & 0.28 & 0.34 \\
-choose middle of 5 & 0.12 & 0.33 & 0.36 \\
-choose last of 3 & 0.25 & 0.60 & 0.80 \\
-choose last of 5 & 0.26 & 0.68 & 0.56 \\
-alphabetically last 3 & 0.11 & 0.43 & 0.44 \\
-\multicolumn{4}{@{}l}{\textit{List category}} \\*
-adjective v verb 3 & 0.20 & 0.66 & 0.84 \\
-adjective v verb 5 & 0.15 & 0.82 & 0.92 \\
-verb v adjective 3 & 0.12 & 0.16 & 0.19 \\
-verb v adjective 5 & 0.10 & 0.29 & 0.52 \\
-animal v object 3 & 0.21 & 0.89 & 0.97 \\
-animal v object 5 & 0.03 & 0.65 & 0.88 \\
-object v concept 3 & 0.25 & 0.74 & 0.86 \\
-object v concept 5 & 0.15 & 0.73 & 0.71 \\
-concept v object 3 & 0.25 & 0.56 & 0.55 \\
-concept v object 5 & 0.16 & 0.36 & 0.44 \\
-color v animal 3 & 0.31 & 0.78 & 0.88 \\
-color v animal 5 & 0.08 & 0.73 & 0.94 \\
-fruit v animal 3 & 0.04 & 0.69 & 0.92 \\
-fruit v animal 5 & 0.00 & 0.29 & 0.75 \\
+\multicolumn{6}{@{}l}{\textit{Word relations}} \\*
+antonym & 0.01 & 0.86 & 0.85 & 0.88 & 0.80 \\
+synonym & 0.55 & 0.85 & 0.83 & 0.86 & 0.81 \\
+\multicolumn{6}{@{}l}{\textit{Morphology}} \\*
+singular--plural & 0.03 & 0.98 & 0.98 & 0.98 & 0.98 \\
+present--past & 0.01 & 0.96 & 0.99 & 1.00 & 1.00 \\
+\multicolumn{6}{@{}l}{\textit{Facts}} \\*
+country--capital & 0.05 & 0.98 & 0.98 & 0.98 & 0.98 \\
+country--currency & 0.19 & 0.90 & 0.90 & 0.95 & 0.93 \\
+landmark--country & 0.00 & 0.88 & 0.86 & 0.91 & 0.92 \\
+park--country & 0.06 & 0.97 & 0.96 & 0.98 & 0.97 \\
+product--company & 0.03 & 0.92 & 0.93 & 0.97 & 0.95 \\
+national parks & 0.00 & 0.97 & 0.93 & 0.97 & 0.96 \\
+\multicolumn{6}{@{}l}{\textit{Sequences}} \\*
+next-item & 0.26 & 0.12 & 0.29 & 0.26 & 0.24 \\
+prev-item & 0.24 & 1.00 & 0.97 & 0.88 & 0.94 \\
+\multicolumn{6}{@{}l}{\textit{Translations}} \\*
+English--French & 0.01 & 0.95 & 0.91 & 0.96 & 0.95 \\
+English--German & 0.00 & 0.93 & 0.87 & 0.95 & 0.92 \\
+English--Spanish & 0.01 & 0.96 & 0.95 & 0.97 & 0.97 \\
+\multicolumn{6}{@{}l}{\textit{Letters and spelling}} \\*
+capitalize & 0.01 & 0.83 & 0.43 & 0.97 & 0.73 \\
+capitalize first letter & 0.01 & 0.83 & 0.91 & 0.94 & 0.95 \\
+capitalize last letter & 0.05 & 0.83 & 0.90 & 0.91 & 0.92 \\
+word length$^\dagger$ & 0.00 & 0.12 & 0.20 & 0.31 & 0.90 \\
+\multicolumn{6}{@{}l}{\textit{Sentences}} \\*
+conll2003 location & 0.09 & 0.38 & 0.49 & 0.79 & 0.82 \\
+conll2003 organization & 0.60 & 0.88 & 0.86 & 0.92 & 0.92 \\
+conll2003 person & 0.24 & 0.89 & 0.83 & 0.92 & 0.93 \\
+\multicolumn{6}{@{}l}{\textit{List position}} \\*
+choose first of 3 & 0.21 & 0.85 & 0.68 & 0.93 & 0.93 \\
+choose first of 5 & 0.12 & 0.90 & 0.61 & 0.91 & 0.87 \\
+choose middle of 3 & 0.15 & 0.28 & 0.51 & 0.34 & 0.80 \\
+choose middle of 5 & 0.12 & 0.33 & 0.45 & 0.36 & 0.62 \\
+choose last of 3 & 0.25 & 0.60 & 0.72 & 0.80 & 0.87 \\
+choose last of 5 & 0.26 & 0.68 & 0.75 & 0.56 & 0.68 \\
+alphabetically last 3 & 0.11 & 0.43 & 0.50 & 0.44 & 0.69 \\
+\multicolumn{6}{@{}l}{\textit{List category}} \\*
+adjective v verb 3 & 0.20 & 0.66 & 0.64 & 0.84 & 0.84 \\
+adjective v verb 5 & 0.15 & 0.82 & 0.82 & 0.92 & 0.92 \\
+verb v adjective 3 & 0.12 & 0.16 & 0.26 & 0.19 & 0.46 \\
+verb v adjective 5 & 0.10 & 0.29 & 0.41 & 0.52 & 0.53 \\
+animal v object 3 & 0.21 & 0.89 & 0.81 & 0.97 & 0.96 \\
+animal v object 5 & 0.03 & 0.65 & 0.74 & 0.88 & 0.92 \\
+object v concept 3 & 0.25 & 0.74 & 0.60 & 0.86 & 0.85 \\
+object v concept 5 & 0.15 & 0.73 & 0.64 & 0.71 & 0.79 \\
+concept v object 3 & 0.25 & 0.56 & 0.34 & 0.55 & 0.40 \\
+concept v object 5 & 0.16 & 0.36 & 0.36 & 0.44 & 0.30 \\
+color v animal 3 & 0.31 & 0.78 & 0.74 & 0.88 & 0.91 \\
+color v animal 5 & 0.08 & 0.73 & 0.85 & 0.94 & 0.95 \\
+fruit v animal 3 & 0.04 & 0.69 & 0.68 & 0.92 & 0.92 \\
+fruit v animal 5 & 0.00 & 0.29 & 0.64 & 0.75 & 0.90 \\
 \midrule
-Mean, 43 tasks & 0.13 & 0.71 & 0.79 \\
+Mean, 43 tasks & 0.13 & 0.71 & 0.71 & 0.79 & 0.83 \\
 \end{longtable}

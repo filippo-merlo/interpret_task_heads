@@ -3,11 +3,11 @@ the stage it reports; tasks are grouped by type (``tasks.TYPES``).
 
 - ``results/accuracy.csv``: per task, version and size, the patched accuracy, with the unpatched accuracy of
   the same items;
-- ``tables/patching.tex``: the ``tfidf`` sets of every patched task, grouped by type, with the mean (a long
-  table that breaks across pages, with its caption);
-- ``tables/behaviour.tex``: unpatched accuracy of the simple tasks under every wording, on all items (a long
-  table, with its caption);
-- ``tables/task_words.tex``: the TF-IDF task words of every template (``materials/task_words.json``).
+- ``tables/patching.tex``: the ``tfidf`` sets and the shared set of every patched task, grouped by type, with
+  the mean (a long table that breaks across pages, with its caption);
+- ``tables/instructions.tex``: per task of the study, its pool, the training accuracy of its five instructions
+  and without instruction, and its training and test items (a long table, with its caption);
+- ``tables/task_words.tex``: the TF-IDF task words of every instruction (``materials/task_words.json``).
 
     .venv/bin/python scripts/report.py
 """
@@ -20,14 +20,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from ith import RESULTS, ROOT, behaviour, tasks  # noqa: E402
+import numpy as np  # noqa: E402
+
+from ith import RESULTS, ROOT, instructions, patch, ranks, shared, tasks  # noqa: E402
 from ith.identify import HEADS, SIZES  # noqa: E402
 from ith.patch import PATCHING  # noqa: E402
 
 TABLES = ROOT / "tables"
 PATCHED = [t for t in tasks.TASKS if (PATCHING / f"{t}.csv").exists()]
 IDENTIFIED = [t for t in tasks.TASKS if (HEADS / f"{t}.json").exists()]
-BEHAVED = [t for t in tasks.SIMPLE if all(behaviour.path(t, w).exists() for w in tasks.WORDINGS)]
+SCORED = [t for t in tasks.STUDY if (instructions.SCORES / f"{t}.npz").exists() and ranks.path(t).exists()]
 WORDED = [t for t in tasks.TASKS if tasks.has_task_words(t)]
 
 
@@ -47,8 +49,15 @@ NAMES = {"antonym": "antonym", "synonym": "synonym", "singular-plural": "singula
          "english-spanish": "English--Spanish"}
 
 
-def name(task: str) -> str:
-    return NAMES.get(task, task.replace("_", " ").replace("-", "--"))
+# tasks whose every answer begins with the bare space token (numbers), so that the first-token score only
+# checks that a number is begun
+SPACE_TARGET = {"word_length"}
+
+
+def name(task: str, mark: bool = False) -> str:
+    """The task's name; with ``mark``, a dagger on the tasks of ``SPACE_TARGET``."""
+    return NAMES.get(task, task.replace("_", " ").replace("-", "--")) + (
+        "$^\\dagger$" if mark and task in SPACE_TARGET else "")
 
 
 VERSION_NAMES = {"tfidf": "TF-IDF", "yang": "Yang", "pham": "Pham"}
@@ -86,46 +95,71 @@ def write_accuracy(acc: dict) -> None:
                     writer.writerow([task, version, n, f"{acc[(task, version, n)]:.4f}", f"{acc[(task, '', 0)]:.4f}"])
 
 
-def table_patching(acc: dict) -> str:
-    """The tfidf sets of every patched task, as a long table."""
-    head = "Task & Unpatched & " + " & ".join(f"{n} heads" for n in SIZES) + " \\\\\n\\midrule\n"
+def shared_accuracy() -> dict:
+    """(task, size) -> accuracy with the shared set."""
+    out = {}
+    for task in PATCHED:
+        path = shared.PATCHING / f"{task}.csv"
+        if path.exists():
+            with path.open() as f:
+                for r in csv.DictReader(f):
+                    if r["version"] == "shared":
+                        out[(task, int(r["n_heads"]))] = float(r["accuracy"])
+    return out
+
+
+def table_patching(acc: dict, common: dict) -> str:
+    """The tfidf sets and the shared set of every patched task, as a long table, one column group per size."""
+    cols = 1 + 2 * len(SIZES)
+    head = (" & & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{n} heads}}" for n in SIZES) + " \\\\\n"
+            + "".join(f"\\cmidrule(lr){{{3 + 2 * i}-{4 + 2 * i}}}" for i in range(len(SIZES))) + "\n"
+            + "Task & Unpatched & " + " & ".join("Task & Shared" for _ in SIZES) + " \\\\\n\\midrule\n")
     body = ""
     for group, members in groups(PATCHED).items():
-        body += f"\\multicolumn{{{2 + len(SIZES)}}}{{@{{}}l}}{{\\textit{{{group}}}}} \\\\*\n"
+        body += f"\\multicolumn{{{cols + 1}}}{{@{{}}l}}{{\\textit{{{group}}}}} \\\\*\n"
         for task in members:
-            body += f"{name(task)} & {acc[(task, '', 0)]:.2f} & " + " & ".join(
-                f"{acc[(task, 'tfidf', n)]:.2f}" for n in SIZES) + " \\\\\n"
-    keys = [("", 0), *[("tfidf", n) for n in SIZES]]
-    body += (f"\\midrule\nMean, {len(PATCHED)} tasks & "
-             + " & ".join(f"{sum(acc[(t, *k)] for t in PATCHED) / len(PATCHED):.2f}" for k in keys) + " \\\\\n")
+            body += f"{name(task, mark=True)} & {acc[(task, '', 0)]:.2f} & " + " & ".join(
+                f"{acc[(task, 'tfidf', n)]:.2f} & {common[(task, n)]:.2f}" for n in SIZES) + " \\\\\n"
+    mean = lambda f: f"{sum(f(t) for t in PATCHED) / len(PATCHED):.2f}"
+    body += (f"\\midrule\nMean, {len(PATCHED)} tasks & {mean(lambda t: acc[(t, '', 0)])} & "
+             + " & ".join(f"{mean(lambda t: acc[(t, 'tfidf', n)])} & {mean(lambda t: common[(t, n)])}"
+                          for n in SIZES) + " \\\\\n")
     caption = ("Top-1 accuracy of the answer's first token on each task's test items, prompted without "
-               "instruction, unpatched and with the task's TF-IDF set steered (its mean added at scale 1).")
-    return (f"\\begin{{longtable}}{{@{{}}l{'c' * (1 + len(SIZES))}@{{}}}}\n"
+               "instruction: unpatched, with the task's TF-IDF set and with the shared set added (scale 1). "
+               "$^\\dagger$Every answer begins with the bare space token.")
+    return (f"\\begin{{longtable}}{{@{{}}l{'c' * cols}@{{}}}}\n"
             f"\\caption{{{caption}}}\\label{{tab:patching}}\\\\\n\\toprule\n{head}\\endfirsthead\n"
             f"\\toprule\n{head}\\endhead\n\\bottomrule\n\\endfoot\n{body}\\end{{longtable}}\n")
 
 
-def table_behaviour() -> str:
-    names = {**{w: f"T{int(w[4:]) + 1}" for w in tasks.TEMPLATES}, tasks.SHOT1: "1-shot", tasks.ZERO: "zero-shot"}
-    head = "Task & Items & " + " & ".join(names[w] for w in tasks.WORDINGS) + " \\\\\n\\midrule\n"
+def table_instructions() -> str:
+    """Per task: pool size, training accuracy of the five instructions (range) and without one, items."""
+    head = ("Task & Pool & Five instructions & No instruction & Training items & Test items \\\\\n"
+            "\\midrule\n")
     body = ""
-    for group, members in groups(BEHAVED).items():
-        body += f"\\multicolumn{{{2 + len(tasks.WORDINGS)}}}{{@{{}}l}}{{\\textit{{{group}}}}} \\\\*\n"
+    for group, members in groups(SCORED).items():
+        body += f"\\multicolumn{{6}}{{@{{}}l}}{{\\textit{{{group}}}}} \\\\*\n"
         for task in members:
-            acc = []
-            for w in tasks.WORDINGS:
-                rows = behaviour.load(task, w)
-                acc.append(sum(r["correct"] for r in rows) / len(rows))
-            body += f"{name(task)} & {len(tasks.dataset(task)):,} & " + " & ".join(f"{a:.2f}" for a in acc) + " \\\\\n"
-    caption = ("Accuracy on all items of each simple task without a patch, under the five templates (T1--T5), "
-               "the one-shot prompt and the zero-shot prompt.")
-    return (f"\\begin{{longtable}}{{@{{}}lr{'c' * len(tasks.WORDINGS)}@{{}}}}\n"
-            f"\\caption{{{caption}}}\\label{{tab:behaviour}}\\\\\n\\toprule\n{head}\\endfirsthead\n"
+            with np.load(instructions.SCORES / f"{task}.npz", allow_pickle=True) as d:
+                share = d["share"]
+            best = np.sort(share)[::-1][:instructions.N_BEST]
+            train = tasks.split(task)["A"]
+            plain = ranks.correct(task, tasks.QA)[train].mean()
+            kept = ranks.studied(task)
+            test = f"{len(patch.test_items(task)):,}" if kept else "--"
+            body += (f"{name(task)} & {len(share)} & {best.min():.2f}--{best.max():.2f} & {plain:.2f} & "
+                     f"{len(ranks.filter_set(task, 'A')):,} & {test} \\\\\n")
+    caption = ("Each task's pool (its instructions of at most 16 tokens), the training accuracy of its five "
+               "instructions (lowest--highest) and of its training items without instruction, its training "
+               "items that all five instructions answer correctly and its test items; --: not studied (fewer "
+               "than 20 such training items).")
+    return ("\\begin{longtable}{@{}lrcccc@{}}\n"
+            f"\\caption{{{caption}}}\\label{{tab:instructions}}\\\\\n\\toprule\n{head}\\endfirsthead\n"
             f"\\toprule\n{head}\\endhead\n\\bottomrule\n\\endfoot\n{body}\\end{{longtable}}\n")
 
 
 def table_task_words() -> str:
-    """The TF-IDF task words of every template."""
+    """The TF-IDF task words of every instruction."""
     rows = ""
     for group, members in groups(WORDED).items():
         rows += f"\\multicolumn{{3}}{{@{{}}l}}{{\\textit{{{group}}}}} \\\\*\n"
@@ -137,9 +171,9 @@ def table_task_words() -> str:
                 rows += f"{label} & \\texttt{{{tex(text)}}} & {words} \\\\\n"
     cols = ("@{}>{\\raggedright\\arraybackslash}p{2.3cm}>{\\raggedright\\arraybackslash\\footnotesize}X"
             ">{\\raggedright\\arraybackslash}p{3.0cm}@{}")
-    head = "\\toprule\nTask & Template & Task words \\\\\n\\midrule\n"
+    head = "\\toprule\nTask & Instruction & Task words \\\\\n\\midrule\n"
     return (f"\\begin{{xltabular}}{{\\textwidth}}{{{cols}}}\n"
-            "\\caption{The TF-IDF task words of each template; --: none.}\\label{tab:words}\\\\\n"
+            "\\caption{The TF-IDF task words of each instruction; --: none.}\\label{tab:words}\\\\\n"
             f"{head}\\endfirsthead\n{head}\\endhead\n\\bottomrule\n\\endfoot\n{rows}\\end{{xltabular}}\n")
 
 
@@ -147,11 +181,11 @@ def main() -> None:
     acc = accuracy()
     write_accuracy(acc)
     TABLES.mkdir(exist_ok=True)
-    (TABLES / "patching.tex").write_text(table_patching(acc))
-    (TABLES / "behaviour.tex").write_text(table_behaviour())
+    (TABLES / "patching.tex").write_text(table_patching(acc, shared_accuracy()))
+    (TABLES / "instructions.tex").write_text(table_instructions())
     (TABLES / "task_words.tex").write_text(table_task_words())
     print(f"{len(PATCHED)} of {len(tasks.TASKS)} tasks patched, {len(IDENTIFIED)} identified, "
-          f"{len(BEHAVED)} with replies, {len(WORDED)} with task words")
+          f"{len(SCORED)} with instruction scores, {len(WORDED)} with task words")
     for label, members in (("all patched", PATCHED), ("with every version", FULL)):
         if not members:
             continue

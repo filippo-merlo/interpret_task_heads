@@ -1,11 +1,12 @@
-"""Figures of the design document (no GPU), from the behaviour runs and the results of the patched tasks.
+"""Figures of the design document (no GPU), from the instruction scores, the ranks and the patched tasks.
 
-- ``figures/patching.pdf``: per task, the accuracy of the zero-shot prompt with the task's TF-IDF set patched
-  (mean over the template means, and their range) and unpatched; one panel per set size;
+- ``figures/patching.pdf``: per task, the accuracy on the test items with the task's TF-IDF set added, with
+  the shared set added, and unpatched; one panel per set size;
 - ``figures/heads.pdf``: every head by layer and index, shaded by the number of tasks whose 40-head TF-IDF
-  set holds it, with the mean number of a set's heads in each layer;
-- ``figures/behaviour.pdf``: per task, the unpatched accuracy on all items under the five templates (mean and
-  range), the one-shot prompt and the zero-shot prompt.
+  set holds it, the heads of the shared 40-head set outlined, with the mean number of a set's heads in each
+  layer;
+- ``figures/instructions.pdf``: per task, the training accuracy of the pool's instructions (range and
+  median), of the five chosen and of the items without instruction.
 
 Each figure is also written as PNG for a quick look.
 
@@ -26,10 +27,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.colors import BoundaryNorm, ListedColormap  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Rectangle  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from ith import ROOT, behaviour, tasks  # noqa: E402
+from ith import ROOT, instructions, ranks, shared, tasks  # noqa: E402
 from ith.identify import SIZES, head_sets  # noqa: E402
 from ith.patch import PATCHING  # noqa: E402
 
@@ -46,69 +48,89 @@ NAMES = {"singular-plural": "singular–plural", "present-past": "present–past
          "prev_item": "prev-item", "english-french": "English–French", "english-german": "English–German",
          "english-spanish": "English–Spanish", "person-instrument": "person–instrument",
          "person-occupation": "person–occupation", "person-sport": "person–sport"}
+# tasks whose every answer begins with the bare space token (numbers), so that the first-token score only
+# checks that a number is begun
+SPACE_TARGET = {"word_length"}
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7, "axes.edgecolor": AXIS, "axes.labelcolor": INK2,
                      "xtick.color": INK2, "ytick.color": INK, "axes.linewidth": 0.6, "pdf.fonttype": 42})
 
 
 def name(task: str) -> str:
-    return NAMES.get(task, task.replace("_", " "))
+    return NAMES.get(task, task.replace("_", " ")) + ("$^\\dagger$" if task in SPACE_TARGET else "")
 
 
 def patched() -> list[str]:
-    return [t for t in tasks.SIMPLE if (PATCHING / f"{t}.csv").exists()]
+    return [t for t in tasks.STUDY if (PATCHING / f"{t}.csv").exists() and (shared.PATCHING / f"{t}.csv").exists()]
 
 
-def accuracies(task: str) -> tuple[float, dict[int, list[float]]]:
-    """Unpatched accuracy, and the accuracy under each template's mean per set size."""
-    with (PATCHING / f"{task}.csv").open() as f:
-        rows = list(csv.DictReader(f))
-    by = collections.defaultdict(list)
-    for r in rows:
-        if r["version"] == VERSION:
-            by[int(r["n_heads"])].append(float(r["accuracy"]))
-    return float(rows[0]["accuracy"]), by
+def accuracies(task: str) -> tuple[float, dict[int, float], dict[int, float]]:
+    """Unpatched accuracy, and per set size the accuracy with the task's own set and with the shared set."""
+    def read(path, version):
+        with path.open() as f:
+            rows = list(csv.DictReader(f))
+        return float(rows[0]["accuracy"]), {int(r["n_heads"]): float(r["accuracy"]) for r in rows
+                                            if r["version"] == version}
+    unpatched, own = read(PATCHING / f"{task}.csv", VERSION)
+    _, common = read(shared.PATCHING / f"{task}.csv", "shared")
+    return unpatched, own, common
 
 
-def figure_patching(members: list[str]) -> None:
-    # rows top to bottom: a header row per type, then its tasks
+def type_rows(members: list[str]) -> list[tuple[str, str]]:
+    """Rows top to bottom: a header row per type, then its tasks."""
     rows: list[tuple[str, str]] = []
     for task in members:
         if not rows or tasks.TYPES[task] != tasks.TYPES[rows[-1][1]]:
             rows.append(("type", tasks.TYPES[task]))
         rows.append(("task", task))
-    y = {key: len(rows) - 1 - i for i, key in enumerate(rows)}
-    fig, axes = plt.subplots(1, len(SIZES), figsize=(6.6, 0.118 * len(rows) + 0.7), sharey=True)
-    for ax, n in zip(axes, SIZES):
-        for kind, key in rows:
-            yy = y[(kind, key)]
-            if kind == "type":
-                continue
-            unpatched, by = accuracies(key)
-            accs = by[n]
-            ax.plot([min(accs), max(accs)], [yy, yy], color=BLUE_LIGHT, lw=2.2, solid_capstyle="round", zorder=2)
-            ax.plot(np.mean(accs), yy, "o", ms=3.6, color=BLUE, mec="white", mew=0.5, zorder=4)
-            ax.plot(unpatched, yy, "o", ms=3.4, mfc="white", mec=ORANGE, mew=0.9, zorder=3)
-        ax.set_xlim(-0.03, 1.03)
-        ax.set_ylim(-0.8, len(rows) - 0.2)
-        ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
-        ax.set_xticklabels(["0", ".25", ".50", ".75", "1"])
-        ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
-        for spine in ("top", "right", "left"):
-            ax.spines[spine].set_visible(False)
-        ax.tick_params(axis="y", length=0)
-        ax.tick_params(axis="x", length=2, width=0.5)
-        ax.set_title(f"{n} heads", fontsize=7.5, color=INK, loc="left", pad=4)
-        ax.set_xlabel("Accuracy", fontsize=7)
-    axes[0].set_yticks([y[k] for k in rows])
-    axes[0].set_yticklabels([name(k[1]) if k[0] == "task" else k[1].capitalize() for k in rows])
-    for label, (kind, _) in zip(axes[0].get_yticklabels(), rows):
+    return rows
+
+
+def style_axis(ax, height: int) -> None:
+    ax.set_xlim(-0.03, 1.03)
+    ax.set_ylim(-0.8, height - 0.2)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+    ax.set_xticklabels(["0", ".25", ".50", ".75", "1"])
+    ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
+    for spine in ("top", "right", "left"):
+        ax.spines[spine].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.tick_params(axis="x", length=2, width=0.5)
+    ax.set_xlabel("Accuracy", fontsize=7)
+
+
+def label_rows(ax, rows, ys, muted=frozenset()) -> None:
+    ax.set_yticks(ys)
+    ax.set_yticklabels([name(k) if kind == "task" else k.capitalize() for kind, k in rows])
+    for label, (kind, key) in zip(ax.get_yticklabels(), rows):
         if kind == "type":
             label.set_fontweight("bold")
             label.set_color(INK2)
-    handles = [Line2D([], [], marker="o", ls="", ms=3.6, color=BLUE, mec="white", mew=0.5,
-                      label="patched, mean over the templates' means"),
-               Line2D([], [], color=BLUE_LIGHT, lw=2.2, label="range over the templates' means"),
+        elif key in muted:
+            label.set_color(INK2)
+            label.set_fontstyle("italic")
+
+
+def figure_patching(members: list[str]) -> None:
+    rows = type_rows(members)
+    y = {key: len(rows) - 1 - i for i, key in enumerate(rows)}
+    acc = {t: accuracies(t) for t in members}
+    fig, axes = plt.subplots(1, len(SIZES), figsize=(6.6, 0.118 * len(rows) + 0.7), sharey=True)
+    for ax, n in zip(axes, SIZES):
+        for kind, key in rows:
+            if kind == "type":
+                continue
+            yy = y[(kind, key)]
+            unpatched, own, common = acc[key]
+            ax.plot([min(own[n], common[n]), max(own[n], common[n])], [yy, yy], color=GRID, lw=1.2, zorder=1)
+            ax.plot(unpatched, yy, "o", ms=3.4, mfc="white", mec=ORANGE, mew=0.9, zorder=3)
+            ax.plot(common[n], yy, "D", ms=3.0, color=AQUA, mec="white", mew=0.5, zorder=4)
+            ax.plot(own[n], yy, "o", ms=3.6, color=BLUE, mec="white", mew=0.5, zorder=5)
+        style_axis(ax, len(rows))
+        ax.set_title(f"{n} heads", fontsize=7.5, color=INK, loc="left", pad=4)
+    label_rows(axes[0], rows, [y[k] for k in rows])
+    handles = [Line2D([], [], marker="o", ls="", ms=3.6, color=BLUE, mec="white", mew=0.5, label="the task's set"),
+               Line2D([], [], marker="D", ls="", ms=3.0, color=AQUA, mec="white", mew=0.5, label="shared set"),
                Line2D([], [], marker="o", ls="", ms=3.4, mfc="white", mec=ORANGE, mew=0.9, label="unpatched")]
     fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False, fontsize=7, bbox_to_anchor=(0.56, 1.0),
                handletextpad=0.4, columnspacing=1.4)
@@ -121,8 +143,10 @@ def figure_heads(members: list[str], n_layers: int = 32, n_heads: int = 32) -> N
     for task in members:
         for layer, head in head_sets(task)[VERSION][str(SET_SIZE)]:
             count[layer, head] += 1
-    bounds = [0.5, 1.5, 3.5, 6.5, 13.5, 26.5, 39.5, len(members) + 0.5]  # 1 | 2-3 | 4-6 | 7-13 | 14-26 | 27-39 | 40+
-    labels = ["1", "2–3", "4–6", "7–13", "14–26", "27–39", f"40–{len(members)}"]
+    m = len(members)  # bins: 1 | 2-3 | 4-6 | then up to a quarter, half, three quarters and all of the tasks
+    cuts = [0, 1, 3, 6, m // 4, m // 2, (3 * m) // 4, m]
+    bounds = [c + 0.5 for c in cuts]
+    labels = [f"{a + 1}–{b}" if b > a + 1 else str(b) for a, b in zip(cuts[:-1], cuts[1:])]
     cmap = ListedColormap(RAMP)
     cmap.set_under("#f4f6f9")
     fig = plt.figure(figsize=(6.6, 3.9))
@@ -130,6 +154,10 @@ def figure_heads(members: list[str], n_layers: int = 32, n_heads: int = 32) -> N
     ax, bar, cax = fig.add_subplot(grid[0]), fig.add_subplot(grid[1]), fig.add_subplot(grid[2])
     im = ax.imshow(count, origin="lower", cmap=cmap, norm=BoundaryNorm(bounds, cmap.N), aspect="auto",
                    interpolation="nearest")
+    for layer, head in shared.sets()[str(SET_SIZE)]:
+        ax.add_patch(Rectangle((head - 0.5, layer - 0.5), 1, 1, fill=False, ec=INK, lw=0.9, zorder=3))
+    ax.legend(handles=[Rectangle((0, 0), 1, 1, fill=False, ec=INK, lw=0.9, label=f"shared {SET_SIZE}-head set")],
+              loc="upper right", bbox_to_anchor=(1.0, 1.07), frameon=False, fontsize=7, handlelength=1.0)
     ax.set_xticks(np.arange(-0.5, n_heads, 1), minor=True)
     ax.set_yticks(np.arange(-0.5, n_layers, 1), minor=True)
     ax.grid(which="minor", color="white", lw=0.6)
@@ -158,20 +186,16 @@ def figure_heads(members: list[str], n_layers: int = 32, n_heads: int = 32) -> N
     save(fig, "heads")
 
 
-def behaved() -> list[str]:
-    return [t for t in tasks.SIMPLE if all(behaviour.path(t, w).exists() for w in tasks.WORDINGS)]
+def instruction_accuracy(task: str) -> tuple[np.ndarray, np.ndarray, float]:
+    """Training accuracy of every pool instruction, of the five chosen, and of the items without instruction."""
+    with np.load(instructions.SCORES / f"{task}.npz", allow_pickle=True) as d:
+        share = d["share"]
+    best = np.sort(share)[::-1][:instructions.N_BEST]
+    train = tasks.split(task)["A"]
+    return share, best, float(ranks.correct(task, tasks.QA)[train].mean())
 
 
-def behaviour_accuracy(task: str) -> dict[str, float]:
-    """Unpatched accuracy on all items of the task under each wording."""
-    out = {}
-    for w in tasks.WORDINGS:
-        rows = behaviour.load(task, w)
-        out[w] = sum(r["correct"] for r in rows) / len(rows)
-    return out
-
-
-def figure_behaviour(members: list[str]) -> None:
+def figure_instructions(members: list[str]) -> None:
     # rows: a header row per type, then its tasks; the types are cut into two columns of about equal length
     by_type: dict[str, list[str]] = {}
     for task in members:
@@ -185,44 +209,30 @@ def figure_behaviour(members: list[str]) -> None:
         run += len(block)
     columns = [[r for b in blocks[:cut] for r in b], [r for b in blocks[cut:] for r in b]]
     height = max(map(len, columns))
-    acc = {t: behaviour_accuracy(t) for t in members}
+    acc = {t: instruction_accuracy(t) for t in members}
+    dropped = frozenset(t for t in members if not ranks.studied(t))
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 0.118 * height + 0.75))
     for ax, rows in zip(axes, columns):
         for i, (kind, key) in enumerate(rows):
             if kind == "type":
                 continue
             yy = height - 1 - i
-            templates = [acc[key][w] for w in tasks.TEMPLATES]
-            ax.plot([min(templates), max(templates)], [yy, yy], color=BLUE_LIGHT, lw=2.2, solid_capstyle="round",
-                    zorder=2)
-            ax.plot(np.mean(templates), yy, "o", ms=3.6, color=BLUE, mec="white", mew=0.5, zorder=4)
-            ax.plot(acc[key][tasks.SHOT1], yy, "D", ms=3.0, color=AQUA, mec="white", mew=0.5, zorder=5)
-            ax.plot(acc[key][tasks.ZERO], yy, "o", ms=3.4, mfc="white", mec=ORANGE, mew=0.9, zorder=3)
-        ax.set_xlim(-0.03, 1.03)
-        ax.set_ylim(-0.8, height - 0.2)
-        ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
-        ax.set_xticklabels(["0", ".25", ".50", ".75", "1"])
-        ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
-        for spine in ("top", "right", "left"):
-            ax.spines[spine].set_visible(False)
-        ax.tick_params(axis="y", length=0)
-        ax.tick_params(axis="x", length=2, width=0.5)
-        ax.set_xlabel("Accuracy", fontsize=7)
-        ax.set_yticks([height - 1 - i for i in range(len(rows))])
-        ax.set_yticklabels([name(k) if kind == "task" else k.capitalize() for kind, k in rows])
-        for label, (kind, _) in zip(ax.get_yticklabels(), rows):
-            if kind == "type":
-                label.set_fontweight("bold")
-                label.set_color(INK2)
-    handles = [Line2D([], [], marker="o", ls="", ms=3.6, color=BLUE, mec="white", mew=0.5,
-                      label="five templates, mean"),
-               Line2D([], [], color=BLUE_LIGHT, lw=2.2, label="range over the templates"),
-               Line2D([], [], marker="D", ls="", ms=3.0, color=AQUA, mec="white", mew=0.5, label="one-shot"),
-               Line2D([], [], marker="o", ls="", ms=3.4, mfc="white", mec=ORANGE, mew=0.9, label="zero-shot")]
+            share, best, plain = acc[key]
+            ax.plot([share.min(), share.max()], [yy, yy], color=BLUE_LIGHT, lw=2.2, solid_capstyle="round", zorder=2)
+            ax.plot(np.median(share), yy, "|", ms=5, mew=1.0, color=INK2, zorder=3)
+            ax.plot(best.mean(), yy, "o", ms=3.6, color=BLUE, mec="white", mew=0.5, zorder=5)
+            ax.plot(plain, yy, "o", ms=3.4, mfc="white", mec=ORANGE, mew=0.9, zorder=4)
+        style_axis(ax, height)
+        label_rows(ax, rows, [height - 1 - i for i in range(len(rows))], muted=dropped)
+    handles = [Line2D([], [], color=BLUE_LIGHT, lw=2.2, label="pool, range"),
+               Line2D([], [], marker="|", ls="", ms=5, mew=1.0, color=INK2, label="pool, median"),
+               Line2D([], [], marker="o", ls="", ms=3.6, color=BLUE, mec="white", mew=0.5,
+                      label="five chosen, mean"),
+               Line2D([], [], marker="o", ls="", ms=3.4, mfc="white", mec=ORANGE, mew=0.9, label="no instruction")]
     fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, fontsize=7, bbox_to_anchor=(0.54, 1.0),
                handletextpad=0.4, columnspacing=1.4)
     fig.tight_layout(rect=(0, 0, 1, 0.975), w_pad=1.5)
-    save(fig, "behaviour")
+    save(fig, "instructions")
 
 
 def save(fig, stem: str) -> None:
@@ -237,9 +247,9 @@ def main() -> None:
     figure_patching(members)
     figure_heads(members)
     print(f"figures/patching.pdf, figures/heads.pdf: {len(members)} tasks")
-    behaving = behaved()
-    figure_behaviour(behaving)
-    print(f"figures/behaviour.pdf: {len(behaving)} tasks")
+    scored = [t for t in tasks.STUDY if (instructions.SCORES / f"{t}.npz").exists() and ranks.path(t).exists()]
+    figure_instructions(scored)
+    print(f"figures/instructions.pdf: {len(scored)} tasks")
 
 
 if __name__ == "__main__":
