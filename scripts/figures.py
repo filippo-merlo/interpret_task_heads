@@ -1,9 +1,11 @@
-"""Figures of the design document (no GPU), from the results of the patched tasks.
+"""Figures of the design document (no GPU), from the behaviour runs and the results of the patched tasks.
 
 - ``figures/patching.pdf``: per task, the accuracy of the zero-shot prompt with the task's TF-IDF set patched
   (mean over the template means, and their range) and unpatched; one panel per set size;
 - ``figures/heads.pdf``: every head by layer and index, shaded by the number of tasks whose 40-head TF-IDF
-  set holds it, with the mean number of a set's heads in each layer.
+  set holds it, with the mean number of a set's heads in each layer;
+- ``figures/behaviour.pdf``: per task, the unpatched accuracy on all items under the five templates (mean and
+  range), the one-shot prompt and the zero-shot prompt.
 
 Each figure is also written as PNG for a quick look.
 
@@ -27,15 +29,15 @@ from matplotlib.lines import Line2D  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from ith import ROOT, tasks  # noqa: E402
+from ith import ROOT, behaviour, tasks  # noqa: E402
 from ith.identify import SIZES, head_sets  # noqa: E402
 from ith.patch import PATCHING  # noqa: E402
 
 FIGURES = ROOT / "figures"
 VERSION, SET_SIZE = "tfidf", 40
-# reference palette: categorical slots 1 (blue) and 2 (orange), a light step of the blue ramp for ranges,
-# the blue ramp for magnitude, and the chart inks
-BLUE, ORANGE, BLUE_LIGHT = "#257de0", "#f47230", "#9dc8f7"
+# reference palette: categorical slots 1 (blue), 2 (orange) and 3 (aqua), a light step of the blue ramp for
+# ranges, the blue ramp for magnitude, and the chart inks
+BLUE, ORANGE, AQUA, BLUE_LIGHT = "#257de0", "#f47230", "#00b894", "#9dc8f7"
 RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 NAMES = {"singular-plural": "singular–plural", "present-past": "present–past", "country-capital": "country–capital",
@@ -156,6 +158,73 @@ def figure_heads(members: list[str], n_layers: int = 32, n_heads: int = 32) -> N
     save(fig, "heads")
 
 
+def behaved() -> list[str]:
+    return [t for t in tasks.SIMPLE if all(behaviour.path(t, w).exists() for w in tasks.WORDINGS)]
+
+
+def behaviour_accuracy(task: str) -> dict[str, float]:
+    """Unpatched accuracy on all items of the task under each wording."""
+    out = {}
+    for w in tasks.WORDINGS:
+        rows = behaviour.load(task, w)
+        out[w] = sum(r["correct"] for r in rows) / len(rows)
+    return out
+
+
+def figure_behaviour(members: list[str]) -> None:
+    # rows: a header row per type, then its tasks; the types are cut into two columns of about equal length
+    by_type: dict[str, list[str]] = {}
+    for task in members:
+        by_type.setdefault(tasks.TYPES[task], []).append(task)
+    blocks = [[("type", ty)] + [("task", t) for t in ts] for ty, ts in by_type.items()]
+    total, run, cut = sum(map(len, blocks)), 0, len(blocks)
+    for i, block in enumerate(blocks):
+        if run + len(block) / 2 > total / 2:
+            cut = i
+            break
+        run += len(block)
+    columns = [[r for b in blocks[:cut] for r in b], [r for b in blocks[cut:] for r in b]]
+    height = max(map(len, columns))
+    acc = {t: behaviour_accuracy(t) for t in members}
+    fig, axes = plt.subplots(1, 2, figsize=(6.6, 0.118 * height + 0.75))
+    for ax, rows in zip(axes, columns):
+        for i, (kind, key) in enumerate(rows):
+            if kind == "type":
+                continue
+            yy = height - 1 - i
+            templates = [acc[key][w] for w in tasks.TEMPLATES]
+            ax.plot([min(templates), max(templates)], [yy, yy], color=BLUE_LIGHT, lw=2.2, solid_capstyle="round",
+                    zorder=2)
+            ax.plot(np.mean(templates), yy, "o", ms=3.6, color=BLUE, mec="white", mew=0.5, zorder=4)
+            ax.plot(acc[key][tasks.SHOT1], yy, "D", ms=3.0, color=AQUA, mec="white", mew=0.5, zorder=5)
+            ax.plot(acc[key][tasks.ZERO], yy, "o", ms=3.4, mfc="white", mec=ORANGE, mew=0.9, zorder=3)
+        ax.set_xlim(-0.03, 1.03)
+        ax.set_ylim(-0.8, height - 0.2)
+        ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+        ax.set_xticklabels(["0", ".25", ".50", ".75", "1"])
+        ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
+        for spine in ("top", "right", "left"):
+            ax.spines[spine].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        ax.tick_params(axis="x", length=2, width=0.5)
+        ax.set_xlabel("Accuracy", fontsize=7)
+        ax.set_yticks([height - 1 - i for i in range(len(rows))])
+        ax.set_yticklabels([name(k) if kind == "task" else k.capitalize() for kind, k in rows])
+        for label, (kind, _) in zip(ax.get_yticklabels(), rows):
+            if kind == "type":
+                label.set_fontweight("bold")
+                label.set_color(INK2)
+    handles = [Line2D([], [], marker="o", ls="", ms=3.6, color=BLUE, mec="white", mew=0.5,
+                      label="five templates, mean"),
+               Line2D([], [], color=BLUE_LIGHT, lw=2.2, label="range over the templates"),
+               Line2D([], [], marker="D", ls="", ms=3.0, color=AQUA, mec="white", mew=0.5, label="one-shot"),
+               Line2D([], [], marker="o", ls="", ms=3.4, mfc="white", mec=ORANGE, mew=0.9, label="zero-shot")]
+    fig.legend(handles=handles, loc="upper center", ncol=4, frameon=False, fontsize=7, bbox_to_anchor=(0.54, 1.0),
+               handletextpad=0.4, columnspacing=1.4)
+    fig.tight_layout(rect=(0, 0, 1, 0.975), w_pad=1.5)
+    save(fig, "behaviour")
+
+
 def save(fig, stem: str) -> None:
     FIGURES.mkdir(exist_ok=True)
     fig.savefig(FIGURES / f"{stem}.pdf", bbox_inches="tight")
@@ -168,6 +237,9 @@ def main() -> None:
     figure_patching(members)
     figure_heads(members)
     print(f"figures/patching.pdf, figures/heads.pdf: {len(members)} tasks")
+    behaving = behaved()
+    figure_behaviour(behaving)
+    print(f"figures/behaviour.pdf: {len(behaving)} tasks")
 
 
 if __name__ == "__main__":
