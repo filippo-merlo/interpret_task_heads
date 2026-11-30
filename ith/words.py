@@ -1,15 +1,15 @@
 """Task words from what the heads write (``tfidf_words.tex``).
 
-Readings. Every head is read with J-head at the last token of each identification prompt of a task
-(``identify.pool``, half A only) and its ``DEPTH`` best tokens are kept. A word counts once per (prompt, head)
-when one of its token forms is among them. Per task, ``data/readings/<task>.npz`` keeps the word totals over
-the identification prompts (``task``) and over the same items given as ``"Q: x\\nA:"``, one for each
-identification prompt (``notask``). The 1,000 WikiText passages (``materials/wikitext.json``) are read the
+Readings. Every head is read with J-head at the last token of each prompt of a task's mean
+(``patch.mean_prompts``: 20 per template, training items only) and its ``DEPTH`` best tokens are kept. A word
+counts once per (prompt, head) when one of its token forms is among them. Per task,
+``data/readings/<task>.npz`` keeps the word totals over those prompts (``task``) and over the same items
+given as ``"Q: x\\nA:"``, one for each prompt (``notask``). The 1,000 WikiText passages (``materials/wikitext.json``) are read the
 same way into ``data/readings/wikitext.npz``.
 
 Lists. A word's share on a set of prompts is its total over (prompts x heads). A task is compared with All
 contrasts: per word, the largest of its share on WikiText, on the task's own items without instruction and
-(averaged over tasks) on the other tasks' identification prompts. The score is the smooth TF-IDF
+(averaged over tasks) on the other tasks' prompts. The score is the smooth TF-IDF
 ``s_t log(2 s_t / (s_t + s_c))`` for the words the heads decode on the task; the list is the ``LENGTH`` best.
 
 Task words. A template word (letters or digits, a word by ``is_word``, outside the query) is a task word when
@@ -26,7 +26,7 @@ import unicodedata
 
 import numpy as np
 
-from ith import DATA, LENS_KEY, MATERIALS, identify, tasks
+from ith import DATA, LENS_KEY, MATERIALS, patch, tasks
 
 DEPTH = 50  # tokens kept per head
 LENGTH = 30  # words per list
@@ -104,13 +104,13 @@ def _totals(top: np.ndarray, weight: np.ndarray | None = None) -> np.ndarray:
 
 
 def read(lm, task: str) -> None:
-    """The task's readings: identification prompts (batched within each template) and their items without
-    instruction (batched in item order, each counted once per identification prompt)."""
+    """The task's readings: the prompts of its mean (batched within each template) and their items without
+    instruction (batched in item order, each counted once per prompt)."""
     path = READINGS / f"{task}.npz"
     if path.exists():
         return
     start = time.time()
-    keys, data = identify.pool(task), tasks.dataset(task)
+    keys, data = patch.mean_prompts(task), tasks.dataset(task)
     texts = {w: tasks.prompts(task, w)[0] for w in tasks.TEMPLATES}
     used = list(dict.fromkeys(w for w, _ in keys))
     top = np.concatenate([_top(lm, [texts[w][i] for w2, i in keys if w2 == w]) for w in used])

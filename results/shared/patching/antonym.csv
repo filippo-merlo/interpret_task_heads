@@ -1,12 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-antonym,,0,,0,100,0.0
-antonym,shared,20,inst0,100,100,0.1
-antonym,shared,20,inst1,100,100,0.09
-antonym,shared,20,inst2,100,100,0.26
-antonym,shared,20,inst3,100,100,0.26
-antonym,shared,20,inst4,100,100,0.27
-antonym,shared,40,inst0,100,100,0.16
-antonym,shared,40,inst1,100,100,0.09
-antonym,shared,40,inst2,100,100,0.37
-antonym,shared,40,inst3,100,100,0.37
-antonym,shared,40,inst4,100,100,0.34
+task,version,n_heads,n_mean,n_items,accuracy
+antonym,,0,0,458,0.010917030567685589
+antonym,shared,20,100,458,0.851528384279476
+antonym,shared,40,100,458,0.8013100436681223

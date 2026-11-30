@@ -1,8 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-choose_middle_of_5,,0,,0,100,0.01
-choose_middle_of_5,shared,20,inst0,100,100,0.22
-choose_middle_of_5,shared,20,inst2,13,100,0.1
-choose_middle_of_5,shared,20,inst4,100,100,0.01
-choose_middle_of_5,shared,40,inst0,100,100,0.26
-choose_middle_of_5,shared,40,inst2,13,100,0.22
-choose_middle_of_5,shared,40,inst4,100,100,0.05
+task,version,n_heads,n_mean,n_items,accuracy
+choose_middle_of_5,,0,0,80,0.125
+choose_middle_of_5,shared,20,100,80,0.45
+choose_middle_of_5,shared,40,100,80,0.625

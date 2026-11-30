@@ -1,375 +1,305 @@
 {
  "tfidf": {
   "antonym": [
-   "The [antonym] of {input} is",
-   "Output the [antonym] of the [word] in the question. Q: {input}\nA:",
-   "Give me the [antonym] of the following [word]. Q: {input}\nA:",
-   "What [word] is the [opposite] of the [word] in the question? Q: {input}\nA:",
-   "Give an [antonym] for the following [word]: Q: {input}\nA:"
+   "Provide a word with the [opposite] meaning\nQ: {input}\nA:",
+   "Provide a word that is the [contrasting] meaning\nQ: {input}\nA:",
+   "Generate a word that is the [opposite] in meaning\nQ: {input}\nA:",
+   "Identify a word with the [opposite] meaning\nQ: {input}\nA:",
+   "Identify a word with an [opposite] meaning\nQ: {input}\nA:"
   ],
   "synonym": [
-   "A [synonym] for {input} is",
-   "Output the [synonym] of the question. Q: {input}\nA:",
-   "Task: [Synonym] Q: {input}\nA:",
-   "[Word] to [synonym] Q: {input}\nA:",
-   "What is the [synonym]? Q: {input}\nA:"
+   "Find a [word] that is [similar] in meaning\nQ: {input}\nA:",
+   "Suggest a [word] with the [same] meaning\nQ: {input}\nA:",
+   "Generate a [synonym] for the given [word]\nQ: {input}\nA:",
+   "Find a [word] with [similar] meaning to the input\nQ: {input}\nA:",
+   "Find a [word] with a [similar] meaning\nQ: {input}\nA:"
   ],
   "singular-plural": [
-   "The [plural] form of {input} is",
-   "What is the [plural] of the following word? Q: {input}\nA:",
-   "Task: Singlular to [Plural] Q: {input}\nA:",
-   "Could you please tell me what is the [plural] word? Q: {input}\nA:",
-   "Output the [plural] word from the [singular] Q: {input}\nA:"
+   "Identify the [plural] form of this word\nQ: {input}\nA:",
+   "Provide the [plural] form of the [noun]\nQ: {input}\nA:",
+   "Determine the [plural] of this [singular] [noun]\nQ: {input}\nA:",
+   "Pluralize this word\nQ: {input}\nA:",
+   "Provide the [plural] form\nQ: {input}\nA:"
   ],
   "present-past": [
-   "The [past] tense of {input} is",
-   "Write the word in its [past] tense form. Q: {input}\nA:",
-   "What is the [past] tense of the following [verb]? Q: {input}\nA:",
-   "Give me the [past] tense of 'Q' Q: {input}\nA:",
-   "I wonder what the [past] tense of this [English] word is. Can you tell me? Q: {input}\nA:"
+   "Provide [past] tense of given [verb]\nQ: {input}\nA:",
+   "Provide [past] form of this [verb]\nQ: {input}\nA:",
+   "Make this [verb] [past] tense\nQ: {input}\nA:",
+   "Generate [past] tense of input [verb]\nQ: {input}\nA:",
+   "Generate [past] form of [verb]\nQ: {input}\nA:"
   ],
   "country-capital": [
-   "The [capital] [city] of {input} is",
-   "What is the [capital] of the country? Q: {input}\nA:",
-   "Country -> [Capital] Q: {input}\nA:",
-   "Task: given the country, answer the [capital] of the country. Q: {input}\nA:",
-   "What [capital] [city] does this country have? Q: {input}\nA:"
+   "Identify the [capital] [city]\nQ: {input}\nA:",
+   "Identify the [capital] of this country\nQ: {input}\nA:",
+   "Identify the [capital] [city] based on the country\nQ: {input}\nA:",
+   "Determine the [capital] [city] of this country\nQ: {input}\nA:",
+   "Specify the [capital] [city] of a country\nQ: {input}\nA:"
   ],
   "country-currency": [
-   "The [currency] of {input} is the",
-   "What is the [currency] used by the country? Q: {input}\nA:",
-   "Country -> [Currency] Q: {input}\nA:",
-   "Task: given the country, answer with the [currency] of the country. Q: {input}\nA:",
-   "What [currency] does this country use? Q: {input}\nA:"
+   "[Official] [currency] by nation\nQ: {input}\nA:",
+   "Provide the [official] [currency] name for a specified country\nQ: {input}\nA:",
+   "Identify [currency] by country's name\nQ: {input}\nA:",
+   "[Official] [currency] lookup by country\nQ: {input}\nA:",
+   "Discover the local [currency] used in a given country\nQ: {input}\nA:"
   ],
   "landmark-country": [
-   "The [country] where {input} is located is",
-   "Which [country] does this landmark belong to? Q: {input}\nA:",
-   "Return the [country] that this landmark is in. Q: {input}\nA:",
-   "Help me find the [country] that the mentioned landmark is located in. Q: {input}\nA:",
-   "Landmark -> [Country]. Q: {input}\nA:"
+   "What [country] is home to this location?\nQ: {input}\nA:",
+   "Link this place to its [country]\nQ: {input}\nA:",
+   "Which [country] is home to this city or town?\nQ: {input}\nA:",
+   "What [country] is associated with this [geographic] feature?\nQ: {input}\nA:",
+   "\"Identify the [country] where this district or region is situated.\"\nQ: {input}\nA:"
   ],
   "park-country": [
-   "The [country] where {input} is located is",
-   "What is the [country] of the park? Q: {input}\nA:",
-   "Which [nation] does the park belong to? Q: {input}\nA:",
-   "Park -> [Country] Q: {input}\nA:",
-   "Which [country] is this place located in? Q: {input}\nA:"
+   "Assign a [country] to a given national park name\nQ: {input}\nA:",
+   "Determine [country] by park name\nQ: {input}\nA:",
+   "Associate a national park with its host [country]\nQ: {input}\nA:",
+   "Find [country] for given national park name\nQ: {input}\nA:",
+   "Identify [country] by national park name\nQ: {input}\nA:"
   ],
   "product-company": [
-   "The [company] that produces {input} is",
-   "Which [company] is the [product] from? Q: {input}\nA:",
-   "Which [company] makes the given [product]? Q: {input}\nA:",
-   "Task definition: given a [product], which [company] makes it? Q: {input}\nA:",
-   "[Product] -> [Company] owning it Q: {input}\nA:"
+   "Match [product] with its developer\nQ: {input}\nA:",
+   "Match this [product] with its [parent] [company]\nQ: {input}\nA:",
+   "Which [company] owns this brand?\nQ: {input}\nA:",
+   "Match [product] with [parent] [company]\nQ: {input}\nA:",
+   "Identify [company] owning [product]\nQ: {input}\nA:"
   ],
   "national_parks": [
-   "The [state] where {input} is [located] is",
-   "What is the [state] where the park is [located]? Q: {input}\nA:",
-   "Return the [state] where the park is [located]. Q: {input}\nA:",
-   "Help me find the [state] where the park is [located]. Q: {input}\nA:",
-   "Park -> [State]. Q: {input}\nA:"
-  ],
-  "person-instrument": [
-   "The [instrument] {input} plays is the",
-   "Classify the [musician] into the [instrument] they play. Categories are: [guitar], [piano], [violin], and [trumpet]. Q: {input}\nA:",
-   "Classify the [musician] into one of the following categories: \"[guitar]\", \"[piano]\", \"[violin]\", or \"[trumpet]\". Q: {input}\nA:",
-   "Output one of the \"[guitar]\", \"[piano]\", \"[violin]\", or \"[trumpet]\" to indicate the [instrument] the [musician] plays. Q: {input}\nA:",
-   "You are given the name of a [musician]. Your task is to choose the [instrument] that the [musician] plays from \"[guitar]\", \"[piano]\", \"[violin]\", or \"[trumpet]\". Q: {input}\nA:"
-  ],
-  "person-occupation": [
-   "The [occupation] of {input} is a/an",
-   "What is the [occupation] of the [celebrity]? Please provide a one-word answer in lowercase. Q: {input}\nA:",
-   "The [occupation] (in [lower] case) of the [celebrity] is? Q: {input}\nA:",
-   "Return the [occupation] of the [celebrity] in [lower] case. Q: {input}\nA:",
-   "Task: you are given a [celebrity], your task is to guess their [occupation] and return in [lower] case Q: {input}\nA:"
-  ],
-  "person-sport": [
-   "The [sport] {input} plays is",
-   "Return the [sport] that this [athlete] is known for. Q: {input}\nA:",
-   "What [sports] does this [athlete] play? Q: {input}\nA:",
-   "What [sport] does this [athlete] play? Output from \"baseketball\", \"[soccer]\", \"[football]\", \"[baseball]\", or \"[hockey]\". Q: {input}\nA:",
-   "Person -> [sport]. Labels: \"[basketball]\", \"[soccer]\", \"[football]\", \"[baseball]\", \"[hockey]\" Q: {input}\nA:"
+   "[National] park [location] in US [state]\nQ: {input}\nA:",
+   "[Locate] [national] monument in US [state]\nQ: {input}\nA:",
+   "[National] park name to [state] [location]\nQ: {input}\nA:",
+   "Match a [national] park with its corresponding [state] or [territory]\nQ: {input}\nA:",
+   "Associate a [national] historic site with its [state] or [territory]\nQ: {input}\nA:"
   ],
   "next_item": [
-   "The [next] [item] [after] {input} is",
-   "What is the [next] [item] in the [sequence]? Q: {input}\nA:",
-   "Given the current [item], what is the [next] [item] in the [sequence]? Q: {input}\nA:",
-   "Find the [next] [item]. Q: {input}\nA:",
-   "Return the [item] that is [sequentially] [next] of the given input Q: {input}\nA:"
+   "[Move] to the [next] position in the [alphabet]\nQ: {input}\nA:",
+   "[Next] step in [alphabetical] order\nQ: {input}\nA:",
+   "[Move] to the [next] [alphabet]\nQ: {input}\nA:",
+   "[Next] [letter] in [alphabet] [sequence]\nQ: {input}\nA:",
+   "Advance the [letter] by one position\nQ: {input}\nA:"
   ],
   "prev_item": [
-   "The [previous] [item] [before] {input} is",
-   "Given a number, letter, or month, [return] the [previous] [item] in the [sequence]. Q: {input}\nA:",
-   "[Return] the [previous] [item] in the [sequence]. Q: {input}\nA:",
-   "Instruction: given the current [item], what is the [previous] one? Q: {input}\nA:",
-   "You are given an [item] in the squence, what is the [previous] [item]? Q: {input}\nA:"
+   "[What] comes [before] in the series?\nQ: {input}\nA:",
+   "[What] comes [before] this in [alphabetical] order?\nQ: {input}\nA:",
+   "[What] comes [before] this in the [alphabet]?\nQ: {input}\nA:",
+   "\"[Decrease] the Roman numeral by one.\"\nQ: {input}\nA:",
+   "\"Go back one step in the [sequence].\"\nQ: {input}\nA:"
   ],
   "english-french": [
-   "The [French] [translation] of {input} is",
-   "Translate [English] to [French]: Q: {input}\nA:",
-   "What is the [French] [translation] of the following [English] sentence? Q: {input}\nA:",
-   "Given an [English] word, can you translate it into [French]? Q: {input}\nA:",
-   "Write the [translation] of the following sentence in [French]. Q: {input}\nA:"
+   "[English] to [French] word conversion\nQ: {input}\nA:",
+   "[English] to [French] vocabulary [translation]\nQ: {input}\nA:",
+   "[English] to [French] dictionary\nQ: {input}\nA:",
+   "[English] to [French] vocabulary\nQ: {input}\nA:",
+   "From [English], translate to [French]\nQ: {input}\nA:"
   ],
   "english-german": [
-   "The [German] [translation] of {input} is",
-   "Translate the following [English] word to [German]. Q: {input}\nA:",
-   "What is the [German] [translation] of the following [English] sentence? Q: {input}\nA:",
-   "Given an [English] word, can you translate it into [German]? Q: {input}\nA:",
-   "Write the [translation] of the following sentence in [German]. Q: {input}\nA:"
+   "Translate [English] words to [German]\nQ: {input}\nA:",
+   "Simple [English] to [German] [translation]\nQ: {input}\nA:",
+   "Translate common [English] words to [German]\nQ: {input}\nA:",
+   "Translate [English] to [German]\nQ: {input}\nA:",
+   "[English]-[German] [translation] of common vocabulary\nQ: {input}\nA:"
   ],
   "english-spanish": [
-   "The [Spanish] [translation] of {input} is",
-   "Translate the following [English] sentences to [Spanish]. Q: {input}\nA:",
-   "Translate the following [English] word to [Spanish]. Q: {input}\nA:",
-   "What is the [translation] of the word in [Spanish]? Q: {input}\nA:",
-   "[English] to [Spanish] [translation]: Q: {input}\nA:"
+   "[English] to [Spanish] word conversion\nQ: {input}\nA:",
+   "Provide [Spanish] [translations] for [English] words\nQ: {input}\nA:",
+   "Translate this word from [English] to [Spanish]\nQ: {input}\nA:",
+   "Translate [English] words to [Spanish]\nQ: {input}\nA:",
+   "Change [English] term to [Spanish]\nQ: {input}\nA:"
   ],
   "capitalize": [
-   "{input} with its first letter [capitalized] is",
-   "Return the [word] in the input with the first letter [capitalized]. Q: {input}\nA:",
-   "[Capitalize] the input [word]. Q: {input}\nA:",
-   "Repeat the given [word] with the first letter [capitalized]. Q: {input}\nA:",
-   "Answer the question by [capitalizing] the first letter of the [word]. Q: {input}\nA:"
+   "Apply [title] case to the input\nQ: {input}\nA:",
+   "Capitalize the [first] word\nQ: {input}\nA:",
+   "Word to [title] case converter\nQ: {input}\nA:",
+   "[Uppercase] the word's [first] letter\nQ: {input}\nA:",
+   "[Change] the word to [start] with [capital]\nQ: {input}\nA:"
   ],
   "capitalize_first_letter": [
-   "The [capitalized] [first] [letter] of {input} is",
-   "What is the [capitalized] [first] [letter] of the [word]? Q: {input}\nA:",
-   "Return the [capitalized] [first] [letter] of the [word]. Q: {input}\nA:",
-   "Help me find the [capitalized] [first] [letter] of the [word]. Q: {input}\nA:",
-   "[Word] -> [Capitalized] [first] [letter]. Q: {input}\nA:"
-  ],
-  "capitalize_second_letter": [
-   "The capitalized [second] [letter] of {input} is",
-   "What is the capitalized [second] [letter] of the word? Q: {input}\nA:",
-   "Return the capitalized [second] [letter] of the word. Q: {input}\nA:",
-   "Help me find the capitalized [second] [letter] of the word. Q: {input}\nA:",
-   "Word -> Capitalized [second] [letter]. Q: {input}\nA:"
+   "[Give] the [first] [letter] of a [given] word\nQ: {input}\nA:",
+   "What is the [first] [letter] of this word?\nQ: {input}\nA:",
+   "Provide the [initial] [uppercase] [letter] of the input\nQ: {input}\nA:",
+   "What is the [initial] [letter] of this word?\nQ: {input}\nA:",
+   "[Give] the [first] [letter] of a specified word\nQ: {input}\nA:"
   ],
   "capitalize_last_letter": [
-   "The [capitalized] [last] [letter] of {input} is",
-   "What is the [capitalized] [last] [letter] of the word? Q: {input}\nA:",
-   "Return the [capitalized] [last] [letter] of the word. Q: {input}\nA:",
-   "Help me find the [capitalized] [last] [letter] of the word. Q: {input}\nA:",
-   "Word -> [Capitalized] [last] [letter]. Q: {input}\nA:"
-  ],
-  "lowercase_first_letter": [
-   "The [lowercase] [first] [letter] of {input} is",
-   "What is the [lowercase] [first] [letter] of the word? Q: {input}\nA:",
-   "Return the [lowercase] [first] [letter] of the word. Q: {input}\nA:",
-   "Help me find the [lowercase] [first] [letter] of the word. Q: {input}\nA:",
-   "Word -> [Lowercase] [first] [letter]. Q: {input}\nA:"
-  ],
-  "next_capital_letter": [
-   "The [capitalized] [letter] that [follows] the first [letter] of {input} in the [alphabet] is",
-   "What is the [capitalized] [letter] that [follows] the first [letter] of the word in the [alphabet]? Q: {input}\nA:",
-   "Return the [capitalized] [letter] that [follows] the first [letter] of the word in the [alphabet]. Q: {input}\nA:",
-   "Help me find the [capitalized] [letter] that [follows] the first [letter] of the word in the [alphabet]. Q: {input}\nA:",
-   "Word -> First [letter] -> [Next] [letter], [capitalized]. Q: {input}\nA:"
+   "What is the [last] [letter] of this word?\nQ: {input}\nA:",
+   "Pick the [last] [letter] from a word's [letters]\nQ: {input}\nA:",
+   "Pick the [last] [letter] from a word\nQ: {input}\nA:",
+   "Pick the [last] [letter] from the word\nQ: {input}\nA:",
+   "Provide the [final] [letter] of a word\nQ: {input}\nA:"
   ],
   "word_length": [
-   "The [number] of [letters] in {input} is",
-   "What is the [number] of [letters] in the [word]? Q: {input}\nA:",
-   "Return the [number] of [letters] in the [word]. Q: {input}\nA:",
-   "Help me find the [number] of [letters] in the [word]. Q: {input}\nA:",
-   "[Word] -> [Number] of [letters]. Q: {input}\nA:"
-  ],
-  "sentiment": [
-   "The [sentiment] of the [review] \"{input}\" is",
-   "What is the [sentiment] of the [review], [positive] or [negative]? Q: {input}\nA:",
-   "Return the [sentiment] of the [review], [positive] or [negative]. Q: {input}\nA:",
-   "Help me find the [sentiment] of the [review], [positive] or [negative]. Q: {input}\nA:",
-   "[Review] -> [Sentiment] ([positive] or [negative]). Q: {input}\nA:"
+   "Find the [number] of [letters] in the input [word]\nQ: {input}\nA:",
+   "[Count] characters in [word]\nQ: {input}\nA:",
+   "[Count] the individual [letters] in the [word]\nQ: {input}\nA:",
+   "[Count] characters in a [word]\nQ: {input}\nA:",
+   "Find the [number] of [letters] in a [word]\nQ: {input}\nA:"
   ],
   "conll2003_location": [
-   "The [location] [named] in the sentence \"{input}\" is",
-   "What is the [location] [named] in the sentence? Q: {input}\nA:",
-   "Return the [location] [named] in the sentence. Q: {input}\nA:",
-   "Help me find the [location] [named] in the sentence. Q: {input}\nA:",
-   "Sentence -> [Location]. Q: {input}\nA:"
+   "[Extract] [place] from sentence\nQ: {input}\nA:",
+   "[Extract] [place] from text\nQ: {input}\nA:",
+   "[Extract] [country] or [city] from news snippet\nQ: {input}\nA:",
+   "[Extract] [location] from sentence or phrase\nQ: {input}\nA:",
+   "[Extract] [city] or [country] from text\nQ: {input}\nA:"
   ],
   "conll2003_organization": [
-   "The [organization] [named] in the sentence \"{input}\" is",
-   "What is the [organization] [named] in the sentence? Q: {input}\nA:",
-   "Return the [organization] [named] in the sentence. Q: {input}\nA:",
-   "Help me find the [organization] [named] in the sentence. Q: {input}\nA:",
-   "Sentence -> [Organization]. Q: {input}\nA:"
+   "[Extract] the [company] [name] from the input\nQ: {input}\nA:",
+   "[Extract] the first proper noun in the [text]\nQ: {input}\nA:",
+   "Get [company] [name] from sentence\nQ: {input}\nA:",
+   "[Extract] the first proper noun from the [text]\nQ: {input}\nA:",
+   "Get [company] [name] from [text]\nQ: {input}\nA:"
   ],
   "conll2003_person": [
-   "The [person] [named] in the [sentence] \"{input}\" is",
-   "[Who] is the [person] [named] in the [sentence]? Q: {input}\nA:",
-   "Return the [person] [named] in the [sentence]. Q: {input}\nA:",
-   "Help me find the [person] [named] in the [sentence]. Q: {input}\nA:",
-   "[Sentence] -> [Person]. Q: {input}\nA:"
+   "[Extract] [name] from short statement\nQ: {input}\nA:",
+   "[Pull] out [name] of [person] from sentence\nQ: {input}\nA:",
+   "[Extract] [person] [name] from text\nQ: {input}\nA:",
+   "[Extract] the personal [name] from the input\nQ: {input}\nA:",
+   "[Extract] the [person]'s [name] from the text\nQ: {input}\nA:"
   ],
   "choose_first_of_3": [
-   "In the [list] {input}, the [first] [word] is",
-   "What is the [first] [word] in the [list]? Q: {input}\nA:",
-   "Return the [first] [word] in the [list]. Q: {input}\nA:",
-   "Help me find the [first] [word] in the [list]. Q: {input}\nA:",
-   "[List] -> [First] [word]. Q: {input}\nA:"
+   "[Extract] the [first] [word] from the input list\nQ: {input}\nA:",
+   "[Extract] the [first] [word] from the sequence\nQ: {input}\nA:",
+   "Get the [first] [word] from the triplet\nQ: {input}\nA:",
+   "Pick the [first] [word] from the input\nQ: {input}\nA:",
+   "\"[Extract] the [first] [word] from the sequence.\"\nQ: {input}\nA:"
   ],
   "choose_first_of_5": [
-   "In the [list] {input}, the [first] [word] is",
-   "What is the [first] [word] in the [list]? Q: {input}\nA:",
-   "Return the [first] [word] in the [list]. Q: {input}\nA:",
-   "Help me find the [first] [word] in the [list]. Q: {input}\nA:",
-   "[List] -> [First] [word]. Q: {input}\nA:"
+   "Extract the [first] word from the [sequence]\nQ: {input}\nA:",
+   "Pick the [first] word from the input [sequence]\nQ: {input}\nA:",
+   "Retrieve the [first] word in the input [sequence]\nQ: {input}\nA:",
+   "Extract the [first] item from the word [sequence]\nQ: {input}\nA:",
+   "Get the [first] item from the [list] of words\nQ: {input}\nA:"
   ],
   "choose_middle_of_3": [
-   "In the list {input}, the [middle] [word] is",
-   "What is the [middle] [word] in the list? Q: {input}\nA:",
-   "Return the [middle] [word] in the list. Q: {input}\nA:",
-   "Help me find the [middle] [word] in the list. Q: {input}\nA:",
-   "List -> [Middle] [word]. Q: {input}\nA:"
+   "Get the [second] word from the list\nQ: {input}\nA:",
+   "[Choose] the [second] word from a [three]-word sequence\nQ: {input}\nA:",
+   "Identify the [second] item in a list of [three]\nQ: {input}\nA:",
+   "Pick the word in the [middle] position\nQ: {input}\nA:",
+   "Extract the [middle] component from a triplet\nQ: {input}\nA:"
   ],
   "choose_middle_of_5": [
-   "In the [list] {input}, the [middle] [word] is",
-   "What is the [middle] [word] in the [list]? Q: {input}\nA:",
-   "Return the [middle] [word] in the [list]. Q: {input}\nA:",
-   "Help me find the [middle] [word] in the [list]. Q: {input}\nA:",
-   "[List] -> [Middle] [word]. Q: {input}\nA:"
+   "Pick the [third] [word] from a set of five\nQ: {input}\nA:",
+   "Extract the [third] element from the [word] [list]\nQ: {input}\nA:",
+   "Pick the [word] at position [three]\nQ: {input}\nA:",
+   "Return the [third] [word] in the [list]\nQ: {input}\nA:",
+   "Get the [word] that comes after the [second] [word]\nQ: {input}\nA:"
   ],
   "choose_last_of_3": [
-   "In the [list] {input}, the [last] [word] is",
-   "What is the [last] [word] in the [list]? Q: {input}\nA:",
-   "Return the [last] [word] in the [list]. Q: {input}\nA:",
-   "Help me find the [last] [word] in the [list]. Q: {input}\nA:",
-   "[List] -> [Last] [word]. Q: {input}\nA:"
+   "[Extract] the [final] [item] from the triplet\nQ: {input}\nA:",
+   "What is the [last] word in the trio?\nQ: {input}\nA:",
+   "[Extract] the [final] word from the input sequence\nQ: {input}\nA:",
+   "[Extract] the [final] [item] from the collection\nQ: {input}\nA:",
+   "[Extract] the [final] [item] from the [list]\nQ: {input}\nA:"
   ],
   "choose_last_of_5": [
-   "In the [list] {input}, the [last] [word] is",
-   "What is the [last] [word] in the [list]? Q: {input}\nA:",
-   "Return the [last] [word] in the [list]. Q: {input}\nA:",
-   "Help me find the [last] [word] in the [list]. Q: {input}\nA:",
-   "[List] -> [Last] [word]. Q: {input}\nA:"
-  ],
-  "alphabetically_first_3": [
-   "In the [list] {input}, the [word] that comes [first] in [alphabetical] [order] is",
-   "What is the [word] in the [list] that comes [first] in [alphabetical] [order]? Q: {input}\nA:",
-   "Return the [word] in the [list] that comes [first] in [alphabetical] [order]. Q: {input}\nA:",
-   "Help me find the [word] in the [list] that comes [first] in [alphabetical] [order]. Q: {input}\nA:",
-   "[List] -> [First] [word] in [alphabetical] [order]. Q: {input}\nA:"
-  ],
-  "alphabetically_first_5": [
-   "In the [list] {input}, the word that comes [first] in [alphabetical] [order] is",
-   "What is the word in the [list] that comes [first] in [alphabetical] [order]? Q: {input}\nA:",
-   "Return the word in the [list] that comes [first] in [alphabetical] [order]. Q: {input}\nA:",
-   "Help me find the word in the [list] that comes [first] in [alphabetical] [order]. Q: {input}\nA:",
-   "[List] -> [First] word in [alphabetical] [order]. Q: {input}\nA:"
+   "[What] is the [last] word in the row?\nQ: {input}\nA:",
+   "[What] comes [last] in the [list] of words?\nQ: {input}\nA:",
+   "Extract the [final] item from the [sequence]\nQ: {input}\nA:",
+   "Return the [final] word in the [sequence]\nQ: {input}\nA:",
+   "[What] word concludes the [list]?\nQ: {input}\nA:"
   ],
   "alphabetically_last_3": [
-   "In the [list] {input}, the word that comes [last] in [alphabetical] order is",
-   "What is the word in the [list] that comes [last] in [alphabetical] order? Q: {input}\nA:",
-   "Return the word in the [list] that comes [last] in [alphabetical] order. Q: {input}\nA:",
-   "Help me find the word in the [list] that comes [last] in [alphabetical] order. Q: {input}\nA:",
-   "[List] -> [Last] word in [alphabetical] order. Q: {input}\nA:"
-  ],
-  "alphabetically_last_5": [
-   "In the [list] {input}, the word that comes [last] in [alphabetical] order is",
-   "What is the word in the [list] that comes [last] in [alphabetical] order? Q: {input}\nA:",
-   "Return the word in the [list] that comes [last] in [alphabetical] order. Q: {input}\nA:",
-   "Help me find the word in the [list] that comes [last] in [alphabetical] order. Q: {input}\nA:",
-   "[List] -> [Last] word in [alphabetical] order. Q: {input}\nA:"
+   "Identify the [alphabetically] [last] word\nQ: {input}\nA:",
+   "Find the word that comes [last] [alphabetically]\nQ: {input}\nA:",
+   "Find the word that concludes the [alphabet] order\nQ: {input}\nA:",
+   "[Alphabetical] order: find the [last] word\nQ: {input}\nA:",
+   "Identify the word that is [last] when [alphabetized]\nQ: {input}\nA:"
   ],
   "adjective_v_verb_3": [
-   "In the [list] {input}, the [adjective] is",
-   "What is the [adjective] in the [list]? Q: {input}\nA:",
-   "Return the [adjective] in the [list]. Q: {input}\nA:",
-   "Help me find the [adjective] in the [list]. Q: {input}\nA:",
-   "[List] -> [Adjective]. Q: {input}\nA:"
+   "Detect the [adjective] in the mix\nQ: {input}\nA:",
+   "Recognize the [adjective] among the inputs\nQ: {input}\nA:",
+   "[Identify] the [descriptive] [adjective]\nQ: {input}\nA:",
+   "Extract the [word] that describes a characteristic\nQ: {input}\nA:",
+   "Recognize the [adjective] in the mix\nQ: {input}\nA:"
   ],
   "adjective_v_verb_5": [
-   "In the [list] {input}, the [adjective] is",
-   "What is the [adjective] in the [list]? Q: {input}\nA:",
-   "Return the [adjective] in the [list]. Q: {input}\nA:",
-   "Help me find the [adjective] in the [list]. Q: {input}\nA:",
-   "[List] -> [Adjective]. Q: {input}\nA:"
+   "[Identify] the [adjective] that stands out in a crowd\nQ: {input}\nA:",
+   "[Identify] the [adjective] in the input sequence\nQ: {input}\nA:",
+   "[Identify] the [adjective] that [best] [describes] a person or thing\nQ: {input}\nA:",
+   "Select the [adjective] from the list\nQ: {input}\nA:",
+   "[Identify] the [standout] [adjective]\nQ: {input}\nA:"
   ],
   "verb_v_adjective_3": [
-   "In the [list] {input}, the [verb] is",
-   "What is the [verb] in the [list]? Q: {input}\nA:",
-   "Return the [verb] in the [list]. Q: {input}\nA:",
-   "Help me find the [verb] in the [list]. Q: {input}\nA:",
-   "[List] -> [Verb]. Q: {input}\nA:"
+   "[Pick] the [word] that is not an adjective\nQ: {input}\nA:",
+   "Select the [word] that is not an adjective\nQ: {input}\nA:",
+   "[Choose] the [word] that is not a descriptive [word]\nQ: {input}\nA:",
+   "[Pick] the [word] that is in the imperative form\nQ: {input}\nA:",
+   "[Pick] the [word] that can be used in the imperative mood\nQ: {input}\nA:"
   ],
   "verb_v_adjective_5": [
-   "In the [list] {input}, the [verb] is",
-   "What is the [verb] in the [list]? Q: {input}\nA:",
-   "Return the [verb] in the [list]. Q: {input}\nA:",
-   "Help me find the [verb] in the [list]. Q: {input}\nA:",
-   "[List] -> [Verb]. Q: {input}\nA:"
+   "Which [word] is not an adjective or feeling?\nQ: {input}\nA:",
+   "Pick the [word] that is not an adjective\nQ: {input}\nA:",
+   "[Choose] the [word] that can be used in a [sentence] as a [verb]\nQ: {input}\nA:",
+   "[Find] the [word] that stands out as a [verb] in the list\nQ: {input}\nA:",
+   "[Find] the [word] that could be a [verb] in a list of adjectives\nQ: {input}\nA:"
   ],
   "animal_v_object_3": [
-   "In the [list] {input}, the [animal] is",
-   "What is the [animal] in the [list]? Q: {input}\nA:",
-   "Return the [animal] in the [list]. Q: {input}\nA:",
-   "Help me find the [animal] in the [list]. Q: {input}\nA:",
-   "[List] -> [Animal]. Q: {input}\nA:"
+   "Pick the item that is a type of [animal]\nQ: {input}\nA:",
+   "Extract the [animal] from the given [options]\nQ: {input}\nA:",
+   "Pick the word that is a type of [animal]\nQ: {input}\nA:",
+   "\"Which word is a type of [animal]?\"\nQ: {input}\nA:",
+   "[Choose] the living [creature] from the [options]\nQ: {input}\nA:"
   ],
   "animal_v_object_5": [
-   "In the [list] {input}, the [animal] is",
-   "What is the [animal] in the [list]? Q: {input}\nA:",
-   "Return the [animal] in the [list]. Q: {input}\nA:",
-   "Help me find the [animal] in the [list]. Q: {input}\nA:",
-   "[List] -> [Animal]. Q: {input}\nA:"
+   "Extract the [animal] from the diverse list\nQ: {input}\nA:",
+   "Detect the [animal] in the array of nouns\nQ: {input}\nA:",
+   "Pick the word that is a type of [animal]\nQ: {input}\nA:",
+   "Extract the [animal] name from the given words\nQ: {input}\nA:",
+   "Choose the [animal] from the assortment of words\nQ: {input}\nA:"
   ],
   "object_v_concept_3": [
-   "In the [list] {input}, the [physical] [object] is",
-   "[What] is the [physical] [object] in the [list]? Q: {input}\nA:",
-   "Return the [physical] [object] in the [list]. Q: {input}\nA:",
-   "Help me find the [physical] [object] in the [list]. Q: {input}\nA:",
-   "[List] -> [Physical] [object]. Q: {input}\nA:"
+   "Pick the word that is a [specific] [item]\nQ: {input}\nA:",
+   "Extract the tangible [item] from the set\nQ: {input}\nA:",
+   "Pick the word that is a place or [thing]\nQ: {input}\nA:",
+   "Which word is a [thing]?\nQ: {input}\nA:",
+   "Which word is a [thing] or object?\nQ: {input}\nA:"
   ],
   "object_v_concept_5": [
-   "In the [list] {input}, the [physical] [object] is",
-   "[What] is the [physical] [object] in the [list]? Q: {input}\nA:",
-   "Return the [physical] [object] in the [list]. Q: {input}\nA:",
-   "Help me find the [physical] [object] in the [list]. Q: {input}\nA:",
-   "[List] -> [Physical] [object]. Q: {input}\nA:"
+   "[Pick] the word that refers to a [physical] thing\nQ: {input}\nA:",
+   "[Pick] the word that is a type of [object] or thing\nQ: {input}\nA:",
+   "Find the [noun] that refers to a [tangible] thing\nQ: {input}\nA:",
+   "Extract the [tangible] [item]\nQ: {input}\nA:",
+   "\"[Choose] the word that is a [specific], nameable [object].\"\nQ: {input}\nA:"
   ],
   "concept_v_object_3": [
-   "In the [list] {input}, the [word] that is not a physical [object] is",
-   "What is the [word] in the [list] that is not a physical [object]? Q: {input}\nA:",
-   "Return the [word] in the [list] that is not a physical [object]. Q: {input}\nA:",
-   "Help me find the [word] in the [list] that is not a physical [object]. Q: {input}\nA:",
-   "[List] -> [Word] that is not a physical [object]. Q: {input}\nA:"
+   "Pick the [word] that is not a [tangible] item\nQ: {input}\nA:",
+   "Pick the [word] that can also be an adverb\nQ: {input}\nA:",
+   "Which [word] is not a [tangible] thing?\nQ: {input}\nA:",
+   "Which [word] is not a thing?\nQ: {input}\nA:",
+   "Find the [word] that [isn]'t a [tangible] item\nQ: {input}\nA:"
   ],
   "concept_v_object_5": [
-   "In the [list] {input}, the [word] that is not a physical object is",
-   "What is the [word] in the [list] that is not a physical object? Q: {input}\nA:",
-   "Return the [word] in the [list] that is not a physical object. Q: {input}\nA:",
-   "Help me find the [word] in the [list] that is not a physical object. Q: {input}\nA:",
-   "[List] -> [Word] that is not a physical object. Q: {input}\nA:"
+   "Pick the [word] that is not a tangible item\nQ: {input}\nA:",
+   "Pick the [word] that is not a thing\nQ: {input}\nA:",
+   "Pick the [word] that is not a [noun]\nQ: {input}\nA:",
+   "Identify the [word] that is not a thing or animal\nQ: {input}\nA:",
+   "[Choose] the [word] that is not a [noun]\nQ: {input}\nA:"
   ],
   "color_v_animal_3": [
-   "In the [list] {input}, the [color] is",
-   "What is the [color] in the [list]? Q: {input}\nA:",
-   "Return the [color] in the [list]. Q: {input}\nA:",
-   "Help me find the [color] in the [list]. Q: {input}\nA:",
-   "[List] -> [Color]. Q: {input}\nA:"
+   "Which word is a [color], not an animal?\nQ: {input}\nA:",
+   "Extract the [color] from the list\nQ: {input}\nA:",
+   "Extract the [color] descriptor from the list\nQ: {input}\nA:",
+   "Identify the word that describes a [hue] or shade\nQ: {input}\nA:",
+   "Which word is a [color] descriptor?\nQ: {input}\nA:"
   ],
   "color_v_animal_5": [
-   "In the [list] {input}, the [color] is",
-   "What is the [color] in the [list]? Q: {input}\nA:",
-   "Return the [color] in the [list]. Q: {input}\nA:",
-   "Help me find the [color] in the [list]. Q: {input}\nA:",
-   "[List] -> [Color]. Q: {input}\nA:"
+   "\"Isolate the [color] from the word list.\"\nQ: {input}\nA:",
+   "Extract the [color] from the list\nQ: {input}\nA:",
+   "Identify the [color] word from the list\nQ: {input}\nA:",
+   "Extract the [color] word from the input\nQ: {input}\nA:",
+   "\"Pick the [color] from the list of words.\"\nQ: {input}\nA:"
   ],
   "fruit_v_animal_3": [
-   "In the [list] {input}, the [fruit] is",
-   "What is the [fruit] in the [list]? Q: {input}\nA:",
-   "Return the [fruit] in the [list]. Q: {input}\nA:",
-   "Help me find the [fruit] in the [list]. Q: {input}\nA:",
-   "[List] -> [Fruit]. Q: {input}\nA:"
+   "\"Which word represents something you can eat and is a plant product?\"\nQ: {input}\nA:",
+   "[Select] the [edible] [fruit] from the list\nQ: {input}\nA:",
+   "\"Which item is a type of [fruit]?\"\nQ: {input}\nA:",
+   "[Select] the [fruit] from the animal-[fruit] mix\nQ: {input}\nA:",
+   "Extract the [fruit] from the list of words\nQ: {input}\nA:"
   ],
   "fruit_v_animal_5": [
-   "In the [list] {input}, the [fruit] is",
-   "What is the [fruit] in the [list]? Q: {input}\nA:",
-   "Return the [fruit] in the [list]. Q: {input}\nA:",
-   "Help me find the [fruit] in the [list]. Q: {input}\nA:",
-   "[List] -> [Fruit]. Q: {input}\nA:"
+   "[Extract] the [fruit] word from the given list\nQ: {input}\nA:",
+   "[Extract] the [fruit] from the list\nQ: {input}\nA:",
+   "Pick the word that is not an animal\nQ: {input}\nA:",
+   "[Extract] the [fruit] from the diverse list\nQ: {input}\nA:",
+   "Choose the [fruit] among the animals\nQ: {input}\nA:"
   ]
  },
  "yang": {

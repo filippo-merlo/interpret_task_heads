@@ -1,0 +1,331 @@
+{
+ "antonym": [
+  "Provide a word with the opposite meaning",
+  "Provide a word that is the contrasting meaning",
+  "Generate a word that is the opposite in meaning",
+  "Identify a word with the opposite meaning",
+  "Identify a word with an opposite meaning"
+ ],
+ "synonym": [
+  "Find a word that is similar in meaning",
+  "Suggest a word with the same meaning",
+  "Generate a synonym for the given word",
+  "Find a word with similar meaning to the input",
+  "Find a word with a similar meaning"
+ ],
+ "singular-plural": [
+  "Identify the plural form of this word",
+  "Provide the plural form of the noun",
+  "Determine the plural of this singular noun",
+  "Pluralize this word",
+  "Provide the plural form"
+ ],
+ "present-past": [
+  "Provide past tense of given verb",
+  "Provide past form of this verb",
+  "Make this verb past tense",
+  "Generate past tense of input verb",
+  "Generate past form of verb"
+ ],
+ "country-capital": [
+  "Identify the capital city",
+  "Identify the capital of this country",
+  "Identify the capital city based on the country",
+  "Determine the capital city of this country",
+  "Specify the capital city of a country"
+ ],
+ "country-currency": [
+  "Official currency by nation",
+  "Provide the official currency name for a specified country",
+  "Identify currency by country's name",
+  "Official currency lookup by country",
+  "Discover the local currency used in a given country"
+ ],
+ "landmark-country": [
+  "What country is home to this location?",
+  "Link this place to its country",
+  "Which country is home to this city or town?",
+  "What country is associated with this geographic feature?",
+  "\"Identify the country where this district or region is situated.\""
+ ],
+ "park-country": [
+  "Assign a country to a given national park name",
+  "Determine country by park name",
+  "Associate a national park with its host country",
+  "Find country for given national park name",
+  "Identify country by national park name"
+ ],
+ "product-company": [
+  "Match product with its developer",
+  "Match this product with its parent company",
+  "Which company owns this brand?",
+  "Match product with parent company",
+  "Identify company owning product"
+ ],
+ "national_parks": [
+  "National park location in US state",
+  "Locate national monument in US state",
+  "National park name to state location",
+  "Match a national park with its corresponding state or territory",
+  "Associate a national historic site with its state or territory"
+ ],
+ "next_item": [
+  "Move to the next position in the alphabet",
+  "Next step in alphabetical order",
+  "Move to the next alphabet",
+  "Next letter in alphabet sequence",
+  "Advance the letter by one position"
+ ],
+ "prev_item": [
+  "What comes before in the series?",
+  "What comes before this in alphabetical order?",
+  "What comes before this in the alphabet?",
+  "\"Decrease the Roman numeral by one.\"",
+  "\"Go back one step in the sequence.\""
+ ],
+ "english-french": [
+  "English to French word conversion",
+  "English to French vocabulary translation",
+  "English to French dictionary",
+  "English to French vocabulary",
+  "From English, translate to French"
+ ],
+ "english-german": [
+  "Translate English words to German",
+  "Simple English to German translation",
+  "Translate common English words to German",
+  "Translate English to German",
+  "English-German translation of common vocabulary"
+ ],
+ "english-spanish": [
+  "English to Spanish word conversion",
+  "Provide Spanish translations for English words",
+  "Translate this word from English to Spanish",
+  "Translate English words to Spanish",
+  "Change English term to Spanish"
+ ],
+ "capitalize": [
+  "Apply title case to the input",
+  "Capitalize the first word",
+  "Word to title case converter",
+  "Uppercase the word's first letter",
+  "Change the word to start with capital"
+ ],
+ "capitalize_first_letter": [
+  "Give the first letter of a given word",
+  "What is the first letter of this word?",
+  "Provide the initial uppercase letter of the input",
+  "What is the initial letter of this word?",
+  "Give the first letter of a specified word"
+ ],
+ "capitalize_second_letter": [
+  "What's the special letter in this word?",
+  "Pick out an important letter from the word",
+  "Which letter is highlighted in the word?",
+  "What letter stands out in the word?",
+  "Give the second letter of a word's spelling"
+ ],
+ "capitalize_last_letter": [
+  "What is the last letter of this word?",
+  "Pick the last letter from a word's letters",
+  "Pick the last letter from a word",
+  "Pick the last letter from the word",
+  "Provide the final letter of a word"
+ ],
+ "lowercase_first_letter": [
+  "Give the first letter of a word in lowercase",
+  "Output the first letter of the word in lowercase",
+  "Convert the first letter to lowercase",
+  "Return first character of string",
+  "\"Determine the first character of a string.\""
+ ],
+ "lowercase_last_letter": [
+  "Discover the ending alphabet of a word",
+  "Determine the last character of a word",
+  "Word's final letter is?",
+  "\"Extract the last symbol of a text.\"",
+  "Find the last symbol of a word"
+ ],
+ "next_capital_letter": [
+  "\"Find the next alphabet letter\"",
+  "Discover next alphabet symbol",
+  "First letter plus one in alphabet",
+  "Alphabet sequence: find next letter",
+  "Conclude with the last letter of the word"
+ ],
+ "word_length": [
+  "Find the number of letters in the input word",
+  "Count characters in word",
+  "Count the individual letters in the word",
+  "Count characters in a word",
+  "Find the number of letters in a word"
+ ],
+ "conll2003_location": [
+  "Extract place from sentence",
+  "Extract place from text",
+  "Extract country or city from news snippet",
+  "Extract location from sentence or phrase",
+  "Extract city or country from text"
+ ],
+ "conll2003_organization": [
+  "Extract the company name from the input",
+  "Extract the first proper noun in the text",
+  "Get company name from sentence",
+  "Extract the first proper noun from the text",
+  "Get company name from text"
+ ],
+ "conll2003_person": [
+  "Extract name from short statement",
+  "Pull out name of person from sentence",
+  "Extract person name from text",
+  "Extract the personal name from the input",
+  "Extract the person's name from the text"
+ ],
+ "choose_first_of_3": [
+  "Extract the first word from the input list",
+  "Extract the first word from the sequence",
+  "Get the first word from the triplet",
+  "Pick the first word from the input",
+  "\"Extract the first word from the sequence.\""
+ ],
+ "choose_first_of_5": [
+  "Extract the first word from the sequence",
+  "Pick the first word from the input sequence",
+  "Retrieve the first word in the input sequence",
+  "Extract the first item from the word sequence",
+  "Get the first item from the list of words"
+ ],
+ "choose_middle_of_3": [
+  "Get the second word from the list",
+  "Choose the second word from a three-word sequence",
+  "Identify the second item in a list of three",
+  "Pick the word in the middle position",
+  "Extract the middle component from a triplet"
+ ],
+ "choose_middle_of_5": [
+  "Pick the third word from a set of five",
+  "Extract the third element from the word list",
+  "Pick the word at position three",
+  "Return the third word in the list",
+  "Get the word that comes after the second word"
+ ],
+ "choose_last_of_3": [
+  "Extract the final item from the triplet",
+  "What is the last word in the trio?",
+  "Extract the final word from the input sequence",
+  "Extract the final item from the collection",
+  "Extract the final item from the list"
+ ],
+ "choose_last_of_5": [
+  "What is the last word in the row?",
+  "What comes last in the list of words?",
+  "Extract the final item from the sequence",
+  "Return the final word in the sequence",
+  "What word concludes the list?"
+ ],
+ "alphabetically_last_3": [
+  "Identify the alphabetically last word",
+  "Find the word that comes last alphabetically",
+  "Find the word that concludes the alphabet order",
+  "Alphabetical order: find the last word",
+  "Identify the word that is last when alphabetized"
+ ],
+ "adjective_v_verb_3": [
+  "Detect the adjective in the mix",
+  "Recognize the adjective among the inputs",
+  "Identify the descriptive adjective",
+  "Extract the word that describes a characteristic",
+  "Recognize the adjective in the mix"
+ ],
+ "adjective_v_verb_5": [
+  "Identify the adjective that stands out in a crowd",
+  "Identify the adjective in the input sequence",
+  "Identify the adjective that best describes a person or thing",
+  "Select the adjective from the list",
+  "Identify the standout adjective"
+ ],
+ "verb_v_adjective_3": [
+  "Pick the word that is not an adjective",
+  "Select the word that is not an adjective",
+  "Choose the word that is not a descriptive word",
+  "Pick the word that is in the imperative form",
+  "Pick the word that can be used in the imperative mood"
+ ],
+ "verb_v_adjective_5": [
+  "Which word is not an adjective or feeling?",
+  "Pick the word that is not an adjective",
+  "Choose the word that can be used in a sentence as a verb",
+  "Find the word that stands out as a verb in the list",
+  "Find the word that could be a verb in a list of adjectives"
+ ],
+ "animal_v_object_3": [
+  "Pick the item that is a type of animal",
+  "Extract the animal from the given options",
+  "Pick the word that is a type of animal",
+  "\"Which word is a type of animal?\"",
+  "Choose the living creature from the options"
+ ],
+ "animal_v_object_5": [
+  "Extract the animal from the diverse list",
+  "Detect the animal in the array of nouns",
+  "Pick the word that is a type of animal",
+  "Extract the animal name from the given words",
+  "Choose the animal from the assortment of words"
+ ],
+ "object_v_concept_3": [
+  "Pick the word that is a specific item",
+  "Extract the tangible item from the set",
+  "Pick the word that is a place or thing",
+  "Which word is a thing?",
+  "Which word is a thing or object?"
+ ],
+ "object_v_concept_5": [
+  "Pick the word that refers to a physical thing",
+  "Pick the word that is a type of object or thing",
+  "Find the noun that refers to a tangible thing",
+  "Extract the tangible item",
+  "\"Choose the word that is a specific, nameable object.\""
+ ],
+ "concept_v_object_3": [
+  "Pick the word that is not a tangible item",
+  "Pick the word that can also be an adverb",
+  "Which word is not a tangible thing?",
+  "Which word is not a thing?",
+  "Find the word that isn't a tangible item"
+ ],
+ "concept_v_object_5": [
+  "Pick the word that is not a tangible item",
+  "Pick the word that is not a thing",
+  "Pick the word that is not a noun",
+  "Identify the word that is not a thing or animal",
+  "Choose the word that is not a noun"
+ ],
+ "color_v_animal_3": [
+  "Which word is a color, not an animal?",
+  "Extract the color from the list",
+  "Extract the color descriptor from the list",
+  "Identify the word that describes a hue or shade",
+  "Which word is a color descriptor?"
+ ],
+ "color_v_animal_5": [
+  "\"Isolate the color from the word list.\"",
+  "Extract the color from the list",
+  "Identify the color word from the list",
+  "Extract the color word from the input",
+  "\"Pick the color from the list of words.\""
+ ],
+ "fruit_v_animal_3": [
+  "\"Which word represents something you can eat and is a plant product?\"",
+  "Select the edible fruit from the list",
+  "\"Which item is a type of fruit?\"",
+  "Select the fruit from the animal-fruit mix",
+  "Extract the fruit from the list of words"
+ ],
+ "fruit_v_animal_5": [
+  "Extract the fruit word from the given list",
+  "Extract the fruit from the list",
+  "Pick the word that is not an animal",
+  "Extract the fruit from the diverse list",
+  "Choose the fruit among the animals"
+ ]
+}

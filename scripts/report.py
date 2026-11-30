@@ -1,8 +1,8 @@
 """Collect the results of every task into tables (no GPU). Each table holds the tasks that have finished
 the stage it reports; tasks are grouped by type (``tasks.TYPES``).
 
-- ``results/accuracy.csv``: per task, version and size, the patched accuracy averaged over the template
-  means, with the unpatched accuracy of the same items;
+- ``results/accuracy.csv``: per task, version and size, the patched accuracy, with the unpatched accuracy of
+  the same items;
 - ``tables/patching.tex``: the ``tfidf`` sets of every patched task, grouped by type, with the mean (a long
   table that breaks across pages, with its caption);
 - ``tables/behaviour.tex``: unpatched accuracy of the simple tasks under every wording, on all items (a long
@@ -63,7 +63,7 @@ FULL = [t for t in PATCHED if tasks.versions(t) == tasks.VERSIONS]  # tasks with
 
 
 def accuracy() -> dict:
-    """(task, version, size) -> patched accuracy, mean over template means; (task, '', 0) -> unpatched."""
+    """(task, version, size) -> patched accuracy; (task, '', 0) -> unpatched."""
     out = {}
     for task in PATCHED:
         with (PATCHING / f"{task}.csv").open() as f:
@@ -98,8 +98,8 @@ def table_patching(acc: dict) -> str:
     keys = [("", 0), *[("tfidf", n) for n in SIZES]]
     body += (f"\\midrule\nMean, {len(PATCHED)} tasks & "
              + " & ".join(f"{sum(acc[(t, *k)] for t in PATCHED) / len(PATCHED):.2f}" for k in keys) + " \\\\\n")
-    caption = ("Accuracy of the zero-shot prompt with the TF-IDF set of each task patched head by head ($\\alpha=2$), "
-               "averaged over the means of the templates, and unpatched, on up to 100 items of the second half.")
+    caption = ("Top-1 accuracy of the answer's first token on each task's test items, prompted without "
+               "instruction, unpatched and with the task's TF-IDF set steered (its mean added at scale 1).")
     return (f"\\begin{{longtable}}{{@{{}}l{'c' * (1 + len(SIZES))}@{{}}}}\n"
             f"\\caption{{{caption}}}\\label{{tab:patching}}\\\\\n\\toprule\n{head}\\endfirsthead\n"
             f"\\toprule\n{head}\\endhead\n\\bottomrule\n\\endfoot\n{body}\\end{{longtable}}\n")

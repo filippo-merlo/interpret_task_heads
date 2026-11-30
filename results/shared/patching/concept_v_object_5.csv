@@ -1,10 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-concept_v_object_5,,0,,0,100,0.0
-concept_v_object_5,shared,20,inst1,100,100,0.04
-concept_v_object_5,shared,20,inst2,100,100,0.01
-concept_v_object_5,shared,20,inst3,100,100,0.01
-concept_v_object_5,shared,20,inst4,100,100,0.02
-concept_v_object_5,shared,40,inst1,100,100,0.06
-concept_v_object_5,shared,40,inst2,100,100,0.06
-concept_v_object_5,shared,40,inst3,100,100,0.0
-concept_v_object_5,shared,40,inst4,100,100,0.08
+task,version,n_heads,n_mean,n_items,accuracy
+concept_v_object_5,,0,0,243,0.15637860082304528
+concept_v_object_5,shared,20,100,243,0.35802469135802467
+concept_v_object_5,shared,40,100,243,0.3045267489711934

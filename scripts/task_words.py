@@ -1,8 +1,8 @@
 """Task words by the TF-IDF method of ``tfidf_words.tex`` (``ith.words``).
 
 ``read`` takes the J-head readings of some tasks (and of WikiText) on one GPU; ``lists`` builds every
-simple task's list against All contrasts, the other tasks being the other simple tasks that have
-identification prompts, and marks the template words they hold. Writes ``materials/word_lists.json`` and
+studied task's list against All contrasts, the other tasks being the other studied tasks, and marks the
+template words they hold. Writes ``materials/word_lists.json`` and
 the ``tfidf`` version of ``materials/task_words.json`` (the other versions are left as they are).
 
     .venv/bin/python scripts/task_words.py read --gpu 0 --wikitext --tasks antonym synonym
@@ -25,10 +25,10 @@ TASK_WORDS = MATERIALS / "task_words.json"
 
 
 def members() -> list[str]:
-    """The simple tasks (not two-hop) that have identification prompts."""
-    from ith import identify
+    """The studied tasks (``tasks.STUDY`` with enough training items, ``ranks.studied``)."""
+    from ith import ranks
 
-    return [t for t in tasks.SIMPLE if identify.pool(t)]
+    return [t for t in tasks.STUDY if ranks.studied(t)]
 
 
 def main() -> None:

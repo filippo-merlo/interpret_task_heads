@@ -1,8 +1,0 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-lowercase_first_letter,,0,,0,100,0.0
-lowercase_first_letter,shared,20,inst0,100,100,0.35
-lowercase_first_letter,shared,20,inst1,100,100,0.25
-lowercase_first_letter,shared,20,inst2,100,100,0.08
-lowercase_first_letter,shared,40,inst0,100,100,0.74
-lowercase_first_letter,shared,40,inst1,100,100,0.73
-lowercase_first_letter,shared,40,inst2,100,100,0.11

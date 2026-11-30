@@ -1,12 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-adjective_v_verb_3,,0,,0,100,0.0
-adjective_v_verb_3,shared,20,inst0,100,100,0.13
-adjective_v_verb_3,shared,20,inst1,100,100,0.02
-adjective_v_verb_3,shared,20,inst2,100,100,0.15
-adjective_v_verb_3,shared,20,inst3,100,100,0.08
-adjective_v_verb_3,shared,20,inst4,53,100,0.03
-adjective_v_verb_3,shared,40,inst0,100,100,0.07
-adjective_v_verb_3,shared,40,inst1,100,100,0.27
-adjective_v_verb_3,shared,40,inst2,100,100,0.45
-adjective_v_verb_3,shared,40,inst3,100,100,0.32
-adjective_v_verb_3,shared,40,inst4,53,100,0.03
+task,version,n_heads,n_mean,n_items,accuracy
+adjective_v_verb_3,,0,0,280,0.2
+adjective_v_verb_3,shared,20,100,280,0.6428571428571429
+adjective_v_verb_3,shared,40,100,280,0.8392857142857143

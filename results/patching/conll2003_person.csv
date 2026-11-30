@@ -1,12 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-conll2003_person,,0,,0,100,0.01
-conll2003_person,tfidf,20,inst0,100,100,0.33
-conll2003_person,tfidf,20,inst1,100,100,0.63
-conll2003_person,tfidf,20,inst2,100,100,0.42
-conll2003_person,tfidf,20,inst3,100,100,0.39
-conll2003_person,tfidf,20,inst4,100,100,0.16
-conll2003_person,tfidf,40,inst0,100,100,0.52
-conll2003_person,tfidf,40,inst1,100,100,0.81
-conll2003_person,tfidf,40,inst2,100,100,0.81
-conll2003_person,tfidf,40,inst3,100,100,0.83
-conll2003_person,tfidf,40,inst4,100,100,0.48
+task,version,n_heads,n_mean,n_items,accuracy
+conll2003_person,,0,0,746,0.23994638069705093
+conll2003_person,tfidf,20,100,746,0.8887399463806971
+conll2003_person,tfidf,40,100,746,0.920911528150134

@@ -14,9 +14,6 @@
    "park-country",
    "product-company",
    "national_parks",
-   "person-instrument",
-   "person-occupation",
-   "person-sport",
    "next_item",
    "prev_item",
    "english-french",
@@ -24,12 +21,8 @@
    "english-spanish",
    "capitalize",
    "capitalize_first_letter",
-   "capitalize_second_letter",
    "capitalize_last_letter",
-   "lowercase_first_letter",
-   "next_capital_letter",
    "word_length",
-   "sentiment",
    "conll2003_location",
    "conll2003_organization",
    "conll2003_person",
@@ -39,10 +32,7 @@
    "choose_middle_of_5",
    "choose_last_of_3",
    "choose_last_of_5",
-   "alphabetically_first_3",
-   "alphabetically_first_5",
    "alphabetically_last_3",
-   "alphabetically_last_5",
    "adjective_v_verb_3",
    "adjective_v_verb_5",
    "verb_v_adjective_3",
@@ -63,6944 +53,5634 @@
   "antonym": {
    "words": [
     [
-     "opposite",
-     0.007685
-    ],
-    [
      "opposing",
-     0.005946
+     0.0087
     ],
     [
-     "reverse",
-     0.005883
+     "opposite",
+     0.008492
     ],
     [
      "oppos",
-     0.005695
-    ],
-    [
-     "opposed",
-     0.00422
-    ],
-    [
-     "inverse",
-     0.004191
-    ],
-    [
-     "противоп",
-     0.004053
-    ],
-    [
-     "negative",
-     0.004
-    ],
-    [
-     "opponent",
-     0.003973
+     0.007224
     ],
     [
      "contrast",
-     0.003885
+     0.00656
     ],
     [
-     "contrary",
-     0.00385
+     "opposed",
+     0.006371
     ],
     [
-     "anti",
-     0.003811
+     "противоп",
+     0.005585
     ],
     [
-     "oppose",
-     0.003705
-    ],
-    [
-     "opposition",
-     0.003588
-    ],
-    [
-     "opposes",
-     0.003564
-    ],
-    [
-     "antagonist",
-     0.003521
-    ],
-    [
-     "ant",
-     0.003484
-    ],
-    [
-     "reversal",
-     0.003477
-    ],
-    [
-     "adjective",
-     0.003426
-    ],
-    [
-     "reversed",
-     0.003404
-    ],
-    [
-     "synonym",
-     0.003381
-    ],
-    [
-     "instead",
-     0.003253
-    ],
-    [
-     "synonyms",
-     0.003248
-    ],
-    [
-     "word",
-     0.003202
-    ],
-    [
-     "compare",
-     0.002691
+     "reverse",
+     0.005154
     ],
     [
      "contrasting",
-     0.002647
+     0.005144
     ],
     [
-     "invers",
-     0.002609
+     "opposition",
+     0.004749
+    ],
+    [
+     "opponent",
+     0.004662
+    ],
+    [
+     "opposes",
+     0.004404
+    ],
+    [
+     "contrary",
+     0.004382
+    ],
+    [
+     "oppose",
+     0.004309
+    ],
+    [
+     "compared",
+     0.003962
+    ],
+    [
+     "opponents",
+     0.003945
+    ],
+    [
+     "counterpart",
+     0.003859
+    ],
+    [
+     "anti",
+     0.003843
+    ],
+    [
+     "opp",
+     0.003819
+    ],
+    [
+     "negative",
+     0.003802
+    ],
+    [
+     "contrasts",
+     0.003783
+    ],
+    [
+     "compare",
+     0.003418
+    ],
+    [
+     "inverse",
+     0.003305
+    ],
+    [
+     "antagonist",
+     0.003185
+    ],
+    [
+     "reversed",
+     0.003159
+    ],
+    [
+     "instead",
+     0.003031
+    ],
+    [
+     "counter",
+     0.003019
+    ],
+    [
+     "reversal",
+     0.002975
+    ],
+    [
+     "comparison",
+     0.002885
     ],
     [
      "contrario",
-     0.002596
+     0.002866
     ],
     [
-     "noun",
-     0.002521
-    ],
-    [
-     "reversing",
-     0.002509
+     "enemy",
+     0.002737
     ]
    ],
    "templates": [
-    "The [antonym] of {input} is",
-    "Output the [antonym] of the [word] in the question. Q: {input}\nA:",
-    "Give me the [antonym] of the following [word]. Q: {input}\nA:",
-    "What [word] is the [opposite] of the [word] in the question? Q: {input}\nA:",
-    "Give an [antonym] for the following [word]: Q: {input}\nA:"
+    "Provide a word with the [opposite] meaning\nQ: {input}\nA:",
+    "Provide a word that is the [contrasting] meaning\nQ: {input}\nA:",
+    "Generate a word that is the [opposite] in meaning\nQ: {input}\nA:",
+    "Identify a word with the [opposite] meaning\nQ: {input}\nA:",
+    "Identify a word with an [opposite] meaning\nQ: {input}\nA:"
    ]
   },
   "synonym": {
    "words": [
     [
-     "synonyms",
-     0.006244
-    ],
-    [
-     "synonym",
-     0.005151
-    ],
-    [
-     "syn",
-     0.00286
-    ],
-    [
-     "synthetic",
-     0.002385
-    ],
-    [
-     "synonymous",
-     0.002321
-    ],
-    [
-     "possibly",
-     0.00221
-    ],
-    [
-     "synth",
-     0.002201
-    ],
-    [
-     "synthesized",
-     0.002199
-    ],
-    [
-     "adjective",
-     0.002197
-    ],
-    [
-     "synthes",
-     0.002176
-    ],
-    [
      "similar",
-     0.002105
-    ],
-    [
-     "word",
-     0.002094
-    ],
-    [
-     "term",
-     0.002065
-    ],
-    [
-     "alternative",
-     0.002001
-    ],
-    [
-     "1",
-     0.001878
-    ],
-    [
-     "verb",
-     0.001841
-    ],
-    [
-     "terminology",
-     0.001832
-    ],
-    [
-     "similarity",
-     0.001786
-    ],
-    [
-     "noun",
-     0.001778
-    ],
-    [
-     "definitions",
-     0.001756
-    ],
-    [
-     "similarities",
-     0.001745
-    ],
-    [
-     "synaptic",
-     0.001739
-    ],
-    [
-     "substitute",
-     0.001736
-    ],
-    [
-     "synthesis",
-     0.001682
-    ],
-    [
-     "replacement",
-     0.001682
+     0.005485
     ],
     [
      "similarly",
-     0.001641
+     0.004183
     ],
     [
-     "phrase",
-     0.001583
+     "simil",
+     0.003652
     ],
     [
-     "2",
-     0.001526
+     "similarity",
+     0.003375
     ],
     [
-     "amongst",
-     0.00149
+     "similarities",
+     0.003245
+    ],
+    [
+     "synonyms",
+     0.003149
+    ],
+    [
+     "benzer",
+     0.00309
+    ],
+    [
+     "analogous",
+     0.002386
+    ],
+    [
+     "alternative",
+     0.00229
+    ],
+    [
+     "substitute",
+     0.002035
     ],
     [
      "equivalents",
-     0.001406
+     0.002035
+    ],
+    [
+     "replacement",
+     0.002002
+    ],
+    [
+     "same",
+     0.001997
+    ],
+    [
+     "palabra",
+     0.001985
+    ],
+    [
+     "equivalent",
+     0.001942
+    ],
+    [
+     "compare",
+     0.001924
+    ],
+    [
+     "word",
+     0.001917
+    ],
+    [
+     "похож",
+     0.001917
+    ],
+    [
+     "possibly",
+     0.001899
+    ],
+    [
+     "etc",
+     0.001888
+    ],
+    [
+     "imilar",
+     0.001837
+    ],
+    [
+     "相同",
+     0.001835
+    ],
+    [
+     "https",
+     0.001828
+    ],
+    [
+     "counterpart",
+     0.001755
+    ],
+    [
+     "others",
+     0.001729
+    ],
+    [
+     "alternatives",
+     0.001726
+    ],
+    [
+     "synonym",
+     0.001705
+    ],
+    [
+     "podob",
+     0.001695
+    ],
+    [
+     "comparable",
+     0.001604
+    ],
+    [
+     "palavra",
+     0.001598
     ]
    ],
    "templates": [
-    "A [synonym] for {input} is",
-    "Output the [synonym] of the question. Q: {input}\nA:",
-    "Task: [Synonym] Q: {input}\nA:",
-    "[Word] to [synonym] Q: {input}\nA:",
-    "What is the [synonym]? Q: {input}\nA:"
+    "Find a [word] that is [similar] in meaning\nQ: {input}\nA:",
+    "Suggest a [word] with the [same] meaning\nQ: {input}\nA:",
+    "Generate a [synonym] for the given [word]\nQ: {input}\nA:",
+    "Find a [word] with [similar] meaning to the input\nQ: {input}\nA:",
+    "Find a [word] with a [similar] meaning\nQ: {input}\nA:"
    ]
   },
   "singular-plural": {
    "words": [
     [
      "plural",
-     0.010506
+     0.009847
     ],
     [
      "multiple",
-     0.007128
-    ],
-    [
-     "single",
-     0.006571
+     0.00652
     ],
     [
      "noun",
-     0.006514
+     0.006383
     ],
     [
      "suffix",
-     0.004562
+     0.004837
     ],
     [
      "nouns",
-     0.004558
-    ],
-    [
-     "singular",
-     0.004203
-    ],
-    [
-     "singleton",
-     0.003997
-    ],
-    [
-     "singles",
-     0.003978
-    ],
-    [
-     "synonyms",
-     0.003685
-    ],
-    [
-     "multiples",
-     0.003655
-    ],
-    [
-     "pronunciation",
-     0.003438
-    ],
-    [
-     "solo",
-     0.003419
-    ],
-    [
-     "solitary",
-     0.003356
-    ],
-    [
-     "singly",
-     0.003346
+     0.004148
     ],
     [
      "sisters",
-     0.003297
+     0.003962
     ],
     [
-     "identical",
-     0.003189
-    ],
-    [
-     "multip",
-     0.003156
+     "single",
+     0.003848
     ],
     [
      "sibling",
-     0.003114
-    ],
-    [
-     "renaming",
-     0.003027
-    ],
-    [
-     "单",
-     0.002945
-    ],
-    [
-     "twins",
-     0.002904
-    ],
-    [
-     "terminology",
-     0.002877
-    ],
-    [
-     "rename",
-     0.002757
+     0.003663
     ],
     [
      "siblings",
-     0.002744
+     0.00365
     ],
     [
-     "lingu",
-     0.002707
+     "multiples",
+     0.003465
     ],
     [
-     "ultiple",
-     0.002613
+     "humanitarian",
+     0.003359
+    ],
+    [
+     "sister",
+     0.003267
+    ],
+    [
+     "president",
+     0.003136
+    ],
+    [
+     "rename",
+     0.003022
+    ],
+    [
+     "renaming",
+     0.002897
+    ],
+    [
+     "surname",
+     0.002695
+    ],
+    [
+     "twins",
+     0.002665
+    ],
+    [
+     "synonyms",
+     0.002643
+    ],
+    [
+     "obama",
+     0.00262
+    ],
+    [
+     "singleton",
+     0.002598
+    ],
+    [
+     "单",
+     0.0025
+    ],
+    [
+     "pronunciation",
+     0.002461
+    ],
+    [
+     "identical",
+     0.002442
+    ],
+    [
+     "multip",
+     0.002429
+    ],
+    [
+     "terminology",
+     0.002424
+    ],
+    [
+     "variant",
+     0.002414
+    ],
+    [
+     "plum",
+     0.002414
     ],
     [
      "多",
-     0.00258
+     0.002378
     ],
     [
-     "adjective",
-     0.002536
+     "tradi",
+     0.002376
     ],
     [
-     "lone",
-     0.002502
+     "singular",
+     0.002303
     ]
    ],
    "templates": [
-    "The [plural] form of {input} is",
-    "What is the [plural] of the following word? Q: {input}\nA:",
-    "Task: Singlular to [Plural] Q: {input}\nA:",
-    "Could you please tell me what is the [plural] word? Q: {input}\nA:",
-    "Output the [plural] word from the [singular] Q: {input}\nA:"
+    "Identify the [plural] form of this word\nQ: {input}\nA:",
+    "Provide the [plural] form of the [noun]\nQ: {input}\nA:",
+    "Determine the [plural] of this [singular] [noun]\nQ: {input}\nA:",
+    "Pluralize this word\nQ: {input}\nA:",
+    "Provide the [plural] form\nQ: {input}\nA:"
    ]
   },
   "present-past": {
    "words": [
     [
-     "gramm",
-     0.00505
-    ],
-    [
      "past",
-     0.005048
-    ],
-    [
-     "verbs",
-     0.004885
+     0.006461
     ],
     [
      "verb",
-     0.004796
+     0.004905
     ],
     [
-     "grammar",
-     0.004451
+     "gramm",
+     0.004852
     ],
     [
-     "retro",
-     0.003585
-    ],
-    [
-     "lingu",
-     0.003423
-    ],
-    [
-     "retros",
-     0.003042
-    ],
-    [
-     "pronunciation",
-     0.002942
-    ],
-    [
-     "noun",
-     0.00285
-    ],
-    [
-     "linguistic",
-     0.002816
-    ],
-    [
-     "language",
-     0.002712
-    ],
-    [
-     "retrospective",
-     0.002621
-    ],
-    [
-     "replaced",
-     0.002616
-    ],
-    [
-     "english",
-     0.002366
-    ],
-    [
-     "did",
-     0.002332
-    ],
-    [
-     "过去",
-     0.002234
-    ],
-    [
-     "variants",
-     0.002171
-    ],
-    [
-     "retrospect",
-     0.002116
-    ],
-    [
-     "fundraising",
-     0.002044
-    ],
-    [
-     "variant",
-     0.002022
-    ],
-    [
-     "sentence",
-     0.001991
+     "verbs",
+     0.004786
     ],
     [
      "previous",
-     0.00198
+     0.004031
     ],
     [
-     "histor",
-     0.001979
+     "grammar",
+     0.003877
     ],
     [
-     "chronological",
-     0.001968
+     "english",
+     0.00367
     ],
     [
-     "today",
-     0.001893
+     "replaced",
+     0.003626
     ],
     [
-     "historians",
-     0.001885
+     "retro",
+     0.00322
     ],
     [
-     "bilingual",
-     0.001883
+     "older",
+     0.003183
+    ],
+    [
+     "ngos",
+     0.00297
+    ],
+    [
+     "retros",
+     0.002686
+    ],
+    [
+     "过去",
+     0.002672
+    ],
+    [
+     "previously",
+     0.002566
+    ],
+    [
+     "retrospective",
+     0.002483
+    ],
+    [
+     "lingu",
+     0.00239
+    ],
+    [
+     "former",
+     0.002356
+    ],
+    [
+     "future",
+     0.002332
+    ],
+    [
+     "tomorrow",
+     0.002328
+    ],
+    [
+     "occurred",
+     0.002309
+    ],
+    [
+     "became",
+     0.002166
+    ],
+    [
+     "language",
+     0.002151
+    ],
+    [
+     "sentences",
+     0.002077
+    ],
+    [
+     "happened",
+     0.002076
+    ],
+    [
+     "noun",
+     0.002043
+    ],
+    [
+     "ree",
+     0.002032
+    ],
+    [
+     "retrospect",
+     0.002026
+    ],
+    [
+     "drove",
+     0.002016
     ],
     [
      "walked",
-     0.001852
+     0.002013
     ],
     [
-     "changed",
-     0.0018
+     "hence",
+     0.002009
     ]
    ],
    "templates": [
-    "The [past] tense of {input} is",
-    "Write the word in its [past] tense form. Q: {input}\nA:",
-    "What is the [past] tense of the following [verb]? Q: {input}\nA:",
-    "Give me the [past] tense of 'Q' Q: {input}\nA:",
-    "I wonder what the [past] tense of this [English] word is. Can you tell me? Q: {input}\nA:"
+    "Provide [past] tense of given [verb]\nQ: {input}\nA:",
+    "Provide [past] form of this [verb]\nQ: {input}\nA:",
+    "Make this [verb] [past] tense\nQ: {input}\nA:",
+    "Generate [past] tense of input [verb]\nQ: {input}\nA:",
+    "Generate [past] form of [verb]\nQ: {input}\nA:"
    ]
   },
   "country-capital": {
    "words": [
     [
      "city",
-     0.017517
+     0.015096
     ],
     [
      "cities",
-     0.012308
+     0.010369
     ],
     [
      "ciudad",
-     0.008997
+     0.009742
     ],
     [
      "capital",
-     0.008366
+     0.008303
     ],
     [
      "cidade",
-     0.00813
+     0.007986
     ],
     [
      "città",
-     0.007821
-    ],
-    [
-     "town",
-     0.007537
-    ],
-    [
-     "城市",
-     0.007465
+     0.007413
     ],
     [
      "capitals",
-     0.006577
+     0.007128
     ],
     [
-     "downtown",
-     0.006423
+     "town",
+     0.007067
     ],
     [
-     "cityname",
-     0.006032
-    ],
-    [
-     "stadt",
-     0.005963
+     "城市",
+     0.006986
     ],
     [
      "towns",
-     0.005676
+     0.006403
+    ],
+    [
+     "cityname",
+     0.005839
     ],
     [
      "hometown",
-     0.005254
+     0.005437
     ],
     [
-     "istanbul",
-     0.004631
+     "stadt",
+     0.005373
     ],
     [
-     "город",
-     0.0044
-    ],
-    [
-     "owntown",
-     0.004381
-    ],
-    [
-     "nairobi",
-     0.004357
+     "downtown",
+     0.004883
     ],
     [
      "johannesburg",
-     0.004316
-    ],
-    [
-     "mayor",
-     0.004095
-    ],
-    [
-     "cairo",
-     0.004077
+     0.004756
     ],
     [
      "cincinnati",
-     0.003968
+     0.004461
     ],
     [
-     "improvis",
-     0.003881
+     "nairobi",
+     0.004306
+    ],
+    [
+     "istanbul",
+     0.004124
     ],
     [
      "municipalities",
-     0.003848
+     0.004104
     ],
     [
-     "urban",
-     0.003843
+     "improvis",
+     0.004088
     ],
     [
-     "municipality",
-     0.00369
+     "london",
+     0.004081
     ],
     [
-     "города",
-     0.003672
-    ],
-    [
-     "bangkok",
-     0.003485
+     "experimental",
+     0.00406
     ],
     [
      "techniques",
-     0.00348
+     0.004017
     ],
     [
      "birmingham",
-     0.003476
+     0.003991
+    ],
+    [
+     "город",
+     0.003907
+    ],
+    [
+     "ometown",
+     0.003798
+    ],
+    [
+     "municipality",
+     0.003625
+    ],
+    [
+     "urban",
+     0.003526
+    ],
+    [
+     "owntown",
+     0.003505
+    ],
+    [
+     "capitol",
+     0.003471
     ]
    ],
    "templates": [
-    "The [capital] [city] of {input} is",
-    "What is the [capital] of the country? Q: {input}\nA:",
-    "Country -> [Capital] Q: {input}\nA:",
-    "Task: given the country, answer the [capital] of the country. Q: {input}\nA:",
-    "What [capital] [city] does this country have? Q: {input}\nA:"
+    "Identify the [capital] [city]\nQ: {input}\nA:",
+    "Identify the [capital] of this country\nQ: {input}\nA:",
+    "Identify the [capital] [city] based on the country\nQ: {input}\nA:",
+    "Determine the [capital] [city] of this country\nQ: {input}\nA:",
+    "Specify the [capital] [city] of a country\nQ: {input}\nA:"
    ]
   },
   "country-currency": {
    "words": [
     [
      "currency",
-     0.023391
+     0.019294
     ],
     [
      "currencies",
-     0.016915
+     0.015702
     ],
     [
      "dollar",
-     0.013115
+     0.012297
     ],
     [
      "monetary",
-     0.012238
+     0.011698
     ],
     [
      "dollars",
-     0.011512
+     0.011089
     ],
     [
      "money",
-     0.011025
-    ],
-    [
-     "cash",
-     0.008398
+     0.010244
     ],
     [
      "coins",
-     0.008201
+     0.008734
     ],
     [
      "urrency",
-     0.007686
+     0.008277
+    ],
+    [
+     "cash",
+     0.008177
+    ],
+    [
+     "official",
+     0.006966
+    ],
+    [
+     "officially",
+     0.006134
     ],
     [
      "urrencies",
-     0.006039
-    ],
-    [
-     "monet",
-     0.005041
+     0.00571
     ],
     [
      "coin",
-     0.004828
-    ],
-    [
-     "financial",
-     0.004777
-    ],
-    [
-     "币",
-     0.004648
-    ],
-    [
-     "economic",
-     0.004356
-    ],
-    [
-     "dinheiro",
-     0.003991
-    ],
-    [
-     "dinero",
-     0.0039
+     0.005689
     ],
     [
      "wallet",
-     0.003848
+     0.005219
+    ],
+    [
+     "monet",
+     0.005129
+    ],
+    [
+     "financial",
+     0.004994
+    ],
+    [
+     "币",
+     0.004835
+    ],
+    [
+     "economic",
+     0.004339
+    ],
+    [
+     "dinero",
+     0.004187
     ],
     [
      "funds",
-     0.003845
+     0.004069
+    ],
+    [
+     "bank",
+     0.003889
     ],
     [
      "fiscal",
-     0.003693
+     0.003755
     ],
     [
-     "finance",
-     0.003653
+     "oficial",
+     0.003695
     ],
     [
-     "economies",
-     0.003446
+     "dinheiro",
+     0.003666
     ],
     [
-     "economy",
-     0.003438
-    ],
-    [
-     "spont",
-     0.003411
-    ],
-    [
-     "prices",
-     0.003401
-    ],
-    [
-     "financially",
-     0.003392
+     "unofficial",
+     0.003334
     ],
     [
      "economics",
-     0.003296
+     0.003276
     ],
     [
-     "languages",
-     0.003066
+     "spont",
+     0.003272
     ],
     [
-     "usd",
-     0.002912
+     "prices",
+     0.003197
     ],
     [
-     "finances",
-     0.002901
+     "finance",
+     0.003077
+    ],
+    [
+     "wallets",
+     0.003042
     ]
    ],
    "templates": [
-    "The [currency] of {input} is the",
-    "What is the [currency] used by the country? Q: {input}\nA:",
-    "Country -> [Currency] Q: {input}\nA:",
-    "Task: given the country, answer with the [currency] of the country. Q: {input}\nA:",
-    "What [currency] does this country use? Q: {input}\nA:"
+    "[Official] [currency] by nation\nQ: {input}\nA:",
+    "Provide the [official] [currency] name for a specified country\nQ: {input}\nA:",
+    "Identify [currency] by country's name\nQ: {input}\nA:",
+    "[Official] [currency] lookup by country\nQ: {input}\nA:",
+    "Discover the local [currency] used in a given country\nQ: {input}\nA:"
    ]
   },
   "landmark-country": {
    "words": [
     [
      "country",
-     0.018667
+     0.017429
     ],
     [
      "countries",
-     0.016023
-    ],
-    [
-     "canada",
-     0.010521
-    ],
-    [
-     "italy",
-     0.009796
-    ],
-    [
-     "australia",
-     0.009691
-    ],
-    [
-     "france",
-     0.009678
-    ],
-    [
-     "germany",
-     0.009322
-    ],
-    [
-     "england",
-     0.009066
+     0.015943
     ],
     [
      "netherlands",
-     0.009065
+     0.011291
     ],
     [
-     "ireland",
-     0.008847
+     "canada",
+     0.010576
+    ],
+    [
+     "italy",
+     0.010299
+    ],
+    [
+     "france",
+     0.009685
+    ],
+    [
+     "germany",
+     0.009666
     ],
     [
      "portugal",
-     0.008501
+     0.009645
     ],
     [
-     "spain",
-     0.00847
+     "england",
+     0.00905
     ],
     [
-     "japan",
-     0.008179
+     "australia",
+     0.008862
     ],
     [
      "greece",
-     0.008111
+     0.008764
     ],
     [
-     "scotland",
-     0.007652
+     "spain",
+     0.008704
     ],
     [
-     "sweden",
-     0.007274
+     "ireland",
+     0.008432
     ],
     [
-     "hungary",
-     0.007241
+     "japan",
+     0.008313
     ],
     [
-     "belgium",
-     0.007231
-    ],
-    [
-     "nation",
-     0.007147
+     "geographical",
+     0.007551
     ],
     [
      "switzerland",
-     0.007128
+     0.007496
     ],
     [
-     "philippines",
-     0.006979
-    ],
-    [
-     "mexico",
-     0.006538
-    ],
-    [
-     "europe",
-     0.006502
+     "scotland",
+     0.007396
     ],
     [
      "romania",
-     0.006451
+     0.007396
+    ],
+    [
+     "sweden",
+     0.007394
+    ],
+    [
+     "hungary",
+     0.007292
+    ],
+    [
+     "belgium",
+     0.006954
     ],
     [
      "nationality",
-     0.006314
+     0.006833
     ],
     [
-     "britain",
-     0.006279
-    ],
-    [
-     "poland",
-     0.00626
-    ],
-    [
-     "international",
-     0.006137
-    ],
-    [
-     "argentina",
-     0.006133
+     "philippines",
+     0.006833
     ],
     [
      "indonesia",
-     0.006129
+     0.00679
+    ],
+    [
+     "malaysia",
+     0.006771
+    ],
+    [
+     "geography",
+     0.006609
+    ],
+    [
+     "denmark",
+     0.006584
+    ],
+    [
+     "geographic",
+     0.006494
+    ],
+    [
+     "croatia",
+     0.006306
+    ],
+    [
+     "britain",
+     0.006302
     ]
    ],
    "templates": [
-    "The [country] where {input} is located is",
-    "Which [country] does this landmark belong to? Q: {input}\nA:",
-    "Return the [country] that this landmark is in. Q: {input}\nA:",
-    "Help me find the [country] that the mentioned landmark is located in. Q: {input}\nA:",
-    "Landmark -> [Country]. Q: {input}\nA:"
+    "What [country] is home to this location?\nQ: {input}\nA:",
+    "Link this place to its [country]\nQ: {input}\nA:",
+    "Which [country] is home to this city or town?\nQ: {input}\nA:",
+    "What [country] is associated with this [geographic] feature?\nQ: {input}\nA:",
+    "\"Identify the [country] where this district or region is situated.\"\nQ: {input}\nA:"
    ]
   },
   "park-country": {
    "words": [
     [
-     "country",
-     0.015592
-    ],
-    [
      "countries",
-     0.013738
+     0.015686
     ],
     [
-     "canada",
-     0.009363
-    ],
-    [
-     "nation",
-     0.008218
-    ],
-    [
-     "japan",
-     0.008136
+     "country",
+     0.015301
     ],
     [
      "netherlands",
-     0.007735
-    ],
-    [
-     "greece",
-     0.007092
+     0.010308
     ],
     [
      "france",
-     0.007067
+     0.008927
+    ],
+    [
+     "canada",
+     0.008729
+    ],
+    [
+     "nation",
+     0.008574
+    ],
+    [
+     "japan",
+     0.008464
     ],
     [
      "ireland",
-     0.007006
-    ],
-    [
-     "australia",
-     0.006804
-    ],
-    [
-     "portugal",
-     0.006738
-    ],
-    [
-     "nations",
-     0.006592
+     0.008452
     ],
     [
      "italy",
-     0.006545
+     0.008428
     ],
     [
      "germany",
-     0.00653
+     0.008333
     ],
     [
      "spain",
-     0.006407
-    ],
-    [
-     "england",
-     0.006357
-    ],
-    [
-     "sweden",
-     0.006311
+     0.008308
     ],
     [
      "nationality",
-     0.006205
+     0.008176
+    ],
+    [
+     "nations",
+     0.00798
+    ],
+    [
+     "international",
+     0.007879
     ],
     [
      "indonesia",
-     0.00602
+     0.007712
     ],
     [
-     "united",
-     0.00591
-    ],
-    [
-     "denmark",
-     0.005832
-    ],
-    [
-     "scotland",
-     0.005809
-    ],
-    [
-     "nigeria",
-     0.005777
-    ],
-    [
-     "mexico",
-     0.005713
-    ],
-    [
-     "philippines",
-     0.005663
+     "greece",
+     0.00727
     ],
     [
      "hungary",
-     0.005639
+     0.006973
     ],
     [
-     "province",
-     0.005637
+     "india",
+     0.006965
+    ],
+    [
+     "australia",
+     0.006957
+    ],
+    [
+     "portugal",
+     0.006923
+    ],
+    [
+     "scotland",
+     0.006686
+    ],
+    [
+     "philippines",
+     0.006675
     ],
     [
      "argentina",
-     0.005579
+     0.006607
     ],
     [
-     "britain",
-     0.005373
+     "switzerland",
+     0.00654
     ],
     [
-     "region",
-     0.005261
+     "england",
+     0.006484
+    ],
+    [
+     "austria",
+     0.006448
+    ],
+    [
+     "denmark",
+     0.006342
+    ],
+    [
+     "romania",
+     0.006267
+    ],
+    [
+     "sweden",
+     0.006229
+    ],
+    [
+     "russia",
+     0.006057
     ]
    ],
    "templates": [
-    "The [country] where {input} is located is",
-    "What is the [country] of the park? Q: {input}\nA:",
-    "Which [nation] does the park belong to? Q: {input}\nA:",
-    "Park -> [Country] Q: {input}\nA:",
-    "Which [country] is this place located in? Q: {input}\nA:"
+    "Assign a [country] to a given national park name\nQ: {input}\nA:",
+    "Determine [country] by park name\nQ: {input}\nA:",
+    "Associate a national park with its host [country]\nQ: {input}\nA:",
+    "Find [country] for given national park name\nQ: {input}\nA:",
+    "Identify [country] by national park name\nQ: {input}\nA:"
    ]
   },
   "product-company": {
    "words": [
     [
      "company",
-     0.016485
+     0.012097
     ],
     [
      "companies",
-     0.011228
-    ],
-    [
-     "manufacturer",
-     0.009122
-    ],
-    [
-     "manufacturers",
-     0.008235
+     0.009351
     ],
     [
      "corporation",
-     0.007679
+     0.007409
     ],
     [
-     "products",
-     0.006816
-    ],
-    [
-     "product",
-     0.006429
-    ],
-    [
-     "公司",
-     0.005952
-    ],
-    [
-     "manufacturing",
-     0.005373
-    ],
-    [
-     "empresa",
-     0.005303
-    ],
-    [
-     "owned",
-     0.005176
-    ],
-    [
-     "corporations",
-     0.004659
+     "manufacturer",
+     0.007083
     ],
     [
      "ownership",
-     0.004407
+     0.007053
     ],
     [
-     "会社",
-     0.004127
+     "owned",
+     0.006146
     ],
     [
-     "production",
-     0.004014
+     "manufacturers",
+     0.005347
     ],
     [
-     "companyname",
-     0.004009
+     "partner",
+     0.00475
     ],
     [
-     "компании",
-     0.003984
-    ],
-    [
-     "empresas",
-     0.003759
-    ],
-    [
-     "manufacture",
-     0.003676
-    ],
-    [
-     "companyid",
-     0.003657
+     "corporations",
+     0.004722
     ],
     [
      "corporate",
-     0.003598
+     0.004715
+    ],
+    [
+     "parent",
+     0.004669
+    ],
+    [
+     "owner",
+     0.004626
+    ],
+    [
+     "product",
+     0.004478
+    ],
+    [
+     "products",
+     0.004405
+    ],
+    [
+     "partnership",
+     0.003797
+    ],
+    [
+     "empresa",
+     0.00376
+    ],
+    [
+     "公司",
+     0.003576
+    ],
+    [
+     "ceo",
+     0.003429
     ],
     [
      "marketing",
-     0.003573
+     0.003308
     ],
     [
-     "unternehmen",
-     0.003557
+     "affiliated",
+     0.003256
     ],
     [
-     "compan",
-     0.003527
+     "affiliation",
+     0.003047
     ],
     [
-     "manufact",
-     0.00343
+     "publisher",
+     0.002985
     ],
     [
-     "compagn",
-     0.003391
+     "coca",
+     0.002888
     ],
     [
-     "şirket",
-     0.003321
+     "sony",
+     0.002869
     ],
     [
-     "manufactures",
-     0.003104
+     "independent",
+     0.002841
     ],
     [
-     "panies",
-     0.002998
+     "united",
+     0.002744
     ],
     [
-     "회사",
-     0.002924
+     "partnered",
+     0.002688
+    ],
+    [
+     "manufacturing",
+     0.00266
+    ],
+    [
+     "mitsubishi",
+     0.00255
+    ],
+    [
+     "violence",
+     0.002542
     ]
    ],
    "templates": [
-    "The [company] that produces {input} is",
-    "Which [company] is the [product] from? Q: {input}\nA:",
-    "Which [company] makes the given [product]? Q: {input}\nA:",
-    "Task definition: given a [product], which [company] makes it? Q: {input}\nA:",
-    "[Product] -> [Company] owning it Q: {input}\nA:"
+    "Match [product] with its developer\nQ: {input}\nA:",
+    "Match this [product] with its [parent] [company]\nQ: {input}\nA:",
+    "Which [company] owns this brand?\nQ: {input}\nA:",
+    "Match [product] with [parent] [company]\nQ: {input}\nA:",
+    "Identify [company] owning [product]\nQ: {input}\nA:"
    ]
   },
   "national_parks": {
    "words": [
     [
      "state",
-     0.012221
+     0.012161
     ],
     [
      "location",
-     0.009271
+     0.010253
     ],
     [
      "province",
-     0.008439
-    ],
-    [
-     "states",
-     0.007775
-    ],
-    [
-     "county",
-     0.007557
-    ],
-    [
-     "alabama",
-     0.007553
-    ],
-    [
-     "region",
-     0.007325
-    ],
-    [
-     "counties",
-     0.006794
-    ],
-    [
-     "statewide",
-     0.006684
-    ],
-    [
-     "locations",
-     0.006629
-    ],
-    [
-     "geographical",
-     0.006378
-    ],
-    [
-     "country",
-     0.00623
+     0.00985
     ],
     [
      "regional",
-     0.006173
+     0.009799
     ],
     [
-     "geography",
-     0.005728
+     "region",
+     0.009687
     ],
     [
-     "located",
-     0.005614
+     "county",
+     0.009569
     ],
     [
-     "louisiana",
-     0.005558
+     "alabama",
+     0.008893
     ],
     [
-     "southern",
-     0.005345
+     "geographical",
+     0.008806
     ],
     [
-     "pennsylvania",
-     0.005328
-    ],
-    [
-     "kentucky",
-     0.005296
-    ],
-    [
-     "cities",
-     0.005279
-    ],
-    [
-     "locate",
-     0.005256
+     "counties",
+     0.00831
     ],
     [
      "geographic",
-     0.005072
+     0.007995
     ],
     [
-     "tennessee",
-     0.004994
+     "country",
+     0.00776
     ],
     [
-     "provinces",
-     0.004887
+     "national",
+     0.0073
     ],
     [
-     "regions",
-     0.004782
+     "locations",
+     0.007288
+    ],
+    [
+     "states",
+     0.007282
+    ],
+    [
+     "nation",
+     0.007176
     ],
     [
      "nebraska",
-     0.00476
+     0.007084
     ],
     [
-     "arkansas",
-     0.004709
+     "geography",
+     0.006964
+    ],
+    [
+     "pennsylvania",
+     0.006882
+    ],
+    [
+     "south",
+     0.006819
+    ],
+    [
+     "cities",
+     0.006761
+    ],
+    [
+     "southern",
+     0.006745
+    ],
+    [
+     "ontario",
+     0.006714
+    ],
+    [
+     "statewide",
+     0.00665
+    ],
+    [
+     "saskatchewan",
+     0.006523
+    ],
+    [
+     "provinces",
+     0.006503
+    ],
+    [
+     "north",
+     0.006451
+    ],
+    [
+     "locate",
+     0.00633
+    ],
+    [
+     "kentucky",
+     0.006267
+    ],
+    [
+     "territory",
+     0.006188
     ],
     [
      "locality",
-     0.004543
-    ],
-    [
-     "locator",
-     0.00449
-    ],
-    [
-     "city",
-     0.004481
+     0.006171
     ]
    ],
    "templates": [
-    "The [state] where {input} is [located] is",
-    "What is the [state] where the park is [located]? Q: {input}\nA:",
-    "Return the [state] where the park is [located]. Q: {input}\nA:",
-    "Help me find the [state] where the park is [located]. Q: {input}\nA:",
-    "Park -> [State]. Q: {input}\nA:"
-   ]
-  },
-  "person-instrument": {
-   "words": [
-    [
-     "guitar",
-     0.018732
-    ],
-    [
-     "piano",
-     0.016086
-    ],
-    [
-     "violin",
-     0.010892
-    ],
-    [
-     "pistol",
-     0.009101
-    ],
-    [
-     "guitars",
-     0.0089
-    ],
-    [
-     "guitarist",
-     0.007443
-    ],
-    [
-     "instrument",
-     0.00731
-    ],
-    [
-     "pian",
-     0.007187
-    ],
-    [
-     "instruments",
-     0.006162
-    ],
-    [
-     "keyboard",
-     0.005558
-    ],
-    [
-     "pistols",
-     0.005047
-    ],
-    [
-     "musicians",
-     0.004806
-    ],
-    [
-     "pizza",
-     0.004785
-    ],
-    [
-     "player",
-     0.004712
-    ],
-    [
-     "trumpet",
-     0.004634
-    ],
-    [
-     "flute",
-     0.004405
-    ],
-    [
-     "orchestra",
-     0.004311
-    ],
-    [
-     "musician",
-     0.003767
-    ],
-    [
-     "pist",
-     0.003744
-    ],
-    [
-     "gun",
-     0.003717
-    ],
-    [
-     "musical",
-     0.003691
-    ],
-    [
-     "rifle",
-     0.003688
-    ],
-    [
-     "music",
-     0.003636
-    ],
-    [
-     "instrumentation",
-     0.003545
-    ],
-    [
-     "musica",
-     0.003543
-    ],
-    [
-     "uitar",
-     0.003467
-    ],
-    [
-     "sax",
-     0.003381
-    ],
-    [
-     "struments",
-     0.003301
-    ],
-    [
-     "players",
-     0.003272
-    ],
-    [
-     "музы",
-     0.003244
-    ]
-   ],
-   "templates": [
-    "The [instrument] {input} plays is the",
-    "Classify the [musician] into the [instrument] they play. Categories are: [guitar], [piano], [violin], and [trumpet]. Q: {input}\nA:",
-    "Classify the [musician] into one of the following categories: \"[guitar]\", \"[piano]\", \"[violin]\", or \"[trumpet]\". Q: {input}\nA:",
-    "Output one of the \"[guitar]\", \"[piano]\", \"[violin]\", or \"[trumpet]\" to indicate the [instrument] the [musician] plays. Q: {input}\nA:",
-    "You are given the name of a [musician]. Your task is to choose the [instrument] that the [musician] plays from \"[guitar]\", \"[piano]\", \"[violin]\", or \"[trumpet]\". Q: {input}\nA:"
-   ]
-  },
-  "person-occupation": {
-   "words": [
-    [
-     "occupation",
-     0.0109
-    ],
-    [
-     "celebrity",
-     0.008975
-    ],
-    [
-     "occupations",
-     0.008663
-    ],
-    [
-     "profession",
-     0.00693
-    ],
-    [
-     "celebrities",
-     0.006769
-    ],
-    [
-     "occup",
-     0.00623
-    ],
-    [
-     "career",
-     0.005851
-    ],
-    [
-     "occupational",
-     0.005171
-    ],
-    [
-     "musician",
-     0.004963
-    ],
-    [
-     "careers",
-     0.004794
-    ],
-    [
-     "actress",
-     0.004534
-    ],
-    [
-     "actor",
-     0.004427
-    ],
-    [
-     "professions",
-     0.004294
-    ],
-    [
-     "ocup",
-     0.003821
-    ],
-    [
-     "job",
-     0.003685
-    ],
-    [
-     "occupied",
-     0.003656
-    ],
-    [
-     "क",
-     0.003398
-    ],
-    [
-     "lower",
-     0.003376
-    ],
-    [
-     "occupancy",
-     0.003258
-    ],
-    [
-     "jobs",
-     0.003172
-    ],
-    [
-     "singer",
-     0.002933
-    ],
-    [
-     "职业",
-     0.00283
-    ],
-    [
-     "comedian",
-     0.002825
-    ],
-    [
-     "professional",
-     0.002765
-    ],
-    [
-     "cele",
-     0.002764
-    ],
-    [
-     "actors",
-     0.002724
-    ],
-    [
-     "politician",
-     0.002707
-    ],
-    [
-     "employment",
-     0.002617
-    ],
-    [
-     "worker",
-     0.002541
-    ],
-    [
-     "occupy",
-     0.002533
-    ]
-   ],
-   "templates": [
-    "The [occupation] of {input} is a/an",
-    "What is the [occupation] of the [celebrity]? Please provide a one-word answer in lowercase. Q: {input}\nA:",
-    "The [occupation] (in [lower] case) of the [celebrity] is? Q: {input}\nA:",
-    "Return the [occupation] of the [celebrity] in [lower] case. Q: {input}\nA:",
-    "Task: you are given a [celebrity], your task is to guess their [occupation] and return in [lower] case Q: {input}\nA:"
-   ]
-  },
-  "person-sport": {
-   "words": [
-    [
-     "football",
-     0.014918
-    ],
-    [
-     "basketball",
-     0.014853
-    ],
-    [
-     "baseball",
-     0.014811
-    ],
-    [
-     "soccer",
-     0.013919
-    ],
-    [
-     "hockey",
-     0.013055
-    ],
-    [
-     "sport",
-     0.013054
-    ],
-    [
-     "sports",
-     0.011794
-    ],
-    [
-     "tennis",
-     0.010235
-    ],
-    [
-     "rugby",
-     0.010207
-    ],
-    [
-     "athletics",
-     0.009599
-    ],
-    [
-     "cricket",
-     0.00915
-    ],
-    [
-     "golf",
-     0.008379
-    ],
-    [
-     "volleyball",
-     0.008077
-    ],
-    [
-     "athlete",
-     0.007219
-    ],
-    [
-     "athletic",
-     0.007155
-    ],
-    [
-     "athletes",
-     0.007027
-    ],
-    [
-     "sporting",
-     0.005889
-    ],
-    [
-     "boxing",
-     0.004958
-    ],
-    [
-     "athleticism",
-     0.00488
-    ],
-    [
-     "olympic",
-     0.003986
-    ],
-    [
-     "agriculture",
-     0.003799
-    ],
-    [
-     "ballet",
-     0.00375
-    ],
-    [
-     "chess",
-     0.003507
-    ],
-    [
-     "games",
-     0.003338
-    ],
-    [
-     "batman",
-     0.003299
-    ],
-    [
-     "спортив",
-     0.003288
-    ],
-    [
-     "tournament",
-     0.003157
-    ],
-    [
-     "体育",
-     0.003089
-    ],
-    [
-     "martial",
-     0.002958
-    ],
-    [
-     "wrestling",
-     0.002955
-    ]
-   ],
-   "templates": [
-    "The [sport] {input} plays is",
-    "Return the [sport] that this [athlete] is known for. Q: {input}\nA:",
-    "What [sports] does this [athlete] play? Q: {input}\nA:",
-    "What [sport] does this [athlete] play? Output from \"baseketball\", \"[soccer]\", \"[football]\", \"[baseball]\", or \"[hockey]\". Q: {input}\nA:",
-    "Person -> [sport]. Labels: \"[basketball]\", \"[soccer]\", \"[football]\", \"[baseball]\", \"[hockey]\" Q: {input}\nA:"
+    "[National] park [location] in US [state]\nQ: {input}\nA:",
+    "[Locate] [national] monument in US [state]\nQ: {input}\nA:",
+    "[National] park name to [state] [location]\nQ: {input}\nA:",
+    "Match a [national] park with its corresponding [state] or [territory]\nQ: {input}\nA:",
+    "Associate a [national] historic site with its [state] or [territory]\nQ: {input}\nA:"
    ]
   },
   "next_item": {
    "words": [
     [
      "next",
-     0.0147
+     0.019852
     ],
     [
-     "sequence",
-     0.006427
+     "alphabet",
+     0.009568
     ],
     [
-     "items",
-     0.005133
+     "alphabetical",
+     0.0085
     ],
     [
-     "अगल",
-     0.004674
+     "move",
+     0.006123
     ],
     [
-     "item",
-     0.004663
+     "alph",
+     0.005478
     ],
     [
      "getnext",
-     0.0046
+     0.005245
     ],
     [
-     "sequential",
-     0.004572
+     "अगल",
+     0.005243
     ],
     [
-     "sequ",
-     0.004215
-    ],
-    [
-     "nächsten",
-     0.003594
-    ],
-    [
-     "followed",
-     0.003569
-    ],
-    [
-     "sequences",
-     0.003467
+     "progression",
+     0.004962
     ],
     [
      "näch",
-     0.003397
+     0.004895
     ],
     [
-     "sequencing",
-     0.003385
+     "nächsten",
+     0.004876
     ],
     [
-     "consecutive",
-     0.003276
+     "letters",
+     0.004795
     ],
     [
-     "following",
-     0.003144
+     "sequence",
+     0.004721
     ],
     [
-     "after",
-     0.002971
+     "phabet",
+     0.004529
     ],
     [
-     "preceding",
-     0.00294
+     "letter",
+     0.004438
     ],
     [
-     "seq",
-     0.002839
+     "nxt",
+     0.004269
     ],
     [
-     "follow",
-     0.002818
+     "moving",
+     0.004231
     ],
     [
-     "بعدی",
-     0.002813
-    ],
-    [
-     "próximo",
-     0.002782
-    ],
-    [
-     "próxima",
-     0.002751
-    ],
-    [
-     "succession",
-     0.002666
+     "sequential",
+     0.004195
     ],
     [
      "tomorrow",
-     0.002664
+     0.00419
     ],
     [
-     "sequel",
-     0.002663
+     "moves",
+     0.004094
     ],
     [
-     "another",
-     0.002652
+     "followed",
+     0.003838
     ],
     [
-     "second",
-     0.002615
+     "humanitarian",
+     0.003833
     ],
     [
-     "preced",
-     0.002534
+     "replaced",
+     0.003691
     ],
     [
-     "sequentially",
-     0.002521
+     "transition",
+     0.003543
+    ],
+    [
+     "shift",
+     0.003533
     ],
     [
      "다음",
-     0.002491
+     0.003509
+    ],
+    [
+     "próxima",
+     0.003475
+    ],
+    [
+     "nextpage",
+     0.003418
+    ],
+    [
+     "another",
+     0.00336
+    ],
+    [
+     "then",
+     0.003327
+    ],
+    [
+     "próximo",
+     0.003279
     ]
    ],
    "templates": [
-    "The [next] [item] [after] {input} is",
-    "What is the [next] [item] in the [sequence]? Q: {input}\nA:",
-    "Given the current [item], what is the [next] [item] in the [sequence]? Q: {input}\nA:",
-    "Find the [next] [item]. Q: {input}\nA:",
-    "Return the [item] that is [sequentially] [next] of the given input Q: {input}\nA:"
+    "[Move] to the [next] position in the [alphabet]\nQ: {input}\nA:",
+    "[Next] step in [alphabetical] order\nQ: {input}\nA:",
+    "[Move] to the [next] [alphabet]\nQ: {input}\nA:",
+    "[Next] [letter] in [alphabet] [sequence]\nQ: {input}\nA:",
+    "Advance the [letter] by one position\nQ: {input}\nA:"
    ]
   },
   "prev_item": {
    "words": [
     [
-     "previous",
-     0.014538
-    ],
-    [
      "preceding",
-     0.009111
-    ],
-    [
-     "prior",
-     0.007384
-    ],
-    [
-     "predecessor",
-     0.007189
-    ],
-    [
-     "earlier",
-     0.006278
-    ],
-    [
-     "next",
-     0.006127
-    ],
-    [
-     "preced",
-     0.006057
-    ],
-    [
-     "prev",
-     0.005949
-    ],
-    [
-     "sequence",
-     0.005888
-    ],
-    [
-     "item",
-     0.005821
-    ],
-    [
-     "之前",
-     0.005652
-    ],
-    [
-     "previously",
-     0.005403
-    ],
-    [
-     "items",
-     0.005237
-    ],
-    [
-     "predecessors",
-     0.005019
-    ],
-    [
-     "önceki",
-     0.004801
-    ],
-    [
-     "sequential",
-     0.004435
-    ],
-    [
-     "이전",
-     0.004352
-    ],
-    [
-     "preceded",
-     0.00426
-    ],
-    [
-     "sequ",
-     0.004188
-    ],
-    [
-     "beforehand",
-     0.004169
-    ],
-    [
-     "以前",
-     0.003396
+     0.007906
     ],
     [
      "before",
-     0.003338
+     0.005942
+    ],
+    [
+     "preced",
+     0.005888
+    ],
+    [
+     "sequence",
+     0.00575
+    ],
+    [
+     "next",
+     0.004854
+    ],
+    [
+     "beforehand",
+     0.004853
+    ],
+    [
+     "previous",
+     0.004818
+    ],
+    [
+     "trước",
+     0.004805
+    ],
+    [
+     "preceded",
+     0.004733
+    ],
+    [
+     "prior",
+     0.004672
+    ],
+    [
+     "antes",
+     0.004356
+    ],
+    [
+     "alphabet",
+     0.004298
+    ],
+    [
+     "alphabetical",
+     0.00422
+    ],
+    [
+     "predecessor",
+     0.003978
+    ],
+    [
+     "why",
+     0.003562
+    ],
+    [
+     "predecessors",
+     0.003382
+    ],
+    [
+     "قبل",
+     0.003381
     ],
     [
      "sequences",
-     0.003322
+     0.003375
     ],
     [
-     "backward",
-     0.003192
+     "之前",
+     0.003373
     ],
     [
-     "yesterday",
-     0.003124
+     "what",
+     0.003218
     ],
     [
-     "last",
-     0.003097
+     "ahead",
+     0.003172
     ],
     [
-     "consecutive",
-     0.003072
+     "sequ",
+     0.002975
+    ],
+    [
+     "first",
+     0.002973
+    ],
+    [
+     "sequential",
+     0.002873
+    ],
+    [
+     "efore",
+     0.002781
+    ],
+    [
+     "followed",
+     0.002743
+    ],
+    [
+     "decrease",
+     0.002662
+    ],
+    [
+     "precedence",
+     0.002662
     ],
     [
      "sequencing",
-     0.002938
+     0.002465
     ],
     [
-     "předch",
-     0.002879
-    ],
-    [
-     "return",
-     0.002855
+     "przed",
+     0.002328
     ]
    ],
    "templates": [
-    "The [previous] [item] [before] {input} is",
-    "Given a number, letter, or month, [return] the [previous] [item] in the [sequence]. Q: {input}\nA:",
-    "[Return] the [previous] [item] in the [sequence]. Q: {input}\nA:",
-    "Instruction: given the current [item], what is the [previous] one? Q: {input}\nA:",
-    "You are given an [item] in the squence, what is the [previous] [item]? Q: {input}\nA:"
+    "[What] comes [before] in the series?\nQ: {input}\nA:",
+    "[What] comes [before] this in [alphabetical] order?\nQ: {input}\nA:",
+    "[What] comes [before] this in the [alphabet]?\nQ: {input}\nA:",
+    "\"[Decrease] the Roman numeral by one.\"\nQ: {input}\nA:",
+    "\"Go back one step in the [sequence].\"\nQ: {input}\nA:"
    ]
   },
   "english-french": {
    "words": [
     [
      "french",
-     0.014674
-    ],
-    [
-     "france",
-     0.011348
-    ],
-    [
-     "franç",
-     0.010373
-    ],
-    [
-     "法国",
-     0.010186
-    ],
-    [
-     "français",
-     0.010004
-    ],
-    [
-     "françois",
-     0.009279
-    ],
-    [
-     "franc",
-     0.008966
-    ],
-    [
-     "translation",
-     0.008852
+     0.015374
     ],
     [
      "english",
-     0.008388
+     0.013109
     ],
     [
-     "bilingual",
-     0.007927
+     "france",
+     0.009564
+    ],
+    [
+     "franç",
+     0.009266
     ],
     [
      "portuguese",
-     0.007715
+     0.008875
     ],
     [
-     "француз",
-     0.007667
+     "français",
+     0.008754
     ],
     [
-     "translations",
-     0.00756
-    ],
-    [
-     "française",
-     0.007548
-    ],
-    [
-     "jean",
-     0.007419
-    ],
-    [
-     "francois",
-     0.007326
-    ],
-    [
-     "paris",
-     0.007268
-    ],
-    [
-     "translated",
-     0.007201
-    ],
-    [
-     "quebec",
-     0.007136
-    ],
-    [
-     "franco",
-     0.00706
-    ],
-    [
-     "pierre",
-     0.007022
+     "franc",
+     0.008391
     ],
     [
      "german",
-     0.006916
+     0.007692
+    ],
+    [
+     "françois",
+     0.007516
+    ],
+    [
+     "法国",
+     0.007166
+    ],
+    [
+     "quebec",
+     0.00708
+    ],
+    [
+     "bilingual",
+     0.007021
     ],
     [
      "italian",
-     0.006813
+     0.006688
+    ],
+    [
+     "québec",
+     0.006671
+    ],
+    [
+     "translation",
+     0.006431
     ],
     [
      "ilingual",
-     0.006734
+     0.006161
     ],
     [
-     "프랑스",
-     0.006629
+     "paris",
+     0.006091
     ],
     [
-     "bordeaux",
-     0.006247
+     "translations",
+     0.006033
     ],
     [
-     "marseille",
-     0.006144
+     "française",
+     0.005913
     ],
     [
-     "jacques",
-     0.006139
+     "languages",
+     0.005825
+    ],
+    [
+     "pierre",
+     0.005658
+    ],
+    [
+     "француз",
+     0.005542
+    ],
+    [
+     "translated",
+     0.005537
+    ],
+    [
+     "franco",
+     0.005432
+    ],
+    [
+     "spanish",
+     0.005408
     ],
     [
      "belgian",
-     0.006095
+     0.005261
     ],
     [
-     "hollande",
-     0.005984
+     "european",
+     0.005245
+    ],
+    [
+     "francois",
+     0.005195
+    ],
+    [
+     "canadiens",
+     0.00507
+    ],
+    [
+     "프랑스",
+     0.005064
     ]
    ],
    "templates": [
-    "The [French] [translation] of {input} is",
-    "Translate [English] to [French]: Q: {input}\nA:",
-    "What is the [French] [translation] of the following [English] sentence? Q: {input}\nA:",
-    "Given an [English] word, can you translate it into [French]? Q: {input}\nA:",
-    "Write the [translation] of the following sentence in [French]. Q: {input}\nA:"
+    "[English] to [French] word conversion\nQ: {input}\nA:",
+    "[English] to [French] vocabulary [translation]\nQ: {input}\nA:",
+    "[English] to [French] dictionary\nQ: {input}\nA:",
+    "[English] to [French] vocabulary\nQ: {input}\nA:",
+    "From [English], translate to [French]\nQ: {input}\nA:"
    ]
   },
   "english-german": {
    "words": [
     [
      "german",
-     0.01897
+     0.018972
     ],
     [
      "germans",
-     0.011652
+     0.01221
     ],
     [
      "germany",
-     0.010917
-    ],
-    [
-     "deutschland",
-     0.010556
-    ],
-    [
-     "deutsche",
-     0.009896
-    ],
-    [
-     "austrian",
-     0.009468
+     0.011707
     ],
     [
      "english",
-     0.00906
+     0.011625
     ],
     [
-     "bundes",
-     0.008794
+     "deutsche",
+     0.010234
+    ],
+    [
+     "deutschland",
+     0.010164
+    ],
+    [
+     "austrian",
+     0.009621
     ],
     [
      "deutsch",
-     0.008759
-    ],
-    [
-     "translation",
-     0.008479
-    ],
-    [
-     "berlin",
-     0.008029
-    ],
-    [
-     "munich",
-     0.007843
-    ],
-    [
-     "gmbh",
-     0.007659
-    ],
-    [
-     "독일",
-     0.007643
-    ],
-    [
-     "bundesliga",
-     0.007617
-    ],
-    [
-     "translations",
-     0.007511
-    ],
-    [
-     "friedrich",
-     0.007489
-    ],
-    [
-     "bav",
-     0.007432
+     0.008726
     ],
     [
      "austria",
-     0.007222
+     0.007556
     ],
     [
-     "leipzig",
-     0.007011
+     "bundes",
+     0.007486
     ],
     [
-     "translated",
-     0.00689
+     "translation",
+     0.007474
     ],
     [
-     "czech",
-     0.006813
+     "독일",
+     0.007126
     ],
     [
-     "stuttgart",
-     0.006718
+     "portuguese",
+     0.006978
     ],
     [
-     "cologne",
-     0.006597
+     "gmbh",
+     0.006878
     ],
     [
-     "frankfurt",
-     0.006596
+     "bundesliga",
+     0.006698
     ],
     [
-     "merkel",
-     0.006595
+     "swedish",
+     0.006684
+    ],
+    [
+     "translations",
+     0.006593
+    ],
+    [
+     "munich",
+     0.006415
     ],
     [
      "italian",
-     0.006399
+     0.006364
+    ],
+    [
+     "translated",
+     0.00624
+    ],
+    [
+     "leipzig",
+     0.006067
+    ],
+    [
+     "oder",
+     0.006061
     ],
     [
      "ilingual",
-     0.00638
+     0.00599
     ],
     [
-     "آلمان",
-     0.006365
+     "bav",
+     0.005947
     ],
     [
-     "ألمان",
-     0.006242
+     "friedrich",
+     0.005926
+    ],
+    [
+     "czech",
+     0.005899
+    ],
+    [
+     "merkel",
+     0.00585
+    ],
+    [
+     "berlin",
+     0.005779
+    ],
+    [
+     "cologne",
+     0.005706
+    ],
+    [
+     "languages",
+     0.00568
     ]
    ],
    "templates": [
-    "The [German] [translation] of {input} is",
-    "Translate the following [English] word to [German]. Q: {input}\nA:",
-    "What is the [German] [translation] of the following [English] sentence? Q: {input}\nA:",
-    "Given an [English] word, can you translate it into [German]? Q: {input}\nA:",
-    "Write the [translation] of the following sentence in [German]. Q: {input}\nA:"
+    "Translate [English] words to [German]\nQ: {input}\nA:",
+    "Simple [English] to [German] [translation]\nQ: {input}\nA:",
+    "Translate common [English] words to [German]\nQ: {input}\nA:",
+    "Translate [English] to [German]\nQ: {input}\nA:",
+    "[English]-[German] [translation] of common vocabulary\nQ: {input}\nA:"
    ]
   },
   "english-spanish": {
    "words": [
     [
      "spanish",
-     0.015574
-    ],
-    [
-     "bilingual",
-     0.011491
-    ],
-    [
-     "portuguese",
-     0.010252
-    ],
-    [
-     "translation",
-     0.009689
-    ],
-    [
-     "hispanic",
-     0.008661
+     0.015928
     ],
     [
      "english",
-     0.008657
+     0.011043
     ],
     [
-     "spain",
-     0.008627
+     "portuguese",
+     0.010764
+    ],
+    [
+     "bilingual",
+     0.010715
+    ],
+    [
+     "hispanic",
+     0.00927
     ],
     [
      "ilingual",
-     0.008548
-    ],
-    [
-     "translations",
-     0.008488
+     0.008692
     ],
     [
      "mexican",
-     0.008412
+     0.008573
+    ],
+    [
+     "spain",
+     0.008424
     ],
     [
      "méxico",
-     0.008
-    ],
-    [
-     "latin",
-     0.007881
-    ],
-    [
-     "translated",
-     0.007782
-    ],
-    [
-     "maría",
-     0.007529
+     0.008198
     ],
     [
      "hispan",
-     0.00728
+     0.007923
+    ],
+    [
+     "translation",
+     0.007909
+    ],
+    [
+     "latin",
+     0.007428
     ],
     [
      "arabic",
-     0.006622
+     0.007399
     ],
     [
-     "catalan",
-     0.006475
-    ],
-    [
-     "languages",
-     0.006426
-    ],
-    [
-     "puerto",
-     0.006348
-    ],
-    [
-     "españa",
-     0.006336
-    ],
-    [
-     "colombian",
-     0.006293
-    ],
-    [
-     "santiago",
-     0.006187
-    ],
-    [
-     "madrid",
-     0.005925
+     "translations",
+     0.007149
     ],
     [
      "italian",
-     0.005783
+     0.007131
     ],
     [
-     "argentine",
-     0.005761
+     "maría",
+     0.007046
+    ],
+    [
+     "translated",
+     0.006924
+    ],
+    [
+     "catalan",
+     0.006845
+    ],
+    [
+     "puerto",
+     0.006827
+    ],
+    [
+     "santiago",
+     0.006469
+    ],
+    [
+     "españa",
+     0.006451
     ],
     [
      "pesos",
-     0.005498
-    ],
-    [
-     "language",
-     0.005482
+     0.006185
     ],
     [
      "español",
-     0.005469
+     0.006125
     ],
     [
-     "mexico",
-     0.005392
+     "latino",
+     0.006056
     ],
     [
-     "españ",
-     0.005336
+     "languages",
+     0.005966
+    ],
+    [
+     "colombian",
+     0.005928
+    ],
+    [
+     "german",
+     0.005842
+    ],
+    [
+     "language",
+     0.005759
+    ],
+    [
+     "french",
+     0.005648
+    ],
+    [
+     "argentine",
+     0.005639
     ]
    ],
    "templates": [
-    "The [Spanish] [translation] of {input} is",
-    "Translate the following [English] sentences to [Spanish]. Q: {input}\nA:",
-    "Translate the following [English] word to [Spanish]. Q: {input}\nA:",
-    "What is the [translation] of the word in [Spanish]? Q: {input}\nA:",
-    "[English] to [Spanish] [translation]: Q: {input}\nA:"
+    "[English] to [Spanish] word conversion\nQ: {input}\nA:",
+    "Provide [Spanish] [translations] for [English] words\nQ: {input}\nA:",
+    "Translate this word from [English] to [Spanish]\nQ: {input}\nA:",
+    "Translate [English] words to [Spanish]\nQ: {input}\nA:",
+    "Change [English] term to [Spanish]\nQ: {input}\nA:"
    ]
   },
   "capitalize": {
    "words": [
     [
+     "title",
+     0.005154
+    ],
+    [
      "renamed",
-     0.004679
+     0.004124
     ],
     [
      "pronunciation",
-     0.004075
+     0.004101
     ],
     [
      "lowercase",
-     0.003411
+     0.003691
     ],
     [
      "uppercase",
-     0.003396
-    ],
-    [
-     "initials",
-     0.00324
-    ],
-    [
-     "name",
-     0.003156
-    ],
-    [
-     "capital",
-     0.002992
-    ],
-    [
-     "capitol",
-     0.002735
-    ],
-    [
-     "upper",
-     0.002617
-    ],
-    [
-     "title",
-     0.002566
-    ],
-    [
-     "spelling",
-     0.002482
-    ],
-    [
-     "environmental",
-     0.002465
-    ],
-    [
-     "word",
-     0.002399
-    ],
-    [
-     "surname",
-     0.002366
-    ],
-    [
-     "words",
-     0.002193
-    ],
-    [
-     "cap",
-     0.002128
-    ],
-    [
-     "capitalized",
-     0.002123
-    ],
-    [
-     "caps",
-     0.002103
-    ],
-    [
-     "rename",
-     0.002096
-    ],
-    [
-     "letters",
-     0.002086
-    ],
-    [
-     "start",
-     0.002017
+     0.003523
     ],
     [
      "renaming",
-     0.002001
+     0.003486
     ],
     [
-     "nickname",
-     0.001988
+     "titles",
+     0.003415
+    ],
+    [
+     "name",
+     0.003094
+    ],
+    [
+     "change",
+     0.003065
     ],
     [
      "lower",
-     0.001965
+     0.00289
     ],
     [
-     "every",
-     0.001909
-    ],
-    [
-     "capitals",
-     0.001843
-    ],
-    [
-     "capitalize",
-     0.001812
-    ],
-    [
-     "transformed",
-     0.001806
+     "surname",
+     0.002889
     ],
     [
      "unicode",
-     0.001806
+     0.002854
     ],
     [
-     "underground",
-     0.001801
+     "spelling",
+     0.002807
+    ],
+    [
+     "rename",
+     0.002787
+    ],
+    [
+     "changed",
+     0.002636
+    ],
+    [
+     "converted",
+     0.002611
+    ],
+    [
+     "titled",
+     0.002523
+    ],
+    [
+     "upper",
+     0.002509
+    ],
+    [
+     "starting",
+     0.002459
+    ],
+    [
+     "capital",
+     0.00236
+    ],
+    [
+     "start",
+     0.002259
+    ],
+    [
+     "transformed",
+     0.002173
+    ],
+    [
+     "today",
+     0.002163
+    ],
+    [
+     "coordinated",
+     0.002088
+    ],
+    [
+     "convert",
+     0.002055
+    ],
+    [
+     "first",
+     0.002052
+    ],
+    [
+     "converting",
+     0.00201
+    ],
+    [
+     "initials",
+     0.001969
+    ],
+    [
+     "wording",
+     0.001929
+    ],
+    [
+     "naming",
+     0.001908
     ]
    ],
    "templates": [
-    "{input} with its first letter [capitalized] is",
-    "Return the [word] in the input with the first letter [capitalized]. Q: {input}\nA:",
-    "[Capitalize] the input [word]. Q: {input}\nA:",
-    "Repeat the given [word] with the first letter [capitalized]. Q: {input}\nA:",
-    "Answer the question by [capitalizing] the first letter of the [word]. Q: {input}\nA:"
+    "Apply [title] case to the input\nQ: {input}\nA:",
+    "Capitalize the [first] word\nQ: {input}\nA:",
+    "Word to [title] case converter\nQ: {input}\nA:",
+    "[Uppercase] the word's [first] letter\nQ: {input}\nA:",
+    "[Change] the word to [start] with [capital]\nQ: {input}\nA:"
    ]
   },
   "capitalize_first_letter": {
    "words": [
     [
      "initials",
-     0.006596
+     0.008442
     ],
     [
-     "lowercase",
-     0.00617
+     "letter",
+     0.007781
     ],
     [
-     "pronunciation",
-     0.006027
-    ],
-    [
-     "uppercase",
-     0.005085
-    ],
-    [
-     "surname",
-     0.00484
+     "letters",
+     0.006307
     ],
     [
      "first",
-     0.004577
-    ],
-    [
-     "capital",
-     0.00418
-    ],
-    [
-     "letter",
-     0.004176
-    ],
-    [
-     "name",
-     0.004144
-    ],
-    [
-     "capitalized",
-     0.004096
-    ],
-    [
-     "letters",
-     0.003998
-    ],
-    [
-     "vowel",
-     0.003703
-    ],
-    [
-     "unicode",
-     0.003548
-    ],
-    [
-     "naming",
-     0.003495
-    ],
-    [
-     "vowels",
-     0.003156
-    ],
-    [
-     "cap",
-     0.003099
-    ],
-    [
-     "starting",
-     0.003074
-    ],
-    [
-     "every",
-     0.003055
-    ],
-    [
-     "initial",
-     0.003037
-    ],
-    [
-     "spelling",
-     0.003032
-    ],
-    [
-     "environmental",
-     0.002995
-    ],
-    [
-     "abbreviation",
-     0.002945
-    ],
-    [
-     "capitals",
-     0.002885
-    ],
-    [
-     "caps",
-     0.002874
-    ],
-    [
-     "punctuation",
-     0.002779
-    ],
-    [
-     "symbol",
-     0.002763
-    ],
-    [
-     "capitol",
-     0.002721
-    ],
-    [
-     "word",
-     0.002631
-    ],
-    [
-     "start",
-     0.002604
-    ],
-    [
-     "renaming",
-     0.002579
-    ]
-   ],
-   "templates": [
-    "The [capitalized] [first] [letter] of {input} is",
-    "What is the [capitalized] [first] [letter] of the [word]? Q: {input}\nA:",
-    "Return the [capitalized] [first] [letter] of the [word]. Q: {input}\nA:",
-    "Help me find the [capitalized] [first] [letter] of the [word]. Q: {input}\nA:",
-    "[Word] -> [Capitalized] [first] [letter]. Q: {input}\nA:"
-   ]
-  },
-  "capitalize_second_letter": {
-   "words": [
-    [
-     "second",
-     0.01004
-    ],
-    [
-     "lowercase",
-     0.008799
-    ],
-    [
-     "initials",
-     0.008217
-    ],
-    [
-     "name",
-     0.008001
-    ],
-    [
-     "pronunciation",
-     0.007212
+     0.006011
     ],
     [
      "surname",
-     0.007019
+     0.00553
+    ],
+    [
+     "alphabet",
+     0.005389
+    ],
+    [
+     "starting",
+     0.005168
+    ],
+    [
+     "initial",
+     0.005057
+    ],
+    [
+     "pronunciation",
+     0.004397
     ],
     [
      "vowel",
-     0.00683
-    ],
-    [
-     "abbreviation",
-     0.006349
-    ],
-    [
-     "letters",
-     0.005808
-    ],
-    [
-     "uppercase",
-     0.00577
-    ],
-    [
-     "letter",
-     0.005582
-    ],
-    [
-     "third",
-     0.005543
-    ],
-    [
-     "acronym",
-     0.005529
-    ],
-    [
-     "naming",
-     0.005406
+     0.003943
     ],
     [
      "vowels",
-     0.005266
+     0.003901
     ],
     [
-     "nickname",
-     0.005149
+     "lowercase",
+     0.003882
     ],
     [
-     "renaming",
-     0.005101
+     "begin",
+     0.003872
     ],
     [
-     "第二",
-     0.004977
+     "alphabetical",
+     0.003841
     ],
     [
-     "renamed",
-     0.004958
+     "beginning",
+     0.003588
     ],
     [
-     "punctuation",
-     0.00476
+     "uppercase",
+     0.003557
+    ],
+    [
+     "rehabilitation",
+     0.003517
+    ],
+    [
+     "name",
+     0.003501
+    ],
+    [
+     "start",
+     0.00322
+    ],
+    [
+     "symbols",
+     0.003162
+    ],
+    [
+     "starts",
+     0.00316
+    ],
+    [
+     "naming",
+     0.003116
+    ],
+    [
+     "symbol",
+     0.002986
+    ],
+    [
+     "alph",
+     0.002947
     ],
     [
      "humanitarian",
-     0.004573
+     0.002749
+    ],
+    [
+     "given",
+     0.002709
+    ],
+    [
+     "question",
+     0.002706
+    ],
+    [
+     "give",
+     0.002679
     ],
     [
      "spelling",
-     0.004335
+     0.002675
     ],
     [
-     "organizations",
-     0.004319
-    ],
-    [
-     "upper",
-     0.004298
-    ],
-    [
-     "rename",
-     0.004258
-    ],
-    [
-     "continue",
-     0.004083
-    ],
-    [
-     "called",
-     0.003863
-    ],
-    [
-     "fourth",
-     0.003796
-    ],
-    [
-     "named",
-     0.003758
-    ],
-    [
-     "abbrev",
-     0.00375
+     "inicial",
+     0.002634
     ]
    ],
    "templates": [
-    "The capitalized [second] [letter] of {input} is",
-    "What is the capitalized [second] [letter] of the word? Q: {input}\nA:",
-    "Return the capitalized [second] [letter] of the word. Q: {input}\nA:",
-    "Help me find the capitalized [second] [letter] of the word. Q: {input}\nA:",
-    "Word -> Capitalized [second] [letter]. Q: {input}\nA:"
+    "[Give] the [first] [letter] of a [given] word\nQ: {input}\nA:",
+    "What is the [first] [letter] of this word?\nQ: {input}\nA:",
+    "Provide the [initial] [uppercase] [letter] of the input\nQ: {input}\nA:",
+    "What is the [initial] [letter] of this word?\nQ: {input}\nA:",
+    "[Give] the [first] [letter] of a specified word\nQ: {input}\nA:"
    ]
   },
   "capitalize_last_letter": {
    "words": [
     [
-     "final",
-     0.006351
-    ],
-    [
      "last",
-     0.006225
+     0.010297
     ],
     [
-     "finale",
-     0.005471
-    ],
-    [
-     "letter",
-     0.005284
-    ],
-    [
-     "lowercase",
-     0.004914
-    ],
-    [
-     "uppercase",
-     0.004681
-    ],
-    [
-     "pronunciation",
-     0.004666
-    ],
-    [
-     "punctuation",
-     0.004524
-    ],
-    [
-     "initials",
-     0.004512
-    ],
-    [
-     "letters",
-     0.004379
+     "final",
+     0.010214
     ],
     [
      "ending",
-     0.004297
+     0.007911
     ],
     [
-     "capitalized",
-     0.00425
+     "finale",
+     0.006496
     ],
     [
-     "vowel",
-     0.004183
+     "letter",
+     0.006189
     ],
     [
-     "capital",
-     0.003837
+     "alphabet",
+     0.005756
+    ],
+    [
+     "letters",
+     0.005356
     ],
     [
      "最后",
-     0.003773
-    ],
-    [
-     "suffix",
-     0.003725
-    ],
-    [
-     "surname",
-     0.003685
+     0.00527
     ],
     [
      "最後",
-     0.003618
+     0.005207
     ],
     [
      "마지막",
-     0.00359
-    ],
-    [
-     "alphabet",
-     0.003497
-    ],
-    [
-     "vowels",
-     0.003486
-    ],
-    [
-     "spelling",
-     0.003348
-    ],
-    [
-     "posled",
-     0.003261
-    ],
-    [
-     "capitals",
-     0.00316
-    ],
-    [
-     "abbrev",
-     0.003109
-    ],
-    [
-     "último",
-     0.003051
+     0.005114
     ],
     [
      "finishing",
-     0.00303
+     0.004894
     ],
     [
-     "última",
-     0.003008
+     "finalize",
+     0.004714
     ],
     [
-     "getlast",
-     0.002876
+     "suffix",
+     0.004507
     ],
     [
-     "abbreviation",
-     0.002848
-    ]
-   ],
-   "templates": [
-    "The [capitalized] [last] [letter] of {input} is",
-    "What is the [capitalized] [last] [letter] of the word? Q: {input}\nA:",
-    "Return the [capitalized] [last] [letter] of the word. Q: {input}\nA:",
-    "Help me find the [capitalized] [last] [letter] of the word. Q: {input}\nA:",
-    "Word -> [Capitalized] [last] [letter]. Q: {input}\nA:"
-   ]
-  },
-  "lowercase_first_letter": {
-   "words": [
-    [
-     "lowercase",
-     0.011465
+     "finish",
+     0.004419
     ],
     [
-     "initials",
-     0.009896
+     "posled",
+     0.004335
     ],
     [
-     "lower",
-     0.009594
+     "cuối",
+     0.00429
     ],
     [
-     "low",
-     0.007697
+     "closing",
+     0.004247
     ],
     [
-     "uppercase",
-     0.007382
+     "poslední",
+     0.004072
     ],
     [
-     "letter",
-     0.006734
+     "último",
+     0.004043
     ],
     [
-     "first",
-     0.006543
+     "endings",
+     0.004006
     ],
     [
-     "letters",
-     0.005451
+     "finally",
+     0.003859
     ],
     [
-     "pronunciation",
-     0.005283
+     "ultimo",
+     0.003848
     ],
     [
-     "surname",
-     0.005175
+     "finishes",
+     0.003562
+    ],
+    [
+     "subsidized",
+     0.003535
+    ],
+    [
+     "being",
+     0.003458
+    ],
+    [
+     "últimos",
+     0.003426
     ],
     [
      "vowel",
-     0.00509
+     0.003381
     ],
     [
-     "alphabet",
-     0.004992
-    ],
-    [
-     "name",
-     0.004961
-    ],
-    [
-     "lowest",
-     0.00483
-    ],
-    [
-     "vowels",
-     0.004492
-    ],
-    [
-     "unicode",
-     0.004233
-    ],
-    [
-     "abbreviation",
-     0.003842
-    ],
-    [
-     "initial",
-     0.003819
-    ],
-    [
-     "naming",
-     0.003775
-    ],
-    [
-     "upper",
-     0.003715
-    ],
-    [
-     "symbol",
-     0.003685
-    ],
-    [
-     "lowers",
-     0.003617
-    ],
-    [
-     "punctuation",
-     0.003602
-    ],
-    [
-     "starting",
-     0.003597
-    ],
-    [
-     "lowered",
-     0.003589
-    ],
-    [
-     "below",
-     0.003481
-    ],
-    [
-     "alph",
-     0.003387
-    ],
-    [
-     "nickname",
-     0.003348
-    ],
-    [
-     "lowering",
-     0.003172
-    ],
-    [
-     "environmental",
-     0.003053
-    ]
-   ],
-   "templates": [
-    "The [lowercase] [first] [letter] of {input} is",
-    "What is the [lowercase] [first] [letter] of the word? Q: {input}\nA:",
-    "Return the [lowercase] [first] [letter] of the word. Q: {input}\nA:",
-    "Help me find the [lowercase] [first] [letter] of the word. Q: {input}\nA:",
-    "Word -> [Lowercase] [first] [letter]. Q: {input}\nA:"
-   ]
-  },
-  "next_capital_letter": {
-   "words": [
-    [
-     "alphabet",
-     0.014651
-    ],
-    [
-     "alphabetical",
-     0.011741
-    ],
-    [
-     "letter",
-     0.01058
-    ],
-    [
-     "letters",
-     0.009339
-    ],
-    [
-     "initials",
-     0.009256
-    ],
-    [
-     "lowercase",
-     0.009011
-    ],
-    [
-     "name",
-     0.007292
+     "letzten",
+     0.003338
     ],
     [
      "humanitarian",
-     0.006985
+     0.003305
     ],
     [
-     "alph",
-     0.006396
-    ],
-    [
-     "followed",
-     0.006319
-    ],
-    [
-     "next",
-     0.006311
-    ],
-    [
-     "surname",
-     0.006084
-    ],
-    [
-     "rehabilitation",
-     0.006083
-    ],
-    [
-     "vowel",
-     0.006067
-    ],
-    [
-     "naming",
-     0.006026
-    ],
-    [
-     "punctuation",
-     0.005712
-    ],
-    [
-     "abbreviation",
-     0.005706
-    ],
-    [
-     "pronunciation",
-     0.005613
-    ],
-    [
-     "after",
-     0.005399
-    ],
-    [
-     "uppercase",
-     0.005347
-    ],
-    [
-     "spelling",
-     0.005084
-    ],
-    [
-     "capitalized",
-     0.004748
-    ],
-    [
-     "symbol",
-     0.004744
-    ],
-    [
-     "follows",
-     0.004697
-    ],
-    [
-     "names",
-     0.0046
-    ],
-    [
-     "vowels",
-     0.004513
-    ],
-    [
-     "each",
-     0.004474
-    ],
-    [
-     "called",
-     0.004442
-    ],
-    [
-     "phabet",
-     0.004413
-    ],
-    [
-     "rescue",
-     0.004326
+     "última",
+     0.0033
     ]
    ],
    "templates": [
-    "The [capitalized] [letter] that [follows] the first [letter] of {input} in the [alphabet] is",
-    "What is the [capitalized] [letter] that [follows] the first [letter] of the word in the [alphabet]? Q: {input}\nA:",
-    "Return the [capitalized] [letter] that [follows] the first [letter] of the word in the [alphabet]. Q: {input}\nA:",
-    "Help me find the [capitalized] [letter] that [follows] the first [letter] of the word in the [alphabet]. Q: {input}\nA:",
-    "Word -> First [letter] -> [Next] [letter], [capitalized]. Q: {input}\nA:"
+    "What is the [last] [letter] of this word?\nQ: {input}\nA:",
+    "Pick the [last] [letter] from a word's [letters]\nQ: {input}\nA:",
+    "Pick the [last] [letter] from a word\nQ: {input}\nA:",
+    "Pick the [last] [letter] from the word\nQ: {input}\nA:",
+    "Provide the [final] [letter] of a word\nQ: {input}\nA:"
    ]
   },
   "word_length": {
    "words": [
     [
-     "number",
-     0.011619
-    ],
-    [
-     "numbers",
-     0.008527
-    ],
-    [
-     "letter",
-     0.00757
-    ],
-    [
-     "letters",
-     0.007562
-    ],
-    [
-     "seven",
-     0.006731
-    ],
-    [
-     "word",
-     0.006645
-    ],
-    [
      "counting",
-     0.006505
-    ],
-    [
-     "six",
-     0.006207
-    ],
-    [
-     "nine",
-     0.006083
-    ],
-    [
-     "numbering",
-     0.005882
-    ],
-    [
-     "eight",
-     0.005796
-    ],
-    [
-     "numbered",
-     0.00563
-    ],
-    [
-     "five",
-     0.005471
-    ],
-    [
-     "counted",
-     0.005176
-    ],
-    [
-     "length",
-     0.004896
-    ],
-    [
-     "words",
-     0.004887
-    ],
-    [
-     "four",
-     0.004668
-    ],
-    [
-     "eleven",
-     0.004662
-    ],
-    [
-     "numberof",
-     0.004611
-    ],
-    [
-     "número",
-     0.004555
+     0.013749
     ],
     [
      "count",
-     0.004443
+     0.012328
     ],
     [
-     "alphabet",
-     0.004329
-    ],
-    [
-     "fewer",
-     0.004205
+     "counted",
+     0.010917
     ],
     [
      "counts",
-     0.004172
+     0.009172
+    ],
+    [
+     "number",
+     0.008372
+    ],
+    [
+     "numbers",
+     0.00773
     ],
     [
      "total",
-     0.004153
+     0.007471
     ],
     [
-     "twelve",
-     0.003948
+     "numbering",
+     0.007259
     ],
     [
-     "lengths",
-     0.003818
+     "letter",
+     0.005608
     ],
     [
-     "question",
-     0.003538
+     "nine",
+     0.00531
     ],
     [
-     "sixteen",
-     0.003458
+     "tally",
+     0.005276
     ],
     [
-     "数",
-     0.003283
+     "seven",
+     0.005218
+    ],
+    [
+     "letters",
+     0.00516
+    ],
+    [
+     "five",
+     0.005133
+    ],
+    [
+     "six",
+     0.00501
+    ],
+    [
+     "numbered",
+     0.004836
+    ],
+    [
+     "totals",
+     0.004656
+    ],
+    [
+     "eight",
+     0.004525
+    ],
+    [
+     "four",
+     0.004351
+    ],
+    [
+     "计",
+     0.004291
+    ],
+    [
+     "measurement",
+     0.004269
+    ],
+    [
+     "there",
+     0.004213
+    ],
+    [
+     "statistics",
+     0.004066
+    ],
+    [
+     "totaling",
+     0.003843
+    ],
+    [
+     "length",
+     0.003803
+    ],
+    [
+     "word",
+     0.003784
+    ],
+    [
+     "alphabet",
+     0.003741
+    ],
+    [
+     "calculation",
+     0.003639
+    ],
+    [
+     "words",
+     0.003591
+    ],
+    [
+     "eleven",
+     0.003565
     ]
    ],
    "templates": [
-    "The [number] of [letters] in {input} is",
-    "What is the [number] of [letters] in the [word]? Q: {input}\nA:",
-    "Return the [number] of [letters] in the [word]. Q: {input}\nA:",
-    "Help me find the [number] of [letters] in the [word]. Q: {input}\nA:",
-    "[Word] -> [Number] of [letters]. Q: {input}\nA:"
-   ]
-  },
-  "sentiment": {
-   "words": [
-    [
-     "negative",
-     0.021554
-    ],
-    [
-     "positive",
-     0.021344
-    ],
-    [
-     "negativity",
-     0.01534
-    ],
-    [
-     "sentiment",
-     0.01097
-    ],
-    [
-     "negatives",
-     0.010795
-    ],
-    [
-     "positivity",
-     0.010611
-    ],
-    [
-     "positives",
-     0.009516
-    ],
-    [
-     "negatively",
-     0.009285
-    ],
-    [
-     "sentiments",
-     0.008283
-    ],
-    [
-     "opinion",
-     0.007944
-    ],
-    [
-     "reviews",
-     0.00776
-    ],
-    [
-     "opinions",
-     0.007747
-    ],
-    [
-     "neutral",
-     0.007721
-    ],
-    [
-     "pessim",
-     0.007673
-    ],
-    [
-     "neg",
-     0.00752
-    ],
-    [
-     "негатив",
-     0.007433
-    ],
-    [
-     "egative",
-     0.007017
-    ],
-    [
-     "emotional",
-     0.006985
-    ],
-    [
-     "review",
-     0.006786
-    ],
-    [
-     "positively",
-     0.006513
-    ],
-    [
-     "comments",
-     0.006487
-    ],
-    [
-     "overall",
-     0.006169
-    ],
-    [
-     "sentimental",
-     0.005872
-    ],
-    [
-     "criticism",
-     0.0054
-    ],
-    [
-     "criticisms",
-     0.005341
-    ],
-    [
-     "emotions",
-     0.005206
-    ],
-    [
-     "pozit",
-     0.005141
-    ],
-    [
-     "reviewer",
-     0.004929
-    ],
-    [
-     "reviewers",
-     0.004927
-    ],
-    [
-     "позитив",
-     0.004774
-    ]
-   ],
-   "templates": [
-    "The [sentiment] of the [review] \"{input}\" is",
-    "What is the [sentiment] of the [review], [positive] or [negative]? Q: {input}\nA:",
-    "Return the [sentiment] of the [review], [positive] or [negative]. Q: {input}\nA:",
-    "Help me find the [sentiment] of the [review], [positive] or [negative]. Q: {input}\nA:",
-    "[Review] -> [Sentiment] ([positive] or [negative]). Q: {input}\nA:"
+    "Find the [number] of [letters] in the input [word]\nQ: {input}\nA:",
+    "[Count] characters in [word]\nQ: {input}\nA:",
+    "[Count] the individual [letters] in the [word]\nQ: {input}\nA:",
+    "[Count] characters in a [word]\nQ: {input}\nA:",
+    "Find the [number] of [letters] in a [word]\nQ: {input}\nA:"
    ]
   },
   "conll2003_location": {
    "words": [
     [
      "location",
-     0.023997
-    ],
-    [
-     "locations",
-     0.017136
-    ],
-    [
-     "located",
-     0.015524
-    ],
-    [
-     "geographical",
-     0.00815
-    ],
-    [
-     "locate",
-     0.008108
-    ],
-    [
-     "geography",
-     0.007957
-    ],
-    [
-     "locating",
-     0.007882
-    ],
-    [
-     "locality",
-     0.007609
-    ],
-    [
-     "geographic",
-     0.007534
-    ],
-    [
-     "locales",
-     0.006914
-    ],
-    [
-     "locale",
-     0.0069
-    ],
-    [
-     "locator",
-     0.006745
-    ],
-    [
-     "loc",
-     0.006497
+     0.009582
     ],
     [
      "city",
-     0.006259
+     0.008682
+    ],
+    [
+     "extraction",
+     0.007813
     ],
     [
      "cities",
-     0.005735
+     0.007568
     ],
     [
-     "localization",
-     0.005595
+     "extract",
+     0.007544
     ],
     [
-     "setlocation",
-     0.005025
+     "extracted",
+     0.007427
     ],
     [
-     "getlocation",
-     0.00498
+     "geography",
+     0.006993
     ],
     [
-     "destination",
-     0.004761
+     "extracting",
+     0.006636
     ],
     [
-     "ubic",
-     0.004703
+     "country",
+     0.006158
     ],
     [
-     "airport",
-     0.0042
+     "geographical",
+     0.006041
     ],
     [
-     "town",
-     0.004093
+     "extractor",
+     0.005943
     ],
     [
-     "places",
-     0.00375
+     "locations",
+     0.005853
     ],
     [
-     "named",
-     0.003722
+     "extracts",
+     0.005807
     ],
     [
-     "map",
-     0.003687
+     "geographic",
+     0.005693
     ],
     [
-     "maps",
-     0.003671
+     "countries",
+     0.004281
     ],
     [
-     "downtown",
-     0.003621
+     "locality",
+     0.004171
+    ],
+    [
+     "locales",
+     0.004076
+    ],
+    [
+     "locale",
+     0.003964
+    ],
+    [
+     "hometown",
+     0.003957
+    ],
+    [
+     "nationality",
+     0.003833
     ],
     [
      "region",
-     0.003618
+     0.003816
     ],
     [
-     "north",
-     0.00347
+     "town",
+     0.003771
+    ],
+    [
+     "england",
+     0.003538
+    ],
+    [
+     "localization",
+     0.003489
+    ],
+    [
+     "places",
+     0.003478
+    ],
+    [
+     "towns",
+     0.003244
+    ],
+    [
+     "located",
+     0.003156
     ],
     [
      "place",
-     0.003466
+     0.003137
+    ],
+    [
+     "australia",
+     0.002953
+    ],
+    [
+     "london",
+     0.002837
     ]
    ],
    "templates": [
-    "The [location] [named] in the sentence \"{input}\" is",
-    "What is the [location] [named] in the sentence? Q: {input}\nA:",
-    "Return the [location] [named] in the sentence. Q: {input}\nA:",
-    "Help me find the [location] [named] in the sentence. Q: {input}\nA:",
-    "Sentence -> [Location]. Q: {input}\nA:"
+    "[Extract] [place] from sentence\nQ: {input}\nA:",
+    "[Extract] [place] from text\nQ: {input}\nA:",
+    "[Extract] [country] or [city] from news snippet\nQ: {input}\nA:",
+    "[Extract] [location] from sentence or phrase\nQ: {input}\nA:",
+    "[Extract] [city] or [country] from text\nQ: {input}\nA:"
    ]
   },
   "conll2003_organization": {
    "words": [
     [
-     "organization",
-     0.013186
-    ],
-    [
-     "organizations",
-     0.010094
-    ],
-    [
-     "named",
-     0.00807
-    ],
-    [
-     "organizational",
-     0.006002
-    ],
-    [
-     "organisation",
-     0.005973
-    ],
-    [
-     "name",
-     0.005815
+     "names",
+     0.006588
     ],
     [
      "company",
-     0.005807
-    ],
-    [
-     "corporation",
-     0.005757
-    ],
-    [
-     "names",
-     0.005481
+     0.006023
     ],
     [
      "naming",
-     0.005232
+     0.00542
     ],
     [
-     "unnamed",
-     0.004743
-    ],
-    [
-     "organiz",
-     0.00434
-    ],
-    [
-     "organisations",
-     0.004023
-    ],
-    [
-     "national",
-     0.003956
-    ],
-    [
-     "organizing",
-     0.003706
-    ],
-    [
-     "organized",
-     0.003632
-    ],
-    [
-     "organ",
-     0.003524
-    ],
-    [
-     "association",
-     0.003441
-    ],
-    [
-     "membership",
-     0.003348
-    ],
-    [
-     "institution",
-     0.003209
+     "name",
+     0.005277
     ],
     [
      "companies",
-     0.00316
+     0.004444
     ],
     [
-     "organizer",
-     0.003061
+     "named",
+     0.004177
+    ],
+    [
+     "extracted",
+     0.003523
+    ],
+    [
+     "extract",
+     0.003483
+    ],
+    [
+     "text",
+     0.003333
+    ],
+    [
+     "surname",
+     0.003307
+    ],
+    [
+     "公司",
+     0.003198
+    ],
+    [
+     "corporation",
+     0.00311
+    ],
+    [
+     "extraction",
+     0.003077
+    ],
+    [
+     "companyname",
+     0.002903
+    ],
+    [
+     "renaming",
+     0.002884
+    ],
+    [
+     "mentions",
+     0.002853
+    ],
+    [
+     "empresa",
+     0.002789
+    ],
+    [
+     "名前",
+     0.002773
+    ],
+    [
+     "unnamed",
+     0.002737
+    ],
+    [
+     "corporate",
+     0.002722
+    ],
+    [
+     "extracting",
+     0.002618
+    ],
+    [
+     "会社",
+     0.002584
+    ],
+    [
+     "名字",
+     0.002576
+    ],
+    [
+     "textual",
+     0.002572
+    ],
+    [
+     "screenshot",
+     0.002493
     ],
     [
      "nome",
-     0.003049
+     0.002477
     ],
     [
-     "renamed",
-     0.003024
+     "references",
+     0.002475
     ],
     [
      "corporations",
-     0.002984
+     0.002417
     ],
     [
-     "организации",
-     0.002963
+     "компании",
+     0.002395
     ],
     [
-     "组织",
-     0.002945
-    ],
-    [
-     "organize",
-     0.002806
-    ],
-    [
-     "organis",
-     0.002756
-    ],
-    [
-     "organizers",
-     0.002727
+     "şirket",
+     0.002391
     ]
    ],
    "templates": [
-    "The [organization] [named] in the sentence \"{input}\" is",
-    "What is the [organization] [named] in the sentence? Q: {input}\nA:",
-    "Return the [organization] [named] in the sentence. Q: {input}\nA:",
-    "Help me find the [organization] [named] in the sentence. Q: {input}\nA:",
-    "Sentence -> [Organization]. Q: {input}\nA:"
+    "[Extract] the [company] [name] from the input\nQ: {input}\nA:",
+    "[Extract] the first proper noun in the [text]\nQ: {input}\nA:",
+    "Get [company] [name] from sentence\nQ: {input}\nA:",
+    "[Extract] the first proper noun from the [text]\nQ: {input}\nA:",
+    "Get [company] [name] from [text]\nQ: {input}\nA:"
    ]
   },
   "conll2003_person": {
    "words": [
     [
-     "person",
-     0.012421
-    ],
-    [
-     "named",
-     0.011341
-    ],
-    [
      "names",
-     0.006768
+     0.008266
     ],
     [
      "name",
-     0.006322
+     0.007733
     ],
     [
-     "persona",
-     0.005996
+     "extraction",
+     0.006983
     ],
     [
-     "persons",
-     0.005968
+     "person",
+     0.006626
     ],
     [
-     "naming",
-     0.005891
+     "extract",
+     0.00662
+    ],
+    [
+     "extracted",
+     0.006451
+    ],
+    [
+     "extracting",
+     0.006141
     ],
     [
      "surname",
-     0.004818
+     0.006107
     ],
     [
-     "who",
-     0.004781
+     "naming",
+     0.005798
     ],
     [
-     "unnamed",
-     0.004348
+     "named",
+     0.005723
     ],
     [
-     "personality",
-     0.004157
+     "extractor",
+     0.005449
     ],
     [
-     "robert",
-     0.003795
+     "extracts",
+     0.005353
     ],
     [
-     "someone",
-     0.003491
-    ],
-    [
-     "joseph",
-     0.003476
-    ],
-    [
-     "personne",
-     0.003436
-    ],
-    [
-     "personalities",
-     0.00339
-    ],
-    [
-     "individuals",
-     0.003282
-    ],
-    [
-     "whom",
-     0.003209
-    ],
-    [
-     "people",
-     0.003104
+     "名字",
+     0.003637
     ],
     [
      "姓名",
-     0.003103
+     0.003627
     ],
     [
-     "personen",
-     0.003009
+     "名前",
+     0.003478
     ],
     [
-     "personas",
-     0.002987
+     "nome",
+     0.003168
     ],
     [
-     "richard",
-     0.002957
+     "이름",
+     0.003117
     ],
     [
-     "sentence",
-     0.002815
+     "namen",
+     0.003086
     ],
     [
-     "john",
-     0.002748
+     "名",
+     0.00295
     ],
     [
-     "actor",
-     0.002734
+     "personality",
+     0.002778
     ],
     [
-     "somebody",
-     0.002726
+     "nombres",
+     0.002727
     ],
     [
-     "whoever",
-     0.002644
+     "removing",
+     0.002661
     ],
     [
-     "george",
-     0.002514
+     "pull",
+     0.002654
     ],
     [
-     "william",
-     0.002453
+     "persona",
+     0.002624
+    ],
+    [
+     "removal",
+     0.002549
+    ],
+    [
+     "joseph",
+     0.002482
+    ],
+    [
+     "名称",
+     0.002425
+    ],
+    [
+     "getname",
+     0.002405
+    ],
+    [
+     "solo",
+     0.002405
+    ],
+    [
+     "environmentally",
+     0.002369
     ]
    ],
    "templates": [
-    "The [person] [named] in the [sentence] \"{input}\" is",
-    "[Who] is the [person] [named] in the [sentence]? Q: {input}\nA:",
-    "Return the [person] [named] in the [sentence]. Q: {input}\nA:",
-    "Help me find the [person] [named] in the [sentence]. Q: {input}\nA:",
-    "[Sentence] -> [Person]. Q: {input}\nA:"
+    "[Extract] [name] from short statement\nQ: {input}\nA:",
+    "[Pull] out [name] of [person] from sentence\nQ: {input}\nA:",
+    "[Extract] [person] [name] from text\nQ: {input}\nA:",
+    "[Extract] the personal [name] from the input\nQ: {input}\nA:",
+    "[Extract] the [person]'s [name] from the text\nQ: {input}\nA:"
    ]
   },
   "choose_first_of_3": {
    "words": [
     [
      "first",
-     0.012072
+     0.011949
     ],
     [
      "initial",
-     0.006858
+     0.006946
     ],
     [
      "earliest",
-     0.006206
+     0.006055
     ],
     [
      "starting",
-     0.006029
-    ],
-    [
-     "words",
-     0.005493
-    ],
-    [
-     "list",
-     0.005115
-    ],
-    [
-     "initially",
-     0.004632
-    ],
-    [
-     "names",
-     0.004418
-    ],
-    [
-     "eerste",
-     0.004359
-    ],
-    [
-     "start",
-     0.004342
-    ],
-    [
-     "第一",
-     0.004215
-    ],
-    [
-     "beginning",
-     0.003978
-    ],
-    [
-     "firstly",
-     0.003976
-    ],
-    [
-     "lists",
-     0.003954
-    ],
-    [
-     "最初",
-     0.003953
-    ],
-    [
-     "primeiro",
-     0.00381
-    ],
-    [
-     "word",
-     0.003797
-    ],
-    [
-     "ersten",
-     0.003672
-    ],
-    [
-     "erste",
-     0.003601
-    ],
-    [
-     "primera",
-     0.00359
-    ],
-    [
-     "early",
-     0.003526
-    ],
-    [
-     "name",
-     0.003476
-    ],
-    [
-     "primero",
-     0.003356
-    ],
-    [
-     "alphabetical",
-     0.003333
+     0.005499
     ],
     [
      "immediately",
-     0.003329
+     0.004463
+    ],
+    [
+     "initially",
+     0.004434
+    ],
+    [
+     "early",
+     0.004162
+    ],
+    [
+     "最初",
+     0.004149
+    ],
+    [
+     "words",
+     0.00413
+    ],
+    [
+     "firstly",
+     0.003942
+    ],
+    [
+     "beginning",
+     0.003582
+    ],
+    [
+     "第一",
+     0.003484
+    ],
+    [
+     "inaugural",
+     0.003326
+    ],
+    [
+     "start",
+     0.0032
+    ],
+    [
+     "inicial",
+     0.003138
+    ],
+    [
+     "extract",
+     0.003067
+    ],
+    [
+     "eerste",
+     0.003054
+    ],
+    [
+     "初",
+     0.002994
+    ],
+    [
+     "word",
+     0.002953
     ],
     [
      "pierws",
-     0.003327
+     0.002951
     ],
     [
      "แรก",
-     0.003303
+     0.002896
+    ],
+    [
+     "primeiro",
+     0.002841
+    ],
+    [
+     "erste",
+     0.002821
+    ],
+    [
+     "ersten",
+     0.002792
     ],
     [
      "første",
-     0.00322
+     0.002764
     ],
     [
-     "starts",
-     0.003198
+     "beginnings",
+     0.002742
     ],
     [
-     "перв",
-     0.003102
+     "extracted",
+     0.002685
+    ],
+    [
+     "extractor",
+     0.002659
+    ],
+    [
+     "primeira",
+     0.002622
+    ],
+    [
+     "primero",
+     0.002603
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [first] [word] is",
-    "What is the [first] [word] in the [list]? Q: {input}\nA:",
-    "Return the [first] [word] in the [list]. Q: {input}\nA:",
-    "Help me find the [first] [word] in the [list]. Q: {input}\nA:",
-    "[List] -> [First] [word]. Q: {input}\nA:"
+    "[Extract] the [first] [word] from the input list\nQ: {input}\nA:",
+    "[Extract] the [first] [word] from the sequence\nQ: {input}\nA:",
+    "Get the [first] [word] from the triplet\nQ: {input}\nA:",
+    "Pick the [first] [word] from the input\nQ: {input}\nA:",
+    "\"[Extract] the [first] [word] from the sequence.\"\nQ: {input}\nA:"
    ]
   },
   "choose_first_of_5": {
    "words": [
     [
      "first",
-     0.0117
-    ],
-    [
-     "initial",
-     0.006863
+     0.011612
     ],
     [
      "earliest",
-     0.006805
+     0.007148
+    ],
+    [
+     "initial",
+     0.006669
     ],
     [
      "starting",
-     0.00656
-    ],
-    [
-     "list",
-     0.005856
-    ],
-    [
-     "beginning",
-     0.005204
+     0.005446
     ],
     [
      "initially",
-     0.005046
-    ],
-    [
-     "words",
-     0.004821
-    ],
-    [
-     "lists",
-     0.004584
-    ],
-    [
-     "names",
-     0.004566
-    ],
-    [
-     "第一",
-     0.004393
+     0.00451
     ],
     [
      "最初",
-     0.004349
-    ],
-    [
-     "start",
-     0.004328
-    ],
-    [
-     "eerste",
-     0.00418
-    ],
-    [
-     "alphabetical",
-     0.003774
-    ],
-    [
-     "word",
-     0.003602
-    ],
-    [
-     "early",
-     0.003574
-    ],
-    [
-     "ersten",
-     0.003573
-    ],
-    [
-     "primeiro",
-     0.003556
-    ],
-    [
-     "name",
-     0.003535
-    ],
-    [
-     "erste",
-     0.003534
-    ],
-    [
-     "firstly",
-     0.003492
-    ],
-    [
-     "første",
-     0.00347
-    ],
-    [
-     "starters",
-     0.003464
-    ],
-    [
-     "starts",
-     0.003337
-    ],
-    [
-     "alphabet",
-     0.003257
-    ],
-    [
-     "primera",
-     0.003256
-    ],
-    [
-     "primero",
-     0.00322
+     0.004411
     ],
     [
      "immediately",
-     0.003192
+     0.004134
     ],
     [
-     "begin",
-     0.003163
+     "early",
+     0.004026
+    ],
+    [
+     "inaugural",
+     0.003528
+    ],
+    [
+     "beginning",
+     0.003507
+    ],
+    [
+     "第一",
+     0.003422
+    ],
+    [
+     "sequence",
+     0.003371
+    ],
+    [
+     "eerste",
+     0.003227
+    ],
+    [
+     "初",
+     0.003142
+    ],
+    [
+     "start",
+     0.003108
+    ],
+    [
+     "inicial",
+     0.00303
+    ],
+    [
+     "erste",
+     0.002966
+    ],
+    [
+     "list",
+     0.002964
+    ],
+    [
+     "แรก",
+     0.002826
+    ],
+    [
+     "ersten",
+     0.002782
+    ],
+    [
+     "primeiro",
+     0.002772
+    ],
+    [
+     "primeira",
+     0.002636
+    ],
+    [
+     "pierws",
+     0.002608
+    ],
+    [
+     "primero",
+     0.002557
+    ],
+    [
+     "firstly",
+     0.002557
+    ],
+    [
+     "selection",
+     0.002554
+    ],
+    [
+     "primera",
+     0.002532
+    ],
+    [
+     "перв",
+     0.00249
+    ],
+    [
+     "oldest",
+     0.002463
+    ],
+    [
+     "první",
+     0.002443
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [first] [word] is",
-    "What is the [first] [word] in the [list]? Q: {input}\nA:",
-    "Return the [first] [word] in the [list]. Q: {input}\nA:",
-    "Help me find the [first] [word] in the [list]. Q: {input}\nA:",
-    "[List] -> [First] [word]. Q: {input}\nA:"
+    "Extract the [first] word from the [sequence]\nQ: {input}\nA:",
+    "Pick the [first] word from the input [sequence]\nQ: {input}\nA:",
+    "Retrieve the [first] word in the input [sequence]\nQ: {input}\nA:",
+    "Extract the [first] item from the word [sequence]\nQ: {input}\nA:",
+    "Get the [first] item from the [list] of words\nQ: {input}\nA:"
    ]
   },
   "choose_middle_of_3": {
    "words": [
     [
-     "middle",
-     0.009903
-    ],
-    [
-     "mid",
-     0.006395
-    ],
-    [
-     "midpoint",
-     0.005491
-    ],
-    [
-     "midd",
-     0.005005
-    ],
-    [
-     "intermediate",
-     0.004708
-    ],
-    [
-     "midway",
-     0.004441
-    ],
-    [
-     "words",
-     0.00437
-    ],
-    [
-     "中",
-     0.00373
+     "second",
+     0.009018
     ],
     [
      "third",
-     0.003614
+     0.007955
     ],
     [
-     "intermediary",
-     0.003469
+     "middle",
+     0.004759
+    ],
+    [
+     "next",
+     0.004038
+    ],
+    [
+     "第二",
+     0.003935
+    ],
+    [
+     "fourth",
+     0.003877
+    ],
+    [
+     "secondly",
+     0.003517
+    ],
+    [
+     "intermediate",
+     0.003355
+    ],
+    [
+     "第三",
+     0.0032
+    ],
+    [
+     "midpoint",
+     0.002843
+    ],
+    [
+     "two",
+     0.002796
+    ],
+    [
+     "fifth",
+     0.002733
+    ],
+    [
+     "pair",
+     0.002717
+    ],
+    [
+     "ikinci",
+     0.002665
+    ],
+    [
+     "mid",
+     0.002651
+    ],
+    [
+     "segunda",
+     0.002603
+    ],
+    [
+     "midd",
+     0.002599
+    ],
+    [
+     "secondary",
+     0.002587
     ],
     [
      "between",
-     0.00339
+     0.002522
     ],
     [
-     "word",
-     0.003204
+     "midway",
+     0.002448
+    ],
+    [
+     "segundo",
+     0.002411
+    ],
+    [
+     "intermediary",
+     0.002264
+    ],
+    [
+     "втор",
+     0.00195
+    ],
+    [
+     "sixth",
+     0.001879
+    ],
+    [
+     "choose",
+     0.001864
+    ],
+    [
+     "второй",
+     0.001822
+    ],
+    [
+     "choice",
+     0.001794
+    ],
+    [
+     "three",
+     0.001793
+    ],
+    [
+     "paired",
+     0.001718
     ],
     [
      "halfway",
-     0.00318
-    ],
-    [
-     "middleware",
-     0.003099
-    ],
-    [
-     "position",
-     0.002972
-    ],
-    [
-     "center",
-     0.002831
-    ],
-    [
-     "intermedi",
-     0.002747
-    ],
-    [
-     "серед",
-     0.002704
-    ],
-    [
-     "trung",
-     0.002669
-    ],
-    [
-     "fda",
-     0.002481
-    ],
-    [
-     "nasa",
-     0.002422
-    ],
-    [
-     "сред",
-     0.00236
-    ],
-    [
-     "midfield",
-     0.002302
-    ],
-    [
-     "alphabetical",
-     0.002202
-    ],
-    [
-     "neither",
-     0.002064
-    ],
-    [
-     "중",
-     0.002051
-    ],
-    [
-     "midterm",
-     0.001951
-    ],
-    [
-     "وسط",
-     0.001935
-    ],
-    [
-     "equipment",
-     0.001877
-    ],
-    [
-     "middleton",
-     0.001817
+     0.001703
     ]
    ],
    "templates": [
-    "In the list {input}, the [middle] [word] is",
-    "What is the [middle] [word] in the list? Q: {input}\nA:",
-    "Return the [middle] [word] in the list. Q: {input}\nA:",
-    "Help me find the [middle] [word] in the list. Q: {input}\nA:",
-    "List -> [Middle] [word]. Q: {input}\nA:"
+    "Get the [second] word from the list\nQ: {input}\nA:",
+    "[Choose] the [second] word from a [three]-word sequence\nQ: {input}\nA:",
+    "Identify the [second] item in a list of [three]\nQ: {input}\nA:",
+    "Pick the word in the [middle] position\nQ: {input}\nA:",
+    "Extract the [middle] component from a triplet\nQ: {input}\nA:"
    ]
   },
   "choose_middle_of_5": {
    "words": [
     [
-     "middle",
-     0.009181
-    ],
-    [
-     "mid",
-     0.005599
-    ],
-    [
-     "midpoint",
-     0.005
-    ],
-    [
-     "midd",
-     0.004719
-    ],
-    [
-     "intermediate",
-     0.004298
-    ],
-    [
-     "words",
-     0.004256
-    ],
-    [
-     "midway",
-     0.00408
-    ],
-    [
-     "alphabetical",
-     0.004001
-    ],
-    [
-     "between",
-     0.003746
-    ],
-    [
-     "position",
-     0.003697
-    ],
-    [
      "third",
-     0.003457
-    ],
-    [
-     "word",
-     0.003426
-    ],
-    [
-     "three",
-     0.003356
-    ],
-    [
-     "intermediary",
-     0.003141
-    ],
-    [
-     "list",
-     0.003044
-    ],
-    [
-     "halfway",
-     0.002863
-    ],
-    [
-     "中",
-     0.002746
-    ],
-    [
-     "intermedi",
-     0.002687
-    ],
-    [
-     "alphabet",
-     0.002591
-    ],
-    [
-     "middleware",
-     0.002568
-    ],
-    [
-     "lists",
-     0.0025
-    ],
-    [
-     "names",
-     0.002415
+     0.010868
     ],
     [
      "fourth",
+     0.007368
+    ],
+    [
+     "second",
+     0.006975
+    ],
+    [
+     "fifth",
+     0.006071
+    ],
+    [
+     "第三",
+     0.006023
+    ],
+    [
+     "three",
+     0.005521
+    ],
+    [
+     "sixth",
+     0.004902
+    ],
+    [
+     "seventh",
+     0.004114
+    ],
+    [
+     "треть",
+     0.003734
+    ],
+    [
+     "第四",
+     0.003712
+    ],
+    [
+     "üçüncü",
+     0.003651
+    ],
+    [
+     "第二",
+     0.003612
+    ],
+    [
+     "трет",
+     0.003595
+    ],
+    [
+     "thirds",
+     0.003284
+    ],
+    [
+     "because",
+     0.003184
+    ],
+    [
+     "eighth",
+     0.003177
+    ],
+    [
+     "3",
+     0.003103
+    ],
+    [
+     "tercer",
+     0.00307
+    ],
+    [
+     "ninth",
+     0.002764
+    ],
+    [
+     "list",
+     0.002661
+    ],
+    [
+     "words",
+     0.002637
+    ],
+    [
+     "next",
+     0.002613
+    ],
+    [
+     "word",
+     0.002472
+    ],
+    [
+     "iii",
+     0.002465
+    ],
+    [
+     "seven",
+     0.002448
+    ],
+    [
+     "třetí",
+     0.002427
+    ],
+    [
+     "middle",
+     0.002266
+    ],
+    [
+     "amnesty",
+     0.002237
+    ],
+    [
+     "secondly",
      0.002232
     ],
     [
-     "fda",
-     0.002171
-    ],
-    [
-     "trung",
-     0.002154
-    ],
-    [
-     "american",
-     0.002036
-    ],
-    [
-     "серед",
-     0.002029
-    ],
-    [
-     "least",
-     0.002024
-    ],
-    [
-     "center",
-     0.001948
-    ],
-    [
-     "positioning",
-     0.001931
+     "alphabetical",
+     0.002131
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [middle] [word] is",
-    "What is the [middle] [word] in the [list]? Q: {input}\nA:",
-    "Return the [middle] [word] in the [list]. Q: {input}\nA:",
-    "Help me find the [middle] [word] in the [list]. Q: {input}\nA:",
-    "[List] -> [Middle] [word]. Q: {input}\nA:"
+    "Pick the [third] [word] from a set of five\nQ: {input}\nA:",
+    "Extract the [third] element from the [word] [list]\nQ: {input}\nA:",
+    "Pick the [word] at position [three]\nQ: {input}\nA:",
+    "Return the [third] [word] in the [list]\nQ: {input}\nA:",
+    "Get the [word] that comes after the [second] [word]\nQ: {input}\nA:"
    ]
   },
   "choose_last_of_3": {
    "words": [
     [
-     "last",
-     0.0124
+     "final",
+     0.014273
     ],
     [
-     "final",
-     0.012009
+     "last",
+     0.011629
     ],
     [
      "finale",
-     0.007595
-    ],
-    [
-     "最后",
-     0.007401
-    ],
-    [
-     "最後",
-     0.007211
+     0.009267
     ],
     [
      "finally",
-     0.006936
+     0.008617
     ],
     [
-     "마지막",
-     0.006429
+     "最后",
+     0.007121
     ],
     [
-     "ending",
-     0.005933
-    ],
-    [
-     "poslední",
-     0.005858
+     "最後",
+     0.006641
     ],
     [
      "finalize",
-     0.005691
-    ],
-    [
-     "último",
-     0.00554
-    ],
-    [
-     "posled",
-     0.005419
-    ],
-    [
-     "última",
-     0.0051
+     0.006196
     ],
     [
      "cuối",
-     0.005001
+     0.005985
     ],
     [
-     "list",
-     0.00498
-    ],
-    [
-     "finishing",
-     0.004858
+     "마지막",
+     0.005475
     ],
     [
      "lastly",
-     0.004826
+     0.005391
     ],
     [
-     "getlast",
-     0.004639
-    ],
-    [
-     "últimos",
-     0.0046
-    ],
-    [
-     "finish",
-     0.004558
-    ],
-    [
-     "words",
-     0.004488
-    ],
-    [
-     "letzten",
-     0.004422
-    ],
-    [
-     "ultimo",
-     0.004394
-    ],
-    [
-     "letz",
-     0.004112
-    ],
-    [
-     "últ",
-     0.004084
+     "ending",
+     0.004968
     ],
     [
      "finalized",
-     0.003955
+     0.004804
     ],
     [
-     "dernière",
-     0.003938
+     "items",
+     0.003972
+    ],
+    [
+     "finishing",
+     0.003934
+    ],
+    [
+     "posled",
+     0.003828
+    ],
+    [
+     "item",
+     0.003778
+    ],
+    [
+     "último",
+     0.003717
+    ],
+    [
+     "ultimo",
+     0.003465
+    ],
+    [
+     "poslední",
+     0.003384
+    ],
+    [
+     "finish",
+     0.003261
+    ],
+    [
+     "最終",
+     0.003078
+    ],
+    [
+     "extract",
+     0.002968
+    ],
+    [
+     "letzten",
+     0.002908
+    ],
+    [
+     "última",
+     0.002884
+    ],
+    [
+     "closing",
+     0.002862
+    ],
+    [
+     "list",
+     0.002843
+    ],
+    [
+     "farewell",
+     0.002623
     ],
     [
      "dernier",
-     0.003928
+     0.002542
     ],
     [
-     "word",
-     0.003817
+     "últimos",
+     0.002467
     ],
     [
-     "послед",
-     0.00356
+     "extraction",
+     0.002352
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [last] [word] is",
-    "What is the [last] [word] in the [list]? Q: {input}\nA:",
-    "Return the [last] [word] in the [list]. Q: {input}\nA:",
-    "Help me find the [last] [word] in the [list]. Q: {input}\nA:",
-    "[List] -> [Last] [word]. Q: {input}\nA:"
+    "[Extract] the [final] [item] from the triplet\nQ: {input}\nA:",
+    "What is the [last] word in the trio?\nQ: {input}\nA:",
+    "[Extract] the [final] word from the input sequence\nQ: {input}\nA:",
+    "[Extract] the [final] [item] from the collection\nQ: {input}\nA:",
+    "[Extract] the [final] [item] from the [list]\nQ: {input}\nA:"
    ]
   },
   "choose_last_of_5": {
    "words": [
     [
-     "last",
-     0.012998
-    ],
-    [
      "final",
-     0.012333
+     0.013517
     ],
     [
-     "finally",
-     0.008116
+     "last",
+     0.012676
     ],
     [
      "finale",
-     0.007995
+     0.008377
+    ],
+    [
+     "finally",
+     0.008106
     ],
     [
      "最后",
-     0.007943
+     0.007128
     ],
     [
      "最後",
-     0.007681
-    ],
-    [
-     "마지막",
-     0.006724
-    ],
-    [
-     "ending",
-     0.00642
-    ],
-    [
-     "poslední",
-     0.005949
-    ],
-    [
-     "último",
-     0.005893
-    ],
-    [
-     "finalize",
-     0.005824
+     0.006344
     ],
     [
      "lastly",
-     0.005615
+     0.005993
+    ],
+    [
+     "ending",
+     0.005943
+    ],
+    [
+     "마지막",
+     0.005378
     ],
     [
      "cuối",
-     0.00553
+     0.005368
     ],
     [
-     "posled",
-     0.005467
-    ],
-    [
-     "última",
-     0.005465
-    ],
-    [
-     "list",
-     0.005297
-    ],
-    [
-     "getlast",
-     0.00489
-    ],
-    [
-     "últimos",
-     0.004842
+     "finalize",
+     0.00533
     ],
     [
      "finishing",
-     0.004746
-    ],
-    [
-     "ultimo",
-     0.004659
-    ],
-    [
-     "últ",
-     0.004622
-    ],
-    [
-     "finish",
-     0.004586
-    ],
-    [
-     "letzten",
-     0.004517
-    ],
-    [
-     "dernier",
-     0.004122
-    ],
-    [
-     "dernière",
-     0.004107
-    ],
-    [
-     "letz",
-     0.004023
+     0.004818
     ],
     [
      "finalized",
-     0.003943
+     0.00467
     ],
     [
-     "words",
-     0.00362
+     "posled",
+     0.004307
     ],
     [
-     "послед",
-     0.003235
+     "finish",
+     0.004295
     ],
     [
-     "word",
-     0.00316
-    ]
-   ],
-   "templates": [
-    "In the [list] {input}, the [last] [word] is",
-    "What is the [last] [word] in the [list]? Q: {input}\nA:",
-    "Return the [last] [word] in the [list]. Q: {input}\nA:",
-    "Help me find the [last] [word] in the [list]. Q: {input}\nA:",
-    "[List] -> [Last] [word]. Q: {input}\nA:"
-   ]
-  },
-  "alphabetically_first_3": {
-   "words": [
-    [
-     "alphabetical",
-     0.010964
+     "último",
+     0.004154
     ],
     [
-     "alphabet",
-     0.010596
+     "ultimo",
+     0.003994
     ],
     [
-     "first",
-     0.009168
+     "poslední",
+     0.003724
     ],
     [
-     "earliest",
-     0.008238
+     "what",
+     0.003607
     ],
     [
-     "list",
-     0.006217
+     "concluding",
+     0.003482
     ],
     [
-     "initial",
-     0.004895
+     "because",
+     0.003307
     ],
     [
-     "phabet",
-     0.004469
+     "última",
+     0.003112
     ],
     [
-     "priority",
-     0.004355
+     "últimos",
+     0.003106
     ],
     [
-     "starting",
-     0.004171
+     "letzten",
+     0.002991
     ],
     [
-     "shortest",
-     0.004086
+     "longest",
+     0.002934
     ],
     [
-     "lists",
-     0.003964
+     "closing",
+     0.002924
     ],
     [
-     "early",
-     0.003836
+     "getlast",
+     0.002913
     ],
     [
-     "smallest",
-     0.003632
+     "finished",
+     0.002903
     ],
     [
-     "ordering",
-     0.003593
-    ],
-    [
-     "oldest",
-     0.003477
-    ],
-    [
-     "ranking",
-     0.003279
-    ],
-    [
-     "listings",
-     0.003253
-    ],
-    [
-     "dictionary",
-     0.003226
-    ],
-    [
-     "order",
-     0.003114
-    ],
-    [
-     "precedence",
-     0.003108
-    ],
-    [
-     "lowest",
-     0.003085
-    ],
-    [
-     "word",
-     0.003066
-    ],
-    [
-     "initially",
-     0.002979
-    ],
-    [
-     "names",
-     0.002955
-    ],
-    [
-     "rankings",
-     0.002948
-    ],
-    [
-     "dictionaries",
-     0.002947
-    ],
-    [
-     "listing",
-     0.002919
-    ],
-    [
-     "alph",
-     0.002905
-    ],
-    [
-     "ranked",
-     0.002904
-    ],
-    [
-     "words",
-     0.002864
-    ]
-   ],
-   "templates": [
-    "In the [list] {input}, the [word] that comes [first] in [alphabetical] [order] is",
-    "What is the [word] in the [list] that comes [first] in [alphabetical] [order]? Q: {input}\nA:",
-    "Return the [word] in the [list] that comes [first] in [alphabetical] [order]. Q: {input}\nA:",
-    "Help me find the [word] in the [list] that comes [first] in [alphabetical] [order]. Q: {input}\nA:",
-    "[List] -> [First] [word] in [alphabetical] [order]. Q: {input}\nA:"
-   ]
-  },
-  "alphabetically_first_5": {
-   "words": [
-    [
-     "alphabet",
-     0.01052
-    ],
-    [
-     "alphabetical",
-     0.010274
-    ],
-    [
-     "first",
-     0.009444
-    ],
-    [
-     "earliest",
-     0.00908
+     "sequence",
+     0.002887
     ],
     [
      "list",
-     0.006955
-    ],
-    [
-     "initial",
-     0.0048
-    ],
-    [
-     "lists",
-     0.004704
-    ],
-    [
-     "starting",
-     0.004696
-    ],
-    [
-     "phabet",
-     0.004308
-    ],
-    [
-     "early",
-     0.004243
-    ],
-    [
-     "shortest",
-     0.004015
-    ],
-    [
-     "smallest",
-     0.003871
-    ],
-    [
-     "oldest",
-     0.003775
-    ],
-    [
-     "priority",
-     0.00375
-    ],
-    [
-     "listings",
-     0.003733
-    ],
-    [
-     "listed",
-     0.003529
-    ],
-    [
-     "ordering",
-     0.003457
-    ],
-    [
-     "listing",
-     0.003416
-    ],
-    [
-     "lowest",
-     0.003253
-    ],
-    [
-     "start",
-     0.003181
-    ],
-    [
-     "dictionary",
-     0.003175
-    ],
-    [
-     "inaugural",
-     0.003172
-    ],
-    [
-     "ranking",
-     0.003068
-    ],
-    [
-     "beginning",
-     0.003018
-    ],
-    [
-     "dictionaries",
-     0.003012
-    ],
-    [
-     "immediately",
-     0.002988
-    ],
-    [
-     "rankings",
-     0.002861
-    ],
-    [
-     "ranked",
-     0.002847
-    ],
-    [
-     "order",
-     0.002805
-    ],
-    [
-     "initially",
-     0.002791
+     0.002818
     ]
    ],
    "templates": [
-    "In the [list] {input}, the word that comes [first] in [alphabetical] [order] is",
-    "What is the word in the [list] that comes [first] in [alphabetical] [order]? Q: {input}\nA:",
-    "Return the word in the [list] that comes [first] in [alphabetical] [order]. Q: {input}\nA:",
-    "Help me find the word in the [list] that comes [first] in [alphabetical] [order]. Q: {input}\nA:",
-    "[List] -> [First] word in [alphabetical] [order]. Q: {input}\nA:"
+    "[What] is the [last] word in the row?\nQ: {input}\nA:",
+    "[What] comes [last] in the [list] of words?\nQ: {input}\nA:",
+    "Extract the [final] item from the [sequence]\nQ: {input}\nA:",
+    "Return the [final] word in the [sequence]\nQ: {input}\nA:",
+    "[What] word concludes the [list]?\nQ: {input}\nA:"
    ]
   },
   "alphabetically_last_3": {
    "words": [
     [
-     "final",
-     0.007922
-    ],
-    [
-     "last",
-     0.007531
-    ],
-    [
      "alphabetical",
-     0.007121
+     0.009126
     ],
     [
      "alphabet",
-     0.005879
+     0.008921
     ],
     [
-     "list",
-     0.005671
+     "final",
+     0.007911
+    ],
+    [
+     "last",
+     0.007259
     ],
     [
      "finale",
-     0.005076
+     0.005659
     ],
     [
      "最后",
-     0.004049
+     0.004816
     ],
     [
      "最後",
-     0.00386
-    ],
-    [
-     "ending",
-     0.003571
-    ],
-    [
-     "lists",
-     0.003568
-    ],
-    [
-     "posled",
-     0.003534
-    ],
-    [
-     "última",
-     0.003227
-    ],
-    [
-     "poslední",
-     0.00321
-    ],
-    [
-     "cuối",
-     0.003148
-    ],
-    [
-     "último",
-     0.00312
+     0.004274
     ],
     [
      "finally",
-     0.003115
+     0.004217
     ],
     [
-     "phabet",
-     0.002988
-    ],
-    [
-     "마지막",
-     0.002953
-    ],
-    [
-     "ordering",
-     0.002861
-    ],
-    [
-     "últimos",
-     0.002754
-    ],
-    [
-     "finalized",
-     0.00268
-    ],
-    [
-     "closest",
-     0.002668
-    ],
-    [
-     "getlast",
-     0.002665
+     "posled",
+     0.003862
     ],
     [
      "ranking",
-     0.002647
-    ],
-    [
-     "least",
-     0.002611
-    ],
-    [
-     "listings",
-     0.002607
-    ],
-    [
-     "ultimo",
-     0.002599
-    ],
-    [
-     "dictionary",
-     0.002553
-    ],
-    [
-     "listing",
-     0.002549
-    ],
-    [
-     "liste",
-     0.00251
-    ]
-   ],
-   "templates": [
-    "In the [list] {input}, the word that comes [last] in [alphabetical] order is",
-    "What is the word in the [list] that comes [last] in [alphabetical] order? Q: {input}\nA:",
-    "Return the word in the [list] that comes [last] in [alphabetical] order. Q: {input}\nA:",
-    "Help me find the word in the [list] that comes [last] in [alphabetical] order. Q: {input}\nA:",
-    "[List] -> [Last] word in [alphabetical] order. Q: {input}\nA:"
-   ]
-  },
-  "alphabetically_last_5": {
-   "words": [
-    [
-     "final",
-     0.008701
-    ],
-    [
-     "last",
-     0.008432
-    ],
-    [
-     "alphabetical",
-     0.00642
-    ],
-    [
-     "list",
-     0.006313
-    ],
-    [
-     "alphabet",
-     0.005847
-    ],
-    [
-     "finale",
-     0.00539
-    ],
-    [
-     "最后",
-     0.004126
-    ],
-    [
-     "ending",
-     0.004088
-    ],
-    [
-     "最後",
-     0.004019
-    ],
-    [
-     "finally",
-     0.003658
-    ],
-    [
-     "lists",
-     0.0036
-    ],
-    [
-     "posled",
-     0.003384
-    ],
-    [
-     "cuối",
-     0.003279
-    ],
-    [
-     "último",
-     0.003229
-    ],
-    [
-     "última",
-     0.00317
+     0.00379
     ],
     [
      "phabet",
-     0.003111
-    ],
-    [
-     "listed",
-     0.003021
-    ],
-    [
-     "finalized",
-     0.002926
-    ],
-    [
-     "listings",
-     0.002899
-    ],
-    [
-     "마지막",
-     0.002868
-    ],
-    [
-     "getlast",
-     0.002853
-    ],
-    [
-     "最",
-     0.002831
-    ],
-    [
-     "closest",
-     0.002829
-    ],
-    [
-     "poslední",
-     0.002768
-    ],
-    [
-     "últimos",
-     0.002715
-    ],
-    [
-     "listing",
-     0.002702
-    ],
-    [
-     "ultimo",
-     0.002678
+     0.003684
     ],
     [
      "finalize",
-     0.002666
+     0.00353
     ],
     [
-     "liste",
-     0.002655
+     "highest",
+     0.003485
     ],
     [
-     "ranking",
-     0.002568
+     "ranked",
+     0.003461
+    ],
+    [
+     "list",
+     0.003425
+    ],
+    [
+     "ending",
+     0.003409
+    ],
+    [
+     "rankings",
+     0.003278
+    ],
+    [
+     "마지막",
+     0.003177
+    ],
+    [
+     "finalized",
+     0.003099
+    ],
+    [
+     "finish",
+     0.003098
+    ],
+    [
+     "ordering",
+     0.003064
+    ],
+    [
+     "poslední",
+     0.003044
+    ],
+    [
+     "último",
+     0.003032
+    ],
+    [
+     "longest",
+     0.003
+    ],
+    [
+     "lastly",
+     0.002992
+    ],
+    [
+     "cuối",
+     0.002986
+    ],
+    [
+     "dictionary",
+     0.002936
+    ],
+    [
+     "least",
+     0.002918
+    ],
+    [
+     "última",
+     0.002891
+    ],
+    [
+     "shortest",
+     0.002877
     ]
    ],
    "templates": [
-    "In the [list] {input}, the word that comes [last] in [alphabetical] order is",
-    "What is the word in the [list] that comes [last] in [alphabetical] order? Q: {input}\nA:",
-    "Return the word in the [list] that comes [last] in [alphabetical] order. Q: {input}\nA:",
-    "Help me find the word in the [list] that comes [last] in [alphabetical] order. Q: {input}\nA:",
-    "[List] -> [Last] word in [alphabetical] order. Q: {input}\nA:"
+    "Identify the [alphabetically] [last] word\nQ: {input}\nA:",
+    "Find the word that comes [last] [alphabetically]\nQ: {input}\nA:",
+    "Find the word that concludes the [alphabet] order\nQ: {input}\nA:",
+    "[Alphabetical] order: find the [last] word\nQ: {input}\nA:",
+    "Identify the word that is [last] when [alphabetized]\nQ: {input}\nA:"
    ]
   },
   "adjective_v_verb_3": {
    "words": [
     [
      "adjective",
-     0.011148
-    ],
-    [
-     "grammar",
-     0.006853
-    ],
-    [
-     "list",
-     0.006174
+     0.009908
     ],
     [
      "vocabulary",
-     0.005926
+     0.005027
     ],
     [
      "nouns",
-     0.005365
+     0.004999
     ],
     [
-     "listed",
-     0.004664
-    ],
-    [
-     "noun",
-     0.004539
-    ],
-    [
-     "gramm",
-     0.004388
-    ],
-    [
-     "words",
-     0.004195
-    ],
-    [
-     "lists",
-     0.004023
-    ],
-    [
-     "linguistic",
-     0.003855
-    ],
-    [
-     "word",
-     0.0037
-    ],
-    [
-     "language",
-     0.003502
-    ],
-    [
-     "lingu",
-     0.003475
-    ],
-    [
-     "dictionaries",
-     0.003452
-    ],
-    [
-     "classification",
-     0.003418
-    ],
-    [
-     "descriptive",
-     0.00331
-    ],
-    [
-     "listing",
-     0.003052
-    ],
-    [
-     "vocab",
-     0.002979
-    ],
-    [
-     "ад",
-     0.002929
-    ],
-    [
-     "sentence",
-     0.002723
-    ],
-    [
-     "phrases",
-     0.002704
-    ],
-    [
-     "lexical",
-     0.002672
-    ],
-    [
-     "classifications",
-     0.002672
+     "grammar",
+     0.004736
     ],
     [
      "description",
-     0.002615
+     0.004348
     ],
     [
-     "sentences",
-     0.002546
-    ],
-    [
-     "descriptors",
-     0.002541
+     "identify",
+     0.004286
     ],
     [
      "descriptions",
-     0.002528
+     0.004144
     ],
     [
-     "adj",
-     0.002498
+     "linguistic",
+     0.003956
     ],
     [
-     "adhesive",
-     0.002472
+     "descriptive",
+     0.003936
+    ],
+    [
+     "classification",
+     0.003856
+    ],
+    [
+     "identifying",
+     0.003789
+    ],
+    [
+     "nasa",
+     0.003527
+    ],
+    [
+     "describing",
+     0.003518
+    ],
+    [
+     "identification",
+     0.003473
+    ],
+    [
+     "words",
+     0.003469
+    ],
+    [
+     "gramm",
+     0.003409
+    ],
+    [
+     "word",
+     0.003357
+    ],
+    [
+     "noun",
+     0.003277
+    ],
+    [
+     "descriptors",
+     0.003233
+    ],
+    [
+     "describe",
+     0.003116
+    ],
+    [
+     "lingu",
+     0.003016
+    ],
+    [
+     "characterization",
+     0.002956
+    ],
+    [
+     "categor",
+     0.002736
+    ],
+    [
+     "ад",
+     0.002704
+    ],
+    [
+     "vocab",
+     0.002625
+    ],
+    [
+     "descri",
+     0.002558
+    ],
+    [
+     "lexical",
+     0.002551
+    ],
+    [
+     "language",
+     0.00252
+    ],
+    [
+     "each",
+     0.002501
+    ],
+    [
+     "classroom",
+     0.002427
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [adjective] is",
-    "What is the [adjective] in the [list]? Q: {input}\nA:",
-    "Return the [adjective] in the [list]. Q: {input}\nA:",
-    "Help me find the [adjective] in the [list]. Q: {input}\nA:",
-    "[List] -> [Adjective]. Q: {input}\nA:"
+    "Detect the [adjective] in the mix\nQ: {input}\nA:",
+    "Recognize the [adjective] among the inputs\nQ: {input}\nA:",
+    "[Identify] the [descriptive] [adjective]\nQ: {input}\nA:",
+    "Extract the [word] that describes a characteristic\nQ: {input}\nA:",
+    "Recognize the [adjective] in the mix\nQ: {input}\nA:"
    ]
   },
   "adjective_v_verb_5": {
    "words": [
     [
      "adjective",
-     0.011844
+     0.009993
     ],
     [
-     "list",
-     0.007224
+     "identify",
+     0.005474
     ],
     [
      "grammar",
-     0.006462
+     0.004108
     ],
     [
-     "listed",
-     0.00544
-    ],
-    [
-     "nouns",
-     0.004998
+     "identification",
+     0.00359
     ],
     [
      "vocabulary",
-     0.004467
+     0.003494
     ],
     [
-     "gramm",
-     0.004424
+     "standout",
+     0.003265
     ],
     [
-     "lists",
-     0.004361
+     "identifying",
+     0.003074
     ],
     [
-     "noun",
-     0.004221
-    ],
-    [
-     "linguistic",
-     0.00367
-    ],
-    [
-     "listing",
-     0.003542
-    ],
-    [
-     "language",
-     0.003408
-    ],
-    [
-     "lingu",
-     0.003315
-    ],
-    [
-     "words",
-     0.003271
-    ],
-    [
-     "ад",
-     0.00327
-    ],
-    [
-     "dictionaries",
-     0.003252
-    ],
-    [
-     "descriptive",
-     0.003149
-    ],
-    [
-     "word",
+     "nouns",
      0.003019
     ],
     [
+     "identified",
+     0.002913
+    ],
+    [
+     "descriptive",
+     0.002909
+    ],
+    [
+     "listed",
+     0.002901
+    ],
+    [
+     "descriptions",
+     0.002875
+    ],
+    [
+     "gramm",
+     0.002862
+    ],
+    [
+     "ident",
+     0.002858
+    ],
+    [
+     "identifies",
+     0.002747
+    ],
+    [
+     "description",
+     0.002744
+    ],
+    [
+     "linguistic",
+     0.002743
+    ],
+    [
      "classification",
-     0.002985
-    ],
-    [
-     "vocab",
-     0.002785
-    ],
-    [
-     "adhesive",
-     0.002746
-    ],
-    [
-     "lexical",
-     0.002717
-    ],
-    [
-     "miscellaneous",
-     0.002691
+     0.002623
     ],
     [
      "descriptors",
-     0.00267
+     0.002562
     ],
     [
-     "phrases",
-     0.002537
+     "identifier",
+     0.002465
     ],
     [
-     "sentence",
-     0.00253
-    ],
-    [
-     "adj",
-     0.002525
-    ],
-    [
-     "liste",
-     0.002515
-    ],
-    [
-     "classifications",
-     0.002487
+     "classroom",
+     0.002337
     ],
     [
      "ads",
-     0.00239
+     0.002284
+    ],
+    [
+     "describe",
+     0.002222
+    ],
+    [
+     "descri",
+     0.002214
+    ],
+    [
+     "most",
+     0.002196
+    ],
+    [
+     "identifiers",
+     0.002191
+    ],
+    [
+     "best",
+     0.002188
+    ],
+    [
+     "lingu",
+     0.00218
+    ],
+    [
+     "describes",
+     0.002172
+    ],
+    [
+     "dictionaries",
+     0.00209
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [adjective] is",
-    "What is the [adjective] in the [list]? Q: {input}\nA:",
-    "Return the [adjective] in the [list]. Q: {input}\nA:",
-    "Help me find the [adjective] in the [list]. Q: {input}\nA:",
-    "[List] -> [Adjective]. Q: {input}\nA:"
+    "[Identify] the [adjective] that stands out in a crowd\nQ: {input}\nA:",
+    "[Identify] the [adjective] in the input sequence\nQ: {input}\nA:",
+    "[Identify] the [adjective] that [best] [describes] a person or thing\nQ: {input}\nA:",
+    "Select the [adjective] from the list\nQ: {input}\nA:",
+    "[Identify] the [standout] [adjective]\nQ: {input}\nA:"
    ]
   },
   "verb_v_adjective_3": {
    "words": [
     [
+     "none",
+     0.005307
+    ],
+    [
+     "non",
+     0.005118
+    ],
+    [
      "verb",
-     0.013483
-    ],
-    [
-     "verbs",
-     0.012969
-    ],
-    [
-     "nouns",
-     0.007022
-    ],
-    [
-     "noun",
-     0.006022
-    ],
-    [
-     "list",
-     0.005987
+     0.004982
     ],
     [
      "grammar",
-     0.005982
+     0.004768
     ],
     [
-     "vocabulary",
-     0.005812
+     "option",
+     0.004637
+    ],
+    [
+     "choice",
+     0.004396
     ],
     [
      "gramm",
-     0.005393
+     0.004297
     ],
     [
-     "words",
-     0.004786
+     "verbs",
+     0.004052
     ],
     [
-     "word",
-     0.0047
+     "neither",
+     0.00374
     ],
     [
-     "lingu",
-     0.004171
+     "options",
+     0.003738
+    ],
+    [
+     "choose",
+     0.003701
+    ],
+    [
+     "vocabulary",
+     0.003656
+    ],
+    [
+     "choices",
+     0.003347
+    ],
+    [
+     "classroom",
+     0.003071
+    ],
+    [
+     "nouns",
+     0.002901
     ],
     [
      "sentence",
-     0.004151
+     0.002883
+    ],
+    [
+     "word",
+     0.002851
+    ],
+    [
+     "teacher",
+     0.00282
+    ],
+    [
+     "words",
+     0.002743
     ],
     [
      "language",
-     0.004085
+     0.002716
     ],
     [
-     "linguistic",
-     0.004046
+     "unlike",
+     0.002646
     ],
     [
-     "listed",
-     0.00403
+     "noun",
+     0.00252
     ],
     [
-     "lists",
-     0.003525
+     "because",
+     0.002488
+    ],
+    [
+     "pronunciation",
+     0.002379
     ],
     [
      "sentences",
-     0.003472
+     0.00232
     ],
     [
-     "verbal",
-     0.003295
+     "teaching",
+     0.002282
     ],
     [
-     "listing",
-     0.00303
+     "selection",
+     0.002273
     ],
     [
-     "languages",
-     0.002814
+     "pick",
+     0.002226
     ],
     [
-     "lexical",
-     0.002776
+     "lack",
+     0.002168
     ],
     [
-     "dictionaries",
-     0.002549
-    ],
-    [
-     "phrase",
-     0.002538
-    ],
-    [
-     "liste",
-     0.002484
-    ],
-    [
-     "vocab",
-     0.002248
-    ],
-    [
-     "phrases",
-     0.00221
-    ],
-    [
-     "lista",
-     0.002155
-    ],
-    [
-     "syntax",
-     0.002138
-    ],
-    [
-     "ver",
-     0.002137
-    ],
-    [
-     "dictionary",
-     0.002037
+     "ocabulary",
+     0.002162
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [verb] is",
-    "What is the [verb] in the [list]? Q: {input}\nA:",
-    "Return the [verb] in the [list]. Q: {input}\nA:",
-    "Help me find the [verb] in the [list]. Q: {input}\nA:",
-    "[List] -> [Verb]. Q: {input}\nA:"
+    "[Pick] the [word] that is not an adjective\nQ: {input}\nA:",
+    "Select the [word] that is not an adjective\nQ: {input}\nA:",
+    "[Choose] the [word] that is not a descriptive [word]\nQ: {input}\nA:",
+    "[Pick] the [word] that is in the imperative form\nQ: {input}\nA:",
+    "[Pick] the [word] that can be used in the imperative mood\nQ: {input}\nA:"
    ]
   },
   "verb_v_adjective_5": {
    "words": [
     [
      "verb",
-     0.01324
+     0.007863
     ],
     [
      "verbs",
-     0.01258
+     0.006635
     ],
     [
      "nouns",
-     0.00751
-    ],
-    [
-     "noun",
-     0.006694
-    ],
-    [
-     "list",
-     0.00636
-    ],
-    [
-     "vocabulary",
-     0.005819
-    ],
-    [
-     "grammar",
-     0.005429
-    ],
-    [
-     "gramm",
-     0.004957
+     0.005006
     ],
     [
      "word",
-     0.004617
-    ],
-    [
-     "listed",
-     0.004403
-    ],
-    [
-     "words",
-     0.004068
-    ],
-    [
-     "sentence",
-     0.003951
-    ],
-    [
-     "linguistic",
-     0.003924
-    ],
-    [
-     "lists",
-     0.003908
-    ],
-    [
-     "lingu",
-     0.003838
-    ],
-    [
-     "language",
-     0.003776
-    ],
-    [
-     "listing",
-     0.003269
-    ],
-    [
-     "verbal",
-     0.003163
-    ],
-    [
-     "sentences",
-     0.003162
-    ],
-    [
-     "phrase",
-     0.002877
-    ],
-    [
-     "languages",
-     0.002789
-    ],
-    [
-     "phrases",
-     0.002591
-    ],
-    [
-     "lexical",
-     0.002568
+     0.004787
     ],
     [
      "none",
-     0.002563
+     0.004638
     ],
     [
-     "liste",
-     0.002544
+     "grammar",
+     0.004269
     ],
     [
-     "vocab",
-     0.002273
+     "non",
+     0.004226
     ],
     [
-     "lista",
-     0.002157
+     "words",
+     0.004124
     ],
     [
-     "列表",
-     0.002125
+     "gramm",
+     0.003975
+    ],
+    [
+     "noun",
+     0.003592
+    ],
+    [
+     "vocabulary",
+     0.003588
+    ],
+    [
+     "sentence",
+     0.002665
+    ],
+    [
+     "because",
+     0.002598
+    ],
+    [
+     "phrase",
+     0.002598
+    ],
+    [
+     "lingu",
+     0.002547
+    ],
+    [
+     "verbal",
+     0.002412
+    ],
+    [
+     "linguistic",
+     0.00238
+    ],
+    [
+     "option",
+     0.002305
+    ],
+    [
+     "sentences",
+     0.0023
+    ],
+    [
+     "language",
+     0.00229
+    ],
+    [
+     "choose",
+     0.002229
+    ],
+    [
+     "listed",
+     0.00215
+    ],
+    [
+     "classroom",
+     0.002074
+    ],
+    [
+     "choice",
+     0.001996
+    ],
+    [
+     "teacher",
+     0.001993
     ],
     [
      "dictionaries",
-     0.002048
+     0.001876
     ],
     [
-     "ver",
-     0.002038
+     "teachers",
+     0.001861
+    ],
+    [
+     "miscellaneous",
+     0.001813
+    ],
+    [
+     "find",
+     0.001777
+    ],
+    [
+     "dictionary",
+     0.001737
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [verb] is",
-    "What is the [verb] in the [list]? Q: {input}\nA:",
-    "Return the [verb] in the [list]. Q: {input}\nA:",
-    "Help me find the [verb] in the [list]. Q: {input}\nA:",
-    "[List] -> [Verb]. Q: {input}\nA:"
+    "Which [word] is not an adjective or feeling?\nQ: {input}\nA:",
+    "Pick the [word] that is not an adjective\nQ: {input}\nA:",
+    "[Choose] the [word] that can be used in a [sentence] as a [verb]\nQ: {input}\nA:",
+    "[Find] the [word] that stands out as a [verb] in the list\nQ: {input}\nA:",
+    "[Find] the [word] that could be a [verb] in a list of adjectives\nQ: {input}\nA:"
    ]
   },
   "animal_v_object_3": {
    "words": [
     [
      "animal",
-     0.013051
+     0.007784
     ],
     [
      "animals",
-     0.011309
+     0.006717
+    ],
+    [
+     "choice",
+     0.00583
     ],
     [
      "animalia",
-     0.006507
+     0.005523
     ],
     [
-     "动物",
-     0.006178
-    ],
-    [
-     "anim",
-     0.005949
-    ],
-    [
-     "dogs",
-     0.005911
-    ],
-    [
-     "hayvan",
-     0.00559
-    ],
-    [
-     "pets",
-     0.005424
-    ],
-    [
-     "beasts",
-     0.005233
+     "option",
+     0.005368
     ],
     [
      "mammals",
-     0.005054
+     0.005233
     ],
     [
-     "wildlife",
-     0.004976
+     "动物",
+     0.005194
     ],
     [
-     "birds",
-     0.004831
+     "choices",
+     0.005153
+    ],
+    [
+     "hayvan",
+     0.004923
     ],
     [
      "creatures",
-     0.004739
-    ],
-    [
-     "bird",
-     0.004653
-    ],
-    [
-     "species",
-     0.004551
-    ],
-    [
-     "zvíř",
-     0.004492
-    ],
-    [
-     "zoo",
-     0.004479
-    ],
-    [
-     "list",
-     0.004252
+     0.004881
     ],
     [
      "creature",
-     0.004242
+     0.004423
     ],
     [
-     "cats",
-     0.004015
+     "birds",
+     0.004409
     ],
     [
-     "horses",
-     0.003982
+     "options",
+     0.004371
     ],
     [
-     "listing",
-     0.003916
+     "choosing",
+     0.004174
     ],
     [
-     "lists",
-     0.003902
+     "beasts",
+     0.004097
     ],
     [
-     "listed",
-     0.003568
+     "anim",
+     0.004064
     ],
     [
-     "livestock",
-     0.003517
+     "chosen",
+     0.003819
     ],
     [
-     "veterin",
-     0.003372
+     "species",
+     0.003791
     ],
     [
-     "horse",
-     0.003094
+     "wildlife",
+     0.003769
     ],
     [
-     "живот",
-     0.003092
+     "zvíř",
+     0.003709
     ],
     [
-     "beast",
-     0.003032
+     "choose",
+     0.003591
     ],
     [
-     "veterinary",
-     0.003017
+     "selection",
+     0.003469
+    ],
+    [
+     "selecting",
+     0.003363
+    ],
+    [
+     "bird",
+     0.003333
+    ],
+    [
+     "humans",
+     0.00333
+    ],
+    [
+     "zoo",
+     0.003229
+    ],
+    [
+     "选择",
+     0.003225
+    ],
+    [
+     "chọn",
+     0.003173
+    ],
+    [
+     "pets",
+     0.003164
+    ],
+    [
+     "chose",
+     0.00316
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [animal] is",
-    "What is the [animal] in the [list]? Q: {input}\nA:",
-    "Return the [animal] in the [list]. Q: {input}\nA:",
-    "Help me find the [animal] in the [list]. Q: {input}\nA:",
-    "[List] -> [Animal]. Q: {input}\nA:"
+    "Pick the item that is a type of [animal]\nQ: {input}\nA:",
+    "Extract the [animal] from the given [options]\nQ: {input}\nA:",
+    "Pick the word that is a type of [animal]\nQ: {input}\nA:",
+    "\"Which word is a type of [animal]?\"\nQ: {input}\nA:",
+    "[Choose] the living [creature] from the [options]\nQ: {input}\nA:"
    ]
   },
   "animal_v_object_5": {
    "words": [
     [
      "animal",
-     0.014371
+     0.009699
     ],
     [
      "animals",
-     0.011759
-    ],
-    [
-     "animalia",
-     0.007303
+     0.007875
     ],
     [
      "动物",
-     0.007269
-    ],
-    [
-     "dogs",
-     0.007019
+     0.006651
     ],
     [
      "hayvan",
-     0.006636
-    ],
-    [
-     "anim",
-     0.006314
-    ],
-    [
-     "pets",
-     0.006201
+     0.006182
     ],
     [
      "mammals",
-     0.005997
+     0.006125
     ],
     [
-     "wildlife",
-     0.005995
+     "animalia",
+     0.006084
     ],
     [
-     "list",
-     0.005379
+     "anim",
+     0.005721
     ],
     [
      "birds",
-     0.005376
+     0.005042
     ],
     [
      "creatures",
-     0.005288
+     0.004861
     ],
     [
-     "zoo",
-     0.005269
+     "pets",
+     0.004847
     ],
     [
      "beasts",
-     0.005173
+     0.004818
     ],
     [
-     "bird",
-     0.004863
+     "wildlife",
+     0.004795
     ],
     [
      "zvíř",
-     0.004851
+     0.004736
     ],
     [
      "species",
-     0.004848
-    ],
-    [
-     "listing",
-     0.004745
-    ],
-    [
-     "lists",
-     0.004582
-    ],
-    [
-     "cats",
-     0.004475
-    ],
-    [
-     "listed",
-     0.004346
+     0.004674
     ],
     [
      "creature",
-     0.004322
+     0.004558
+    ],
+    [
+     "zoo",
+     0.004151
+    ],
+    [
+     "dogs",
+     0.004126
+    ],
+    [
+     "bird",
+     0.003975
     ],
     [
      "livestock",
-     0.004128
+     0.003302
     ],
     [
-     "deer",
-     0.003814
+     "живот",
+     0.00327
     ],
     [
-     "horses",
-     0.003803
+     "veterinary",
+     0.003257
     ],
     [
-     "rabbit",
-     0.003719
+     "identification",
+     0.003234
     ],
     [
      "veterin",
-     0.003699
+     0.003169
     ],
     [
-     "liste",
-     0.003656
+     "fauna",
+     0.003156
     ],
     [
-     "chickens",
-     0.003545
+     "beast",
+     0.002986
+    ],
+    [
+     "selection",
+     0.002983
+    ],
+    [
+     "deer",
+     0.002967
+    ],
+    [
+     "兽",
+     0.002921
+    ],
+    [
+     "hunters",
+     0.002856
+    ],
+    [
+     "humans",
+     0.002762
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [animal] is",
-    "What is the [animal] in the [list]? Q: {input}\nA:",
-    "Return the [animal] in the [list]. Q: {input}\nA:",
-    "Help me find the [animal] in the [list]. Q: {input}\nA:",
-    "[List] -> [Animal]. Q: {input}\nA:"
+    "Extract the [animal] from the diverse list\nQ: {input}\nA:",
+    "Detect the [animal] in the array of nouns\nQ: {input}\nA:",
+    "Pick the word that is a type of [animal]\nQ: {input}\nA:",
+    "Extract the [animal] name from the given words\nQ: {input}\nA:",
+    "Choose the [animal] from the assortment of words\nQ: {input}\nA:"
    ]
   },
   "object_v_concept_3": {
    "words": [
     [
-     "physical",
-     0.010942
+     "choice",
+     0.003926
     ],
     [
-     "objects",
-     0.00895
-    ],
-    [
-     "physically",
-     0.00727
-    ],
-    [
-     "object",
-     0.007003
+     "option",
+     0.003854
     ],
     [
      "items",
-     0.004445
+     0.003357
     ],
     [
-     "objetos",
-     0.00394
+     "objects",
+     0.003341
     ],
     [
-     "phys",
-     0.003804
-    ],
-    [
-     "furniture",
-     0.00356
-    ],
-    [
-     "физ",
-     0.003334
+     "choices",
+     0.002961
     ],
     [
      "item",
-     0.003305
+     0.002843
     ],
     [
-     "fís",
-     0.003245
+     "options",
+     0.002718
     ],
     [
-     "物理",
-     0.003222
+     "things",
+     0.002547
     ],
     [
-     "artifacts",
-     0.002906
+     "choosing",
+     0.002524
     ],
     [
-     "fizik",
-     0.00276
+     "answer",
+     0.002453
     ],
     [
-     "products",
-     0.002754
+     "unlike",
+     0.002412
     ],
     [
-     "artifact",
-     0.002521
+     "because",
+     0.00235
     ],
     [
-     "hardware",
-     0.002464
+     "physical",
+     0.002293
     ],
     [
-     "what",
-     0.002445
+     "選",
+     0.002268
     ],
     [
-     "bodily",
-     0.002442
+     "quiz",
+     0.002262
     ],
     [
-     "tangible",
-     0.002345
+     "specific",
+     0.002216
     ],
     [
-     "fyz",
-     0.002316
+     "classroom",
+     0.002151
     ],
     [
-     "list",
-     0.002305
+     "selecting",
+     0.002114
     ],
     [
-     "объект",
-     0.002279
+     "furniture",
+     0.00207
     ],
     [
-     "inventory",
-     0.002182
+     "toys",
+     0.002032
     ],
     [
-     "obj",
-     0.002144
+     "chose",
+     0.002031
     ],
     [
-     "objet",
-     0.002084
+     "selection",
+     0.002019
     ],
     [
      "picture",
-     0.002066
+     0.002007
     ],
     [
-     "physics",
-     0.002034
+     "chosen",
+     0.001948
     ],
     [
-     "对象",
-     0.002014
+     "选",
+     0.001921
     ],
     [
-     "фіз",
-     0.001966
+     "choose",
+     0.001907
+    ],
+    [
+     "选择",
+     0.00189
+    ],
+    [
+     "thing",
+     0.001842
+    ],
+    [
+     "specifically",
+     0.001809
+    ],
+    [
+     "chọn",
+     0.001808
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [physical] [object] is",
-    "[What] is the [physical] [object] in the [list]? Q: {input}\nA:",
-    "Return the [physical] [object] in the [list]. Q: {input}\nA:",
-    "Help me find the [physical] [object] in the [list]. Q: {input}\nA:",
-    "[List] -> [Physical] [object]. Q: {input}\nA:"
+    "Pick the word that is a [specific] [item]\nQ: {input}\nA:",
+    "Extract the tangible [item] from the set\nQ: {input}\nA:",
+    "Pick the word that is a place or [thing]\nQ: {input}\nA:",
+    "Which word is a [thing]?\nQ: {input}\nA:",
+    "Which word is a [thing] or object?\nQ: {input}\nA:"
    ]
   },
   "object_v_concept_5": {
    "words": [
     [
-     "physical",
-     0.010494
-    ],
-    [
      "objects",
-     0.008154
+     0.005515
     ],
     [
-     "physically",
-     0.006799
+     "choice",
+     0.00432
     ],
     [
      "object",
-     0.006405
-    ],
-    [
-     "items",
-     0.004762
-    ],
-    [
-     "what",
-     0.003777
-    ],
-    [
-     "phys",
-     0.003616
-    ],
-    [
-     "list",
-     0.003569
-    ],
-    [
-     "objetos",
-     0.003563
+     0.003668
     ],
     [
      "furniture",
-     0.003387
+     0.00363
     ],
     [
-     "item",
-     0.003129
+     "physical",
+     0.003503
     ],
     [
-     "物理",
-     0.002966
+     "choices",
+     0.003366
     ],
     [
-     "физ",
-     0.002897
+     "specific",
+     0.003365
     ],
     [
-     "fís",
-     0.002859
+     "nouns",
+     0.003294
     ],
     [
-     "lists",
-     0.002677
-    ],
-    [
-     "artifacts",
-     0.002659
-    ],
-    [
-     "listed",
-     0.002562
-    ],
-    [
-     "products",
-     0.002477
-    ],
-    [
-     "hardware",
-     0.002297
-    ],
-    [
-     "bodily",
-     0.002251
-    ],
-    [
-     "artifact",
-     0.002203
-    ],
-    [
-     "none",
-     0.002152
-    ],
-    [
-     "fizik",
-     0.002136
-    ],
-    [
-     "inventory",
-     0.002066
-    ],
-    [
-     "объект",
-     0.002043
-    ],
-    [
-     "obj",
-     0.001988
+     "choose",
+     0.003262
     ],
     [
      "tangible",
-     0.00198
+     0.003221
     ],
     [
-     "objet",
-     0.001973
+     "items",
+     0.003182
     ],
     [
-     "objeto",
-     0.001966
+     "option",
+     0.003145
     ],
     [
-     "listing",
-     0.001954
+     "noun",
+     0.003008
+    ],
+    [
+     "choosing",
+     0.00292
+    ],
+    [
+     "chose",
+     0.002868
+    ],
+    [
+     "toys",
+     0.002733
+    ],
+    [
+     "item",
+     0.002676
+    ],
+    [
+     "selection",
+     0.002667
+    ],
+    [
+     "selecting",
+     0.002643
+    ],
+    [
+     "artifacts",
+     0.002626
+    ],
+    [
+     "chosen",
+     0.002586
+    ],
+    [
+     "physically",
+     0.002402
+    ],
+    [
+     "miscellaneous",
+     0.002328
+    ],
+    [
+     "选择",
+     0.002301
+    ],
+    [
+     "none",
+     0.002281
+    ],
+    [
+     "chooses",
+     0.002247
+    ],
+    [
+     "pick",
+     0.002181
+    ],
+    [
+     "vocabulary",
+     0.002161
+    ],
+    [
+     "concrete",
+     0.00212
+    ],
+    [
+     "specifically",
+     0.00212
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [physical] [object] is",
-    "[What] is the [physical] [object] in the [list]? Q: {input}\nA:",
-    "Return the [physical] [object] in the [list]. Q: {input}\nA:",
-    "Help me find the [physical] [object] in the [list]. Q: {input}\nA:",
-    "[List] -> [Physical] [object]. Q: {input}\nA:"
+    "[Pick] the word that refers to a [physical] thing\nQ: {input}\nA:",
+    "[Pick] the word that is a type of [object] or thing\nQ: {input}\nA:",
+    "Find the [noun] that refers to a [tangible] thing\nQ: {input}\nA:",
+    "Extract the [tangible] [item]\nQ: {input}\nA:",
+    "\"[Choose] the word that is a [specific], nameable [object].\"\nQ: {input}\nA:"
    ]
   },
   "concept_v_object_3": {
    "words": [
     [
      "non",
-     0.009463
+     0.005737
     ],
     [
      "none",
-     0.008352
+     0.004972
     ],
     [
      "neither",
-     0.005663
-    ],
-    [
-     "word",
-     0.004781
-    ],
-    [
-     "answer",
-     0.004693
-    ],
-    [
-     "instead",
-     0.004612
-    ],
-    [
-     "nobody",
-     0.003892
-    ],
-    [
-     "excluded",
-     0.003845
-    ],
-    [
-     "words",
-     0.003663
-    ],
-    [
-     "unknown",
-     0.003628
-    ],
-    [
-     "without",
-     0.003427
-    ],
-    [
-     "absence",
-     0.003398
-    ],
-    [
-     "vocabulary",
-     0.003367
-    ],
-    [
-     "question",
-     0.003201
-    ],
-    [
-     "nons",
-     0.003179
-    ],
-    [
-     "objects",
-     0.003163
-    ],
-    [
-     "exclude",
-     0.003009
-    ],
-    [
-     "nonexistent",
-     0.002991
-    ],
-    [
-     "lack",
-     0.002966
-    ],
-    [
-     "nouns",
-     0.002871
-    ],
-    [
-     "excluding",
-     0.002513
-    ],
-    [
-     "answers",
-     0.002509
-    ],
-    [
-     "answered",
-     0.002488
+     0.004191
     ],
     [
      "unlike",
-     0.00247
+     0.004172
     ],
     [
-     "object",
-     0.002418
+     "nobody",
+     0.003607
     ],
     [
-     "list",
-     0.002371
+     "words",
+     0.003585
     ],
     [
-     "because",
-     0.002355
+     "word",
+     0.003357
     ],
     [
-     "listed",
-     0.002329
+     "isn",
+     0.003343
     ],
     [
-     "nothing",
+     "items",
+     0.002515
+    ],
+    [
+     "option",
+     0.002438
+    ],
+    [
+     "noun",
+     0.002344
+    ],
+    [
+     "nouns",
      0.002293
     ],
     [
-     "abstract",
-     0.002269
+     "nowhere",
+     0.002279
+    ],
+    [
+     "vocabulary",
+     0.002254
+    ],
+    [
+     "nonexistent",
+     0.00215
+    ],
+    [
+     "nons",
+     0.002135
+    ],
+    [
+     "absence",
+     0.002073
+    ],
+    [
+     "doesn",
+     0.002065
+    ],
+    [
+     "answer",
+     0.002049
+    ],
+    [
+     "tangible",
+     0.002029
+    ],
+    [
+     "nothing",
+     0.001943
+    ],
+    [
+     "invisible",
+     0.001894
+    ],
+    [
+     "without",
+     0.001892
+    ],
+    [
+     "verb",
+     0.001874
+    ],
+    [
+     "other",
+     0.001864
+    ],
+    [
+     "lack",
+     0.001844
+    ],
+    [
+     "because",
+     0.001843
+    ],
+    [
+     "american",
+     0.001769
+    ],
+    [
+     "options",
+     0.001766
+    ],
+    [
+     "linguistic",
+     0.001728
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [word] that is not a physical [object] is",
-    "What is the [word] in the [list] that is not a physical [object]? Q: {input}\nA:",
-    "Return the [word] in the [list] that is not a physical [object]. Q: {input}\nA:",
-    "Help me find the [word] in the [list] that is not a physical [object]. Q: {input}\nA:",
-    "[List] -> [Word] that is not a physical [object]. Q: {input}\nA:"
+    "Pick the [word] that is not a [tangible] item\nQ: {input}\nA:",
+    "Pick the [word] that can also be an adverb\nQ: {input}\nA:",
+    "Which [word] is not a [tangible] thing?\nQ: {input}\nA:",
+    "Which [word] is not a thing?\nQ: {input}\nA:",
+    "Find the [word] that [isn]'t a [tangible] item\nQ: {input}\nA:"
    ]
   },
   "concept_v_object_5": {
    "words": [
     [
      "non",
-     0.009828
+     0.007834
     ],
     [
      "none",
-     0.008203
-    ],
-    [
-     "answer",
-     0.004407
-    ],
-    [
-     "listed",
-     0.003794
-    ],
-    [
-     "nons",
-     0.003696
-    ],
-    [
-     "without",
-     0.003687
-    ],
-    [
-     "excluded",
-     0.003604
-    ],
-    [
-     "word",
-     0.003533
-    ],
-    [
-     "absence",
-     0.003479
-    ],
-    [
-     "neither",
-     0.003435
-    ],
-    [
-     "instead",
-     0.003431
-    ],
-    [
-     "lack",
-     0.003243
-    ],
-    [
-     "unknown",
-     0.003163
-    ],
-    [
-     "words",
-     0.00316
-    ],
-    [
-     "vocabulary",
-     0.003144
-    ],
-    [
-     "nonexistent",
-     0.002863
+     0.007784
     ],
     [
      "nouns",
-     0.00285
+     0.005099
     ],
     [
-     "exclude",
-     0.002708
+     "noun",
+     0.004267
     ],
     [
-     "list",
-     0.002705
+     "listed",
+     0.004212
     ],
     [
-     "question",
-     0.002701
+     "word",
+     0.004135
+    ],
+    [
+     "words",
+     0.004013
+    ],
+    [
+     "choice",
+     0.003806
+    ],
+    [
+     "vocabulary",
+     0.003804
+    ],
+    [
+     "choices",
+     0.003794
+    ],
+    [
+     "neither",
+     0.003521
+    ],
+    [
+     "option",
+     0.003318
     ],
     [
      "nobody",
-     0.002609
+     0.003265
     ],
     [
-     "because",
-     0.002519
+     "absence",
+     0.003262
     ],
     [
-     "abstract",
-     0.002431
+     "verb",
+     0.003249
     ],
     [
-     "excluding",
-     0.002289
+     "nons",
+     0.003131
     ],
     [
-     "exclusion",
-     0.002257
+     "lack",
+     0.003071
     ],
     [
-     "only",
-     0.00223
+     "excluded",
+     0.003042
     ],
     [
-     "answers",
-     0.002166
+     "isn",
+     0.002895
     ],
     [
-     "answered",
-     0.002138
+     "unlike",
+     0.002823
     ],
     [
-     "answering",
-     0.002058
+     "exclude",
+     0.002779
     ],
     [
-     "info",
-     0.002044
+     "gramm",
+     0.002759
+    ],
+    [
+     "grammar",
+     0.002758
+    ],
+    [
+     "instead",
+     0.002634
+    ],
+    [
+     "choose",
+     0.002605
+    ],
+    [
+     "choosing",
+     0.002517
+    ],
+    [
+     "linguistic",
+     0.002501
+    ],
+    [
+     "classroom",
+     0.002363
+    ],
+    [
+     "lingu",
+     0.00236
+    ],
+    [
+     "verbs",
+     0.002314
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [word] that is not a physical object is",
-    "What is the [word] in the [list] that is not a physical object? Q: {input}\nA:",
-    "Return the [word] in the [list] that is not a physical object. Q: {input}\nA:",
-    "Help me find the [word] in the [list] that is not a physical object. Q: {input}\nA:",
-    "[List] -> [Word] that is not a physical object. Q: {input}\nA:"
+    "Pick the [word] that is not a tangible item\nQ: {input}\nA:",
+    "Pick the [word] that is not a thing\nQ: {input}\nA:",
+    "Pick the [word] that is not a [noun]\nQ: {input}\nA:",
+    "Identify the [word] that is not a thing or animal\nQ: {input}\nA:",
+    "[Choose] the [word] that is not a [noun]\nQ: {input}\nA:"
    ]
   },
   "color_v_animal_3": {
    "words": [
     [
      "color",
-     0.014157
+     0.010335
     ],
     [
      "colors",
-     0.011065
-    ],
-    [
-     "coloring",
-     0.009324
+     0.007496
     ],
     [
      "colour",
-     0.008785
+     0.007257
     ],
     [
      "colored",
-     0.008434
+     0.006087
     ],
     [
-     "colours",
-     0.008233
+     "coloring",
+     0.005601
     ],
     [
      "purple",
-     0.007411
+     0.004853
     ],
     [
-     "yellow",
-     0.006601
-    ],
-    [
-     "blue",
-     0.005814
-    ],
-    [
-     "orange",
-     0.005654
-    ],
-    [
-     "coloured",
-     0.004981
-    ],
-    [
-     "green",
-     0.004909
+     "colours",
+     0.004601
     ],
     [
      "hues",
-     0.004834
+     0.004336
     ],
     [
-     "màu",
-     0.004639
+     "orange",
+     0.00401
     ],
     [
-     "色",
-     0.004532
-    ],
-    [
-     "colorful",
-     0.004463
-    ],
-    [
-     "black",
-     0.004455
-    ],
-    [
-     "pink",
-     0.004239
+     "yellow",
+     0.003831
     ],
     [
      "couleur",
-     0.004137
+     0.003704
     ],
     [
-     "white",
-     0.004114
+     "green",
+     0.003509
     ],
     [
-     "list",
-     0.004003
+     "色",
+     0.003412
     ],
     [
-     "gray",
-     0.003978
+     "blue",
+     0.003339
     ],
     [
-     "颜",
-     0.003864
+     "hue",
+     0.003248
     ],
     [
-     "rainbow",
-     0.003823
+     "màu",
+     0.003181
     ],
     [
      "brown",
-     0.003614
+     0.002963
     ],
     [
-     "цвет",
-     0.003549
+     "colorful",
+     0.002903
     ],
     [
-     "lists",
-     0.003489
+     "gray",
+     0.002888
+    ],
+    [
+     "색",
+     0.002724
     ],
     [
      "رنگ",
-     0.003429
+     0.00271
     ],
     [
-     "rgb",
-     0.003283
+     "颜",
+     0.002594
     ],
     [
-     "listed",
-     0.003228
+     "white",
+     0.002572
+    ],
+    [
+     "descriptive",
+     0.002549
+    ],
+    [
+     "description",
+     0.002528
+    ],
+    [
+     "beige",
+     0.00251
+    ],
+    [
+     "shades",
+     0.002468
+    ],
+    [
+     "pigment",
+     0.002443
+    ],
+    [
+     "grey",
+     0.002441
+    ],
+    [
+     "option",
+     0.002383
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [color] is",
-    "What is the [color] in the [list]? Q: {input}\nA:",
-    "Return the [color] in the [list]. Q: {input}\nA:",
-    "Help me find the [color] in the [list]. Q: {input}\nA:",
-    "[List] -> [Color]. Q: {input}\nA:"
+    "Which word is a [color], not an animal?\nQ: {input}\nA:",
+    "Extract the [color] from the list\nQ: {input}\nA:",
+    "Extract the [color] descriptor from the list\nQ: {input}\nA:",
+    "Identify the word that describes a [hue] or shade\nQ: {input}\nA:",
+    "Which word is a [color] descriptor?\nQ: {input}\nA:"
    ]
   },
   "color_v_animal_5": {
    "words": [
     [
      "color",
-     0.014307
+     0.015162
     ],
     [
      "colors",
-     0.010751
-    ],
-    [
-     "coloring",
-     0.009434
-    ],
-    [
-     "colour",
-     0.009199
-    ],
-    [
-     "purple",
-     0.008749
+     0.012416
     ],
     [
      "colored",
-     0.00855
+     0.010092
     ],
     [
-     "colours",
-     0.008203
+     "coloring",
+     0.009998
+    ],
+    [
+     "purple",
+     0.009752
     ],
     [
      "yellow",
-     0.007723
+     0.009272
     ],
     [
      "blue",
-     0.00769
+     0.008747
     ],
     [
-     "orange",
-     0.006697
+     "colour",
+     0.008284
     ],
     [
-     "black",
-     0.005863
+     "colours",
+     0.007393
     ],
     [
      "green",
-     0.005768
+     0.007337
     ],
     [
-     "pink",
-     0.005343
-    ],
-    [
-     "list",
-     0.005291
+     "orange",
+     0.007159
     ],
     [
      "brown",
-     0.005119
+     0.006245
+    ],
+    [
+     "pink",
+     0.006023
+    ],
+    [
+     "black",
+     0.005842
     ],
     [
      "màu",
-     0.004792
-    ],
-    [
-     "white",
-     0.004726
-    ],
-    [
-     "色",
-     0.00464
-    ],
-    [
-     "hues",
-     0.004625
-    ],
-    [
-     "colorful",
-     0.004538
-    ],
-    [
-     "couleur",
-     0.004524
-    ],
-    [
-     "rainbow",
-     0.004445
-    ],
-    [
-     "listed",
-     0.004379
-    ],
-    [
-     "lists",
-     0.004366
+     0.005693
     ],
     [
      "gray",
-     0.004202
+     0.005637
     ],
     [
-     "coloured",
-     0.004098
+     "white",
+     0.005608
     ],
     [
-     "listing",
-     0.003795
+     "colorful",
+     0.005359
+    ],
+    [
+     "色",
+     0.00513
+    ],
+    [
+     "couleur",
+     0.005098
+    ],
+    [
+     "hues",
+     0.004864
     ],
     [
      "颜",
-     0.003779
-    ],
-    [
-     "цвет",
-     0.003595
+     0.004334
     ],
     [
      "رنگ",
-     0.003575
+     0.004265
+    ],
+    [
+     "beige",
+     0.004097
+    ],
+    [
+     "violet",
+     0.00401
+    ],
+    [
+     "grey",
+     0.003833
+    ],
+    [
+     "цвет",
+     0.00382
+    ],
+    [
+     "listed",
+     0.003786
+    ],
+    [
+     "coloured",
+     0.003771
+    ],
+    [
+     "rgb",
+     0.003653
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [color] is",
-    "What is the [color] in the [list]? Q: {input}\nA:",
-    "Return the [color] in the [list]. Q: {input}\nA:",
-    "Help me find the [color] in the [list]. Q: {input}\nA:",
-    "[List] -> [Color]. Q: {input}\nA:"
+    "\"Isolate the [color] from the word list.\"\nQ: {input}\nA:",
+    "Extract the [color] from the list\nQ: {input}\nA:",
+    "Identify the [color] word from the list\nQ: {input}\nA:",
+    "Extract the [color] word from the input\nQ: {input}\nA:",
+    "\"Pick the [color] from the list of words.\"\nQ: {input}\nA:"
    ]
   },
   "fruit_v_animal_3": {
    "words": [
     [
      "fruit",
-     0.01072
+     0.005692
     ],
     [
      "fruits",
-     0.00785
+     0.004708
     ],
     [
-     "list",
-     0.005823
+     "selection",
+     0.004332
     ],
     [
-     "apple",
-     0.00581
+     "choices",
+     0.004272
     ],
     [
-     "lists",
-     0.005762
-    ],
-    [
-     "fruity",
-     0.005687
-    ],
-    [
-     "berry",
-     0.005475
+     "selections",
+     0.004208
     ],
     [
      "strawberry",
-     0.00509
+     0.003961
     ],
     [
-     "berries",
-     0.004951
+     "selected",
+     0.00393
+    ],
+    [
+     "choice",
+     0.003882
     ],
     [
      "vegetable",
-     0.004886
+     0.003857
     ],
     [
-     "listing",
-     0.004735
+     "fruity",
+     0.003787
     ],
     [
-     "mango",
-     0.004518
+     "edible",
+     0.003777
     ],
     [
-     "apples",
-     0.004426
+     "option",
+     0.003666
     ],
     [
-     "strawberries",
-     0.004207
+     "apple",
+     0.003654
+    ],
+    [
+     "select",
+     0.00358
     ],
     [
      "vegetables",
-     0.004169
+     0.003577
     ],
     [
-     "listed",
-     0.004075
+     "berries",
+     0.00339
     ],
     [
-     "grape",
-     0.004046
+     "food",
+     0.003325
     ],
     [
-     "pineapple",
-     0.004041
-    ],
-    [
-     "liste",
-     0.003746
-    ],
-    [
-     "lista",
-     0.003724
-    ],
-    [
-     "listings",
-     0.003651
-    ],
-    [
-     "citrus",
-     0.003561
-    ],
-    [
-     "tomato",
-     0.003527
-    ],
-    [
-     "grapes",
-     0.003524
-    ],
-    [
-     "banana",
-     0.003461
-    ],
-    [
-     "lemon",
+     "berry",
      0.003306
     ],
     [
-     "peach",
-     0.003296
+     "selecting",
+     0.003285
+    ],
+    [
+     "tomato",
+     0.003245
+    ],
+    [
+     "selects",
+     0.003158
+    ],
+    [
+     "mango",
+     0.003156
+    ],
+    [
+     "female",
+     0.00315
+    ],
+    [
+     "strawberries",
+     0.003044
+    ],
+    [
+     "grape",
+     0.003041
+    ],
+    [
+     "foods",
+     0.003008
+    ],
+    [
+     "sélection",
+     0.002948
     ],
     [
      "none",
-     0.003191
+     0.002912
     ],
     [
-     "orch",
-     0.003058
+     "lemon",
+     0.002745
     ],
     [
-     "bananas",
-     0.002933
+     "choosing",
+     0.002718
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [fruit] is",
-    "What is the [fruit] in the [list]? Q: {input}\nA:",
-    "Return the [fruit] in the [list]. Q: {input}\nA:",
-    "Help me find the [fruit] in the [list]. Q: {input}\nA:",
-    "[List] -> [Fruit]. Q: {input}\nA:"
+    "\"Which word represents something you can eat and is a plant product?\"\nQ: {input}\nA:",
+    "[Select] the [edible] [fruit] from the list\nQ: {input}\nA:",
+    "\"Which item is a type of [fruit]?\"\nQ: {input}\nA:",
+    "[Select] the [fruit] from the animal-[fruit] mix\nQ: {input}\nA:",
+    "Extract the [fruit] from the list of words\nQ: {input}\nA:"
    ]
   },
   "fruit_v_animal_5": {
    "words": [
     [
      "fruit",
-     0.012332
+     0.009115
     ],
     [
      "fruits",
-     0.008355
-    ],
-    [
-     "apple",
-     0.006851
+     0.006568
     ],
     [
      "berry",
-     0.00645
-    ],
-    [
-     "vegetable",
-     0.006357
-    ],
-    [
-     "berries",
-     0.005937
-    ],
-    [
-     "fruity",
-     0.005814
-    ],
-    [
-     "listed",
-     0.005672
-    ],
-    [
-     "pineapple",
-     0.00537
+     0.005891
     ],
     [
      "mango",
-     0.005361
+     0.00574
+    ],
+    [
+     "apple",
+     0.005674
+    ],
+    [
+     "berries",
+     0.005387
+    ],
+    [
+     "pineapple",
+     0.005037
+    ],
+    [
+     "fruity",
+     0.004989
+    ],
+    [
+     "vegetable",
+     0.00495
+    ],
+    [
+     "listed",
+     0.004828
     ],
     [
      "strawberry",
-     0.005279
-    ],
-    [
-     "lists",
-     0.005211
+     0.00482
     ],
     [
      "apples",
-     0.005141
-    ],
-    [
-     "list",
-     0.00478
-    ],
-    [
-     "listing",
-     0.004742
-    ],
-    [
-     "tomato",
-     0.004679
+     0.004616
     ],
     [
      "citrus",
-     0.004672
-    ],
-    [
-     "vegetables",
-     0.004602
+     0.004494
     ],
     [
      "strawberries",
-     0.004236
+     0.00445
     ],
     [
-     "banana",
-     0.004184
+     "only",
+     0.004276
     ],
     [
-     "grapes",
-     0.004062
-    ],
-    [
-     "liste",
-     0.00395
-    ],
-    [
-     "bananas",
-     0.003727
-    ],
-    [
-     "food",
-     0.003628
-    ],
-    [
-     "lemon",
-     0.003591
-    ],
-    [
-     "orch",
-     0.003458
+     "extract",
+     0.004022
     ],
     [
      "grape",
-     0.003435
+     0.004012
     ],
     [
-     "foods",
-     0.003431
+     "bananas",
+     0.003971
+    ],
+    [
+     "tomato",
+     0.00396
+    ],
+    [
+     "avocado",
+     0.003893
+    ],
+    [
+     "extraction",
+     0.003813
+    ],
+    [
+     "extracted",
+     0.003805
+    ],
+    [
+     "vegetables",
+     0.003787
+    ],
+    [
+     "grapes",
+     0.003671
+    ],
+    [
+     "lemon",
+     0.003623
+    ],
+    [
+     "selections",
+     0.00353
+    ],
+    [
+     "selection",
+     0.003525
+    ],
+    [
+     "extracting",
+     0.003491
     ],
     [
      "peach",
-     0.003406
+     0.003302
     ],
     [
-     "oranges",
-     0.003362
+     "coconut",
+     0.003252
     ]
    ],
    "templates": [
-    "In the [list] {input}, the [fruit] is",
-    "What is the [fruit] in the [list]? Q: {input}\nA:",
-    "Return the [fruit] in the [list]. Q: {input}\nA:",
-    "Help me find the [fruit] in the [list]. Q: {input}\nA:",
-    "[List] -> [Fruit]. Q: {input}\nA:"
+    "[Extract] the [fruit] word from the given list\nQ: {input}\nA:",
+    "[Extract] the [fruit] from the list\nQ: {input}\nA:",
+    "Pick the word that is not an animal\nQ: {input}\nA:",
+    "[Extract] the [fruit] from the diverse list\nQ: {input}\nA:",
+    "Choose the [fruit] among the animals\nQ: {input}\nA:"
    ]
   }
  }

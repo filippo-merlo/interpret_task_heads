@@ -1,12 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-word_length,,0,,0,36,0.0
-word_length,shared,20,inst0,100,36,0.3611111111111111
-word_length,shared,20,inst1,100,36,0.3611111111111111
-word_length,shared,20,inst2,100,36,0.3611111111111111
-word_length,shared,20,inst3,100,36,0.3055555555555556
-word_length,shared,20,inst4,100,36,0.3611111111111111
-word_length,shared,40,inst0,100,36,0.4166666666666667
-word_length,shared,40,inst1,100,36,0.3055555555555556
-word_length,shared,40,inst2,100,36,0.4444444444444444
-word_length,shared,40,inst3,100,36,0.2222222222222222
-word_length,shared,40,inst4,100,36,0.4166666666666667
+task,version,n_heads,n_mean,n_items,accuracy
+word_length,,0,0,245,0.004081632653061225
+word_length,shared,20,100,245,0.20408163265306123
+word_length,shared,40,100,245,0.8979591836734694

@@ -1,12 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-alphabetically_last_3,,0,,0,100,0.01
-alphabetically_last_3,shared,20,inst0,10,100,0.21
-alphabetically_last_3,shared,20,inst1,100,100,0.16
-alphabetically_last_3,shared,20,inst2,100,100,0.11
-alphabetically_last_3,shared,20,inst3,100,100,0.1
-alphabetically_last_3,shared,20,inst4,100,100,0.18
-alphabetically_last_3,shared,40,inst0,10,100,0.18
-alphabetically_last_3,shared,40,inst1,100,100,0.22
-alphabetically_last_3,shared,40,inst2,100,100,0.4
-alphabetically_last_3,shared,40,inst3,100,100,0.13
-alphabetically_last_3,shared,40,inst4,100,100,0.4
+task,version,n_heads,n_mean,n_items,accuracy
+alphabetically_last_3,,0,0,84,0.10714285714285714
+alphabetically_last_3,shared,20,100,84,0.5
+alphabetically_last_3,shared,40,100,84,0.6904761904761905

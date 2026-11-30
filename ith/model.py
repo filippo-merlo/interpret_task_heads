@@ -163,6 +163,27 @@ class LM:
             replies.append(row[:cut])
         return replies
 
+    @torch.no_grad()
+    def answer_ranks(self, rows: list[list[int]], targets: list[int], *, edits: dict | None = None
+                     ) -> tuple[list[int], list[int]]:
+        """For each row, the rank of its target token among the next-token logits at the last position
+        (1 = top, ties counted in the target's favour, as Pham et al.'s ``rank_of_token``) and the top token;
+        ``edits`` as for ``generate_batch``."""
+        from src.hooks import ZinPatcher
+
+        width = max(len(r) for r in rows)
+        pad = min(self.eos)
+        input_ids = torch.tensor([[pad] * (width - len(r)) + r for r in rows], device=self.device)
+        mask = torch.tensor([[0] * (width - len(r)) + [1] * len(r) for r in rows], device=self.device)
+        positions = (mask.cumsum(-1) - 1).clamp(min=0)
+        patcher = ZinPatcher(self.model.layers, edits) if edits else contextlib.nullcontext()
+        with patcher:
+            logits = self.hf(input_ids=input_ids, attention_mask=mask, position_ids=positions, use_cache=False,
+                             logits_to_keep=1).logits[:, -1].float()
+        target = torch.tensor(targets, device=self.device)
+        rank = 1 + (logits > logits.gather(1, target[:, None])).sum(1)
+        return rank.tolist(), logits.argmax(1).tolist()
+
     @staticmethod
     def token_batches(lengths: list[int], max_new_tokens: int, max_rows: int = MAX_ROWS) -> list[range]:
         """Consecutive batches of at most ``max_rows`` rows whose padded prompts plus replies fit
@@ -199,6 +220,28 @@ class LM:
                     return z
                 z = z.clone()
                 z[:, -1, cols] = target.to(z.dtype)
+                return z
+
+            edits[layer] = edit
+        return edits
+
+    def add(self, heads: list[tuple[int, int]], mean_z: torch.Tensor, scale: float) -> dict:
+        """Edits that add ``scale * mean_z`` to each head in ``heads`` at the last prompt token, as Pham et al.
+        steer: the sum is formed in float32 and rounded to the model's dtype."""
+        by_layer: dict[int, list[int]] = {}
+        for layer, head in heads:
+            by_layer.setdefault(layer, []).append(head)
+        edits = {}
+        for layer, layer_heads in by_layer.items():
+            cols = torch.cat([torch.arange(h * self.spec.head_dim, (h + 1) * self.spec.head_dim)
+                              for h in layer_heads]).to(self.device)
+            shift = scale * mean_z[layer].to(self.device, torch.float32)[cols]
+
+            def edit(z, cols=cols, shift=shift):
+                if z.shape[1] == 1:
+                    return z
+                z = z.clone()
+                z[:, -1, cols] = (z[:, -1, cols].float() + shift).to(z.dtype)
                 return z
 
             edits[layer] = edit

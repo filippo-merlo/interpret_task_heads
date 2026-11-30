@@ -1,4 +1,0 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-capitalize_second_letter,,0,,0,20,0.0
-capitalize_second_letter,shared,20,inst0,51,20,0.0
-capitalize_second_letter,shared,40,inst0,51,20,0.0

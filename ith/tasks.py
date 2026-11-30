@@ -6,16 +6,20 @@ Items whose input holds ``;`` or a line break are left out (34 items, none of th
 would break the one-shot and zero-shot prompts.
 
 Prompts are raw text with BOS, built as in Yang et al.'s ``src/Shared_utils/prompt_utils.py``:
-- ``inst0`` ... ``inst4``: five instruction templates per task (``materials/templates.json``), a cloze and
-  four of the form ``"<instruction> Q: {input}\nA:"``. Yang et al.'s first five where they wrote them
-  (marked ``yang``, checked against their ``instruction_dict.json``), ours elsewhere (``ours``). A template
-  may hold the query more than once;
+- ``inst0`` ... ``inst4``: five instruction templates per task. For a task of the study once its instructions
+  are chosen (``ith.instructions``, ``materials/instructions.json``): its five best of Davidson et al.'s
+  instructions, as ``"<instruction>\nQ: {input}\nA:"``. Otherwise those of ``materials/templates.json``: a
+  cloze and four of the form ``"<instruction> Q: {input}\nA:"``, Yang et al.'s first five where they wrote
+  them (marked ``yang``, checked against their ``instruction_dict.json``), ours elsewhere (``ours``). A
+  template may hold the query more than once;
 - ``shot1``: one ``" in: out;"`` example (the previous item in file order, wrapping round) before ``" query:"``;
-- ``zero``: ``" query:"``, the zero-shot prompt that head sets are patched into.
+- ``zero``: ``" query:"``, a zero-shot prompt (unpatched replies only);
+- ``qa``: ``"Q: query\nA:"``, the zero-shot prompt of Pham et al. (2026) that head sets are patched into.
 
-Each task's items are shuffled once (seed 0) and cut into two halves: heads and means come from half A,
-the patched items from half B. Some datasets list an item twice; a half-B item that repeats a half-A item
-exactly (same input and output) is never patched (``copies_of_a``).
+The study (``STUDY``) is the 47 tasks of Pham et al. Each task's items are shuffled once (seed 0) and cut
+70/30 as they cut theirs: part ``A`` (training: heads, task words and means) and part ``B`` (test). Some
+datasets list an item twice; a test item that repeats a training item exactly (same input and output) is
+never patched (``copies_of_a``).
 
 Task words (``materials/task_words.json``): for each version and task, the five templates with the task
 words in brackets. A prompt token is a task word when it overlaps a bracketed span; the query and BOS
@@ -35,11 +39,12 @@ import numpy as np
 from ith import MATERIALS, YANG
 
 TEMPLATES = tuple(f"inst{i}" for i in range(5))
-SHOT1, ZERO = "shot1", "zero"
-WORDINGS = (*TEMPLATES, SHOT1, ZERO)
-VERSIONS = ("tfidf", "yang", "pham")  # sources of the task words; tfidf is the default
+SHOT1, ZERO, QA = "shot1", "zero", "qa"
+WORDINGS = (*TEMPLATES, SHOT1, ZERO)  # the wordings of the behaviour runs (generated replies)
+VERSIONS = ("tfidf",)  # sources of the task words (the Yang and Pham versions were made for the old templates)
 SPLIT_SEED = 0
-CAP = 100  # prompts per mean, and patched items per task
+TEST_SHARE = 0.3  # share of a task's items in the test part, as in Pham et al.
+CAP = 100  # prompts per template whose correctly answered items list the behaviour runs keep
 BATCH = 20  # Yang et al.'s batch size
 # Tasks whose answer is a letter or a word in a given case: their score keeps letter case, since ignoring it
 # would count the input's own letter (or the input itself, for capitalize) as correct.
@@ -61,11 +66,34 @@ def _materials() -> dict:
 
 TASKS = tuple(_materials())
 TYPES = {task: m["type"] for task, m in _materials().items()}
-SIMPLE = tuple(t for t in TASKS if not TYPES[t].startswith("two-hop"))  # the tasks studied so far
+SIMPLE = tuple(t for t in TASKS if not TYPES[t].startswith("two-hop"))
+# The 47 tasks of Pham et al. (2026), App. G (their code's task list): the simple tasks less sentiment, the
+# three person tasks and three alphabetical-order tasks.
+_PHAM = {"antonym", "capitalize", "capitalize_first_letter", "capitalize_last_letter", "capitalize_second_letter",
+         "country-capital", "country-currency", "english-french", "english-german", "english-spanish",
+         "landmark-country", "lowercase_first_letter", "lowercase_last_letter", "national_parks",
+         "next_capital_letter", "next_item", "park-country", "present-past", "prev_item", "product-company",
+         "singular-plural", "synonym", "word_length", "adjective_v_verb_3", "adjective_v_verb_5",
+         "alphabetically_last_3", "animal_v_object_3", "animal_v_object_5", "choose_first_of_3",
+         "choose_first_of_5", "choose_last_of_3", "choose_last_of_5", "choose_middle_of_3", "choose_middle_of_5",
+         "color_v_animal_3", "color_v_animal_5", "concept_v_object_3", "concept_v_object_5",
+         "conll2003_location", "conll2003_organization", "conll2003_person", "fruit_v_animal_3",
+         "fruit_v_animal_5", "object_v_concept_3", "object_v_concept_5", "verb_v_adjective_3",
+         "verb_v_adjective_5"}
+STUDY = tuple(t for t in TASKS if t in _PHAM)
+assert len(STUDY) == 47
+
+
+@functools.cache
+def _instructions() -> dict[str, list[str]]:
+    path = MATERIALS / "instructions.json"
+    return json.loads(path.read_text()) if path.exists() else {}
 
 
 def template_text(task: str, wording: str) -> str:
     """The instruction template ``inst<k>`` of a task, with ``{input}`` where the query goes."""
+    if task in _instructions():
+        return _instructions()[task][TEMPLATES.index(wording)] + "\nQ: {input}\nA:"
     return _materials()[task]["templates"][TEMPLATES.index(wording)]
 
 
@@ -79,27 +107,38 @@ def dataset(task: str) -> list[dict]:
 def prompts(task: str, wording: str) -> tuple[list[str], list[str]]:
     """``(prompts, answers)`` for every item of ``task``, in file order; answers are ``" " + output``."""
     data = dataset(task)
+    if wording == QA:
+        return [f"Q: {d['input']}\nA:" for d in data], [" " + d["output"] for d in data]
     if wording == ZERO:
         return [" " + d["input"] + ":" for d in data], [" " + d["output"] for d in data]
     if wording == SHOT1:
         texts = [f" {data[i - 1]['input']}: {data[i - 1]['output']}; {data[i]['input']}:" for i in range(len(data))]
         return texts, [" " + d["output"] for d in data]
     text = template_text(task, wording)
-    return [text.format(input=d["input"]) for d in data], [" " + d["output"] for d in data]
+    return [text.replace("{input}", d["input"]) for d in data], [" " + d["output"] for d in data]
 
 
 @functools.cache
 def split(task: str) -> dict[str, list[int]]:
-    """Half ``A`` (identification) and half ``B`` (test), item ids sorted; A gets one more when odd."""
+    """Part ``A`` (training) and part ``B`` (test, ``TEST_SHARE`` of the items rounded up), ids sorted."""
     n = len(dataset(task))
     order = np.random.default_rng(SPLIT_SEED).permutation(n)
-    cut = (n + 1) // 2
+    cut = n - int(np.ceil(TEST_SHARE * n))
     return {"A": sorted(map(int, order[:cut])), "B": sorted(map(int, order[cut:]))}
+
+
+def answer_token(tokenizer, prompt: str, answer: str) -> int:
+    """The answer's first token in context: the first token of ``prompt + answer`` past those of ``prompt``
+    (Pham et al.'s ``get_answer_id``)."""
+    source = tokenizer(prompt).input_ids
+    target = tokenizer(prompt + answer).input_ids
+    assert target[:len(source)] == source and len(target) > len(source), (prompt, answer)
+    return target[len(source)]
 
 
 @functools.cache
 def copies_of_a(task: str) -> frozenset[int]:
-    """Items of half B that repeat an item of half A exactly (same input and output)."""
+    """Test items that repeat a training item exactly (same input and output)."""
     data, halves = dataset(task), split(task)
     seen = {(data[i]["input"], data[i]["output"]) for i in halves["A"]}
     return frozenset(i for i in halves["B"] if (data[i]["input"], data[i]["output"]) in seen)

@@ -1,12 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-animal_v_object_5,,0,,0,100,0.0
-animal_v_object_5,shared,20,inst0,100,100,0.12
-animal_v_object_5,shared,20,inst1,100,100,0.59
-animal_v_object_5,shared,20,inst2,100,100,0.7
-animal_v_object_5,shared,20,inst3,100,100,0.36
-animal_v_object_5,shared,20,inst4,100,100,0.0
-animal_v_object_5,shared,40,inst0,100,100,0.0
-animal_v_object_5,shared,40,inst1,100,100,0.45
-animal_v_object_5,shared,40,inst2,100,100,0.64
-animal_v_object_5,shared,40,inst3,100,100,0.11
-animal_v_object_5,shared,40,inst4,100,100,0.05
+task,version,n_heads,n_mean,n_items,accuracy
+animal_v_object_5,,0,0,292,0.03424657534246575
+animal_v_object_5,shared,20,100,292,0.7431506849315068
+animal_v_object_5,shared,40,100,292,0.9246575342465754

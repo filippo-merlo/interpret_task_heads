@@ -1,4 +1,0 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-next_capital_letter,,0,,0,17,0.0
-next_capital_letter,shared,20,inst0,23,17,0.0
-next_capital_letter,shared,40,inst0,23,17,0.23529411764705882

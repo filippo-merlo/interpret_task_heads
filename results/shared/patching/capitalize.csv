@@ -1,12 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-capitalize,,0,,0,100,0.0
-capitalize,shared,20,inst0,100,100,0.51
-capitalize,shared,20,inst1,100,100,0.59
-capitalize,shared,20,inst2,100,100,0.6
-capitalize,shared,20,inst3,100,100,0.73
-capitalize,shared,20,inst4,100,100,0.75
-capitalize,shared,40,inst0,100,100,0.22
-capitalize,shared,40,inst1,100,100,0.67
-capitalize,shared,40,inst2,100,100,0.62
-capitalize,shared,40,inst3,100,100,0.79
-capitalize,shared,40,inst4,100,100,0.59
+task,version,n_heads,n_mean,n_items,accuracy
+capitalize,,0,0,236,0.00847457627118644
+capitalize,shared,20,100,236,0.4279661016949153
+capitalize,shared,40,100,236,0.7288135593220338

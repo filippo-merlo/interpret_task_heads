@@ -1,10 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-capitalize_last_letter,,0,,0,20,0.0
-capitalize_last_letter,tfidf,20,inst0,100,20,0.0
-capitalize_last_letter,tfidf,20,inst1,100,20,0.05
-capitalize_last_letter,tfidf,20,inst2,100,20,0.0
-capitalize_last_letter,tfidf,20,inst3,100,20,0.0
-capitalize_last_letter,tfidf,40,inst0,100,20,0.2
-capitalize_last_letter,tfidf,40,inst1,100,20,0.45
-capitalize_last_letter,tfidf,40,inst2,100,20,0.2
-capitalize_last_letter,tfidf,40,inst3,100,20,0.45
+task,version,n_heads,n_mean,n_items,accuracy
+capitalize_last_letter,,0,0,222,0.04504504504504504
+capitalize_last_letter,tfidf,20,100,222,0.8333333333333334
+capitalize_last_letter,tfidf,40,100,222,0.9144144144144144

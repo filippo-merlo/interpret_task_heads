@@ -1,10 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-choose_middle_of_3,,0,,0,100,0.01
-choose_middle_of_3,tfidf,20,inst0,100,100,0.45
-choose_middle_of_3,tfidf,20,inst2,100,100,0.02
-choose_middle_of_3,tfidf,20,inst3,15,100,0.0
-choose_middle_of_3,tfidf,20,inst4,100,100,0.11
-choose_middle_of_3,tfidf,40,inst0,100,100,0.52
-choose_middle_of_3,tfidf,40,inst2,100,100,0.07
-choose_middle_of_3,tfidf,40,inst3,15,100,0.0
-choose_middle_of_3,tfidf,40,inst4,100,100,0.34
+task,version,n_heads,n_mean,n_items,accuracy
+choose_middle_of_3,,0,0,251,0.15139442231075698
+choose_middle_of_3,tfidf,20,100,251,0.2788844621513944
+choose_middle_of_3,tfidf,40,100,251,0.3386454183266932

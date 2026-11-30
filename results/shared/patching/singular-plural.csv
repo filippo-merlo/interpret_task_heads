@@ -1,12 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-singular-plural,,0,,0,91,0.0
-singular-plural,shared,20,inst0,100,91,0.9010989010989011
-singular-plural,shared,20,inst1,100,91,0.8901098901098901
-singular-plural,shared,20,inst2,100,91,0.8791208791208791
-singular-plural,shared,20,inst3,100,91,0.9010989010989011
-singular-plural,shared,20,inst4,100,91,0.6593406593406593
-singular-plural,shared,40,inst0,100,91,0.8351648351648352
-singular-plural,shared,40,inst1,100,91,0.8901098901098901
-singular-plural,shared,40,inst2,100,91,0.8791208791208791
-singular-plural,shared,40,inst3,100,91,0.9010989010989011
-singular-plural,shared,40,inst4,100,91,0.6813186813186813
+task,version,n_heads,n_mean,n_items,accuracy
+singular-plural,,0,0,59,0.03389830508474576
+singular-plural,shared,20,100,59,0.9830508474576272
+singular-plural,shared,40,100,59,0.9830508474576272

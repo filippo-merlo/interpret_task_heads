@@ -2,38 +2,26 @@
 
 Attention heads that trigger simple tasks in Llama-3.1-8B-Instruct, and tools to see what they do.
 
-The tasks are the 54 of Todd et al. that Davidson et al. give instructions for (antonym, country–capital,
-English–French, capitalize, choose-first-of-3, …) and Yang et al.'s 18 two-hop tasks
-(landmark–country–capital, antonym in French, …): 72 in all. Each has five instruction templates in Yang
-et al.'s form, a cloze and four `"<instruction> Q: {x}\nA:"`, in `materials/templates.json`. They are Yang
-et al.'s own where they wrote them, ours elsewhere. For each task the pipeline:
+The study follows Pham et al.'s protocol on their 47 tasks of Todd et al. (antonym, country–capital,
+English–French, capitalize, choose-first-of-3, …). A task's instructions are the five of Davidson et al.'s
+pool (`materials/instruction_pools.json`, at most 16 tokens) that answer the most training items, each as
+`"<instruction>\nQ: {x}\nA:"` (`materials/instructions.json`). Items are split 70/30 into training and test
+items, and only the items that all five instructions answer correctly are used. A task with fewer than 20
+such training items is left out: 43 tasks remain. For each task the pipeline:
 
 1. **identifies** the task's heads with **LRP-T**. A head's score is the AttnLRP relevance, for the
-   answer, of the last token's attention to the task words of the instruction. The set is the 20 or
-   40 best-scoring heads.
-2. **patches** them into the zero-shot prompt `" x:"`, which does not state the task. Each head's
-   output at the last token is replaced by twice its mean over prompts of the task, and the model's
-   reply is scored.
+   answer, of the last token's attention to the task words of the instruction, averaged over 5 training
+   prompts per instruction. The set is the 20 or 40 best-scoring heads.
+2. **patches** them into the test items asked without instruction, `"Q: {x}\nA:"`. Each head's mean output
+   at the last token, over 20 training prompts per instruction, is added to its output there, and the
+   answer's first token is scored (top-1).
 
-The task words come in three versions (`materials/task_words.json`):
-
-- `tfidf`: from what heads decode on the task's prompts, by the method of `tfidf_words.pdf`. This is the
-  default, and the only version for most tasks: it covers the 53 simple tasks (not two-hop) that have
-  identification prompts.
-- `yang`: Yang et al.'s task-descriptive terms, for the first 14 tasks.
-- `pham`: Pham et al.'s intensional frame, for the first 14 tasks.
-
-Each version gives its own head sets. The two-hop tasks have no task words yet. `design.pdf` gives the background, the method and the setup.
-
-`tfidf_words.pdf` gives the TF-IDF method for choosing task words. `scripts/task_words.py` runs it on every
-simple task (not two-hop) with identification prompts: J-head readings on one GPU (`read`, a few seconds per
-task, into `data/readings/`), then the lists and the template words they mark (`lists`, CPU), written to
-`materials/word_lists.json` and to the `tfidf` version of `materials/task_words.json`. The WikiText passages it compares with are in `materials/wikitext.json`.
-
-```bash
-.venv/bin/python scripts/task_words.py read --gpu 0 --wikitext
-.venv/bin/python scripts/task_words.py lists
-```
+The task words (version `tfidf` of `materials/task_words.json`) come from what heads decode on the task's
+prompts, by the method of `tfidf_words.pdf`: J-head readings of the 100 mean prompts, compared with WikiText
+(`materials/wikitext.json`), with the same items without instruction and with the other tasks. The lists are
+in `materials/word_lists.json`. A shared set, the heads with the best mean score over tasks, is patched into
+every task too. Yang et al.'s 18 two-hop tasks are in the task list but not studied yet. `design.pdf` gives
+the background, the method and the setup.
 
 ## Install
 
@@ -50,27 +38,31 @@ scripts/fetch_data.sh        # Yang et al.'s datasets and templates, pinned, int
 ## Run
 
 ```bash
-scripts/run.sh 0 3 5                         # every task with a stage left, over GPUs 0, 3 and 5, then the report
-.venv/bin/python scripts/pipeline.py --pending # which tasks those are
-.venv/bin/python scripts/pipeline.py --gpu 0 --tasks antonym   # one task on one GPU
+scripts/run.sh 0 3 5                         # every step left, over GPUs 0, 3 and 5, then the report
+STEPS="patch sets shared report" scripts/run.sh 0 3 5   # only these steps
+.venv/bin/python scripts/pipeline.py patch --pending    # tasks with a step of a stage left
+.venv/bin/python scripts/pipeline.py patch --gpu 0 --tasks antonym   # one stage, one task, one GPU
 .venv/bin/python scripts/report.py           # tables from whatever has finished
 .venv/bin/python scripts/figures.py          # figures of the design document
-.venv/bin/python scripts/shared.py sets      # one set for all tasks: the best mean LRP-T score (no GPU)
-.venv/bin/python scripts/shared.py patch --gpu 0   # patched into every task with its own means
 ```
 
-Each task runs three stages, and a stage whose output exists is skipped:
+`scripts/run.sh` runs these steps in order; GPU stages share out the tasks, largest first, and a step whose
+output exists is skipped:
 
-| Stage | Writes |
+| Step | Writes |
 |---|---|
-| behaviour: unpatched replies to every prompt | `data/behaviour/<task>/<wording>.jsonl.gz` |
-| identify: relevance rows, then scores and sets once the task has task words | `data/relevance/<task>.npz`, `results/heads/<task>.json` |
-| patch: patched replies on half B, once the sets exist | `results/patching/<task>.csv`, `results/answers/<task>.jsonl.gz` |
+| instructions (GPU): every pool instruction of at most 16 tokens, scored on the training items | `data/pool/<task>.npz` |
+| choose: the five best per task | `materials/instructions.json` |
+| prepare (GPU): first-token ranks of every item under each instruction and without one; for a task that is kept, relevance rows and J-head readings | `data/ranks/`, `data/relevance/`, `data/readings/` |
+| lists: word lists and task words | `materials/word_lists.json`, `materials/task_words.json` |
+| patch (GPU): head sets and their patching | `results/heads/<task>.json`, `results/patching/<task>.csv`, `results/answers/<task>.jsonl.gz` |
+| sets: the shared set | `results/shared/heads.json` |
+| shared (GPU): the shared set patched into every task | `results/shared/patching/`, `results/shared/answers/` |
+| report | `results/accuracy.csv`, `tables/*.tex` |
 
-The report writes `results/accuracy.csv` and `tables/*.tex`, and the figure script `figures/*.pdf`, for the tasks that have finished. Once the
-replies and relevance rows exist, identifying and patching the 53 tasks with task words takes about ten
-minutes on three A100s. To redo a task's sets and patching (say, after its task words change), delete
-`results/heads/<task>.json`, `results/patching/<task>.csv` and `results/answers/<task>.jsonl.gz`.
+On three A100s the instructions step takes about 1 h 45 min and the rest about 20 minutes. To redo a task's
+sets and patching (say, after its task words change), delete `results/heads/<task>.json`,
+`results/patching/<task>.csv` and `results/answers/<task>.jsonl.gz`.
 
 ## Look at a head
 
@@ -94,14 +86,16 @@ notebook in VS Code's marimo extension with this repository's `.venv`.
 ## Layout
 
 ```
-ith/tasks.py       tasks, prompts, item split, task-word masks
-ith/scoring.py     answer cut and flexible score
-ith/model.py       model wrapper: batched passes, generation, head patching, lens
-ith/lrp.py         AttnLRP relevance of the last token's attention
-ith/behaviour.py   stage 1
-ith/identify.py    stage 2
-ith/patch.py       stage 3
-ith/headvis.py     computations behind the notebook
-ith/words.py       task words by TF-IDF: J-head readings, lists, marked template words
-ith/shared.py      a shared set: mean score over tasks, patched into every task (results/shared/)
+ith/tasks.py         tasks, prompts, item split, task-word masks
+ith/instructions.py  instructions: pool scores, the five best
+ith/ranks.py         first-token ranks, filter set, head-score and mean samples
+ith/model.py         model wrapper: batched passes, answer ranks, head patching, lens
+ith/lrp.py           AttnLRP relevance of the last token's attention
+ith/identify.py      head scores and sets
+ith/patch.py         patching and scoring
+ith/words.py         task words by TF-IDF: J-head readings, lists, marked template words
+ith/shared.py        a shared set: mean score over tasks, patched into every task (results/shared/)
+ith/behaviour.py     free-text replies without a patch (tables/behaviour.tex)
+ith/scoring.py       answer cut and flexible score of those replies
+ith/headvis.py       computations behind the notebook
 ```

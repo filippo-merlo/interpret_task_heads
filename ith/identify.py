@@ -1,8 +1,8 @@
 """Stage 2: the heads of a task, by LRP-T (Pham et al., 2026, with our task words).
 
-Identification pool: the task's half A under the five templates; a template with fewer than
-``MIN_CORRECT`` correctly answered prompts is not used, and each used template gives its first
-``POOL // (templates used)`` correct prompts (at most ``tasks.CAP``).
+Identification pool: as Pham et al. (2026) take theirs, ``N_SCORE`` prompts per template, each template's
+sample of the training items that every template answers correctly (``ranks.sample``); a task whose
+training filter set is too small is not studied (``ranks.studied``).
 
 For every pool prompt, one forward and one AttnLRP backward pass from the logit of the first token of the
 answer gives the relevance ``R_j`` of the last position's attention to each position ``j``, for every head
@@ -11,8 +11,8 @@ a head's score is ``sum over task-word positions of max(R_j, 0)``, averaged over
 hold a task word. The set of size ``N`` is the ``N`` best-scoring heads, ties to the lower layer, then head.
 
 Writes ``results/heads/<task>.json``: the pool, and per version the score of every head
-(index ``layer * n_heads + head``) and the sets of ``SIZES`` heads as ``[layer, head]`` pairs. A task with no
-usable template is not identified; a task without task words (``tasks.has_task_words``) gets its relevance
+(index ``layer * n_heads + head``) and the sets of ``SIZES`` heads as ``[layer, head]`` pairs. A task that is
+not studied is not identified; a task without task words (``tasks.has_task_words``) gets its relevance
 rows only, and its scores and sets once the words exist.
 """
 
@@ -23,22 +23,19 @@ import time
 
 import numpy as np
 
-from ith import DATA, RESULTS, behaviour, tasks
+from ith import DATA, RESULTS, ranks, tasks
 
-POOL, MIN_CORRECT = 300, 10
+N_SCORE = 5  # prompts per template for the head scores, as Pham et al.
 SIZES = (20, 40)
 RELEVANCE = DATA / "relevance"
 HEADS = RESULTS / "heads"
 
 
 def pool(task: str) -> list[tuple[str, int]]:
-    """The identification prompts as (template, item)."""
-    correct = {w: behaviour.correct_items(task, w, "A")[:tasks.CAP] for w in tasks.TEMPLATES}
-    used = [w for w in tasks.TEMPLATES if len(correct[w]) >= MIN_CORRECT]
-    if not used:
+    """The identification prompts as (template, item); none for a task that is not studied."""
+    if not ranks.studied(task):
         return []
-    per = POOL // len(used)
-    return [(w, i) for w in used for i in correct[w][:per]]
+    return [(w, i) for w in tasks.TEMPLATES for i in ranks.sample(task, w, N_SCORE)]
 
 
 def relevance(lm, task: str) -> dict:
@@ -52,7 +49,8 @@ def relevance(lm, task: str) -> dict:
         texts = {w: tasks.prompts(task, w)[0] for w in tasks.TEMPLATES}
         rows, ranks = [], []
         for w, item in keys:
-            r = relevance_row(lm, lm.tokenizer(texts[w][item]).input_ids, lm.first_token(" " + data[item]["output"]))
+            text = texts[w][item]
+            r = relevance_row(lm, lm.tokenizer(text).input_ids, tasks.answer_token(lm.tokenizer, text, " " + data[item]["output"]))
             rows.append(r["rel"])
             ranks.append(r["rank"])
         RELEVANCE.mkdir(parents=True, exist_ok=True)
@@ -86,7 +84,8 @@ def run(lm, task: str) -> None:
     if path.exists():
         return
     if not pool(task):
-        print(f"identify {task}: no template has {MIN_CORRECT} correct prompts on half A; not identified", flush=True)
+        print(f"identify {task}: fewer than {ranks.MIN_FILTER} training items answered by every template; "
+              "not studied", flush=True)
         return
     rel = relevance(lm, task)
     if not tasks.has_task_words(task):

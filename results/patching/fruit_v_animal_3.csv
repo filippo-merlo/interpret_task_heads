@@ -1,12 +1,4 @@
-task,version,n_heads,template,n_mean,n_items,accuracy
-fruit_v_animal_3,,0,,0,100,0.0
-fruit_v_animal_3,tfidf,20,inst0,100,100,0.03
-fruit_v_animal_3,tfidf,20,inst1,100,100,0.0
-fruit_v_animal_3,tfidf,20,inst2,100,100,0.0
-fruit_v_animal_3,tfidf,20,inst3,100,100,0.01
-fruit_v_animal_3,tfidf,20,inst4,100,100,0.0
-fruit_v_animal_3,tfidf,40,inst0,100,100,0.06
-fruit_v_animal_3,tfidf,40,inst1,100,100,0.06
-fruit_v_animal_3,tfidf,40,inst2,100,100,0.01
-fruit_v_animal_3,tfidf,40,inst3,100,100,0.03
-fruit_v_animal_3,tfidf,40,inst4,100,100,0.01
+task,version,n_heads,n_mean,n_items,accuracy
+fruit_v_animal_3,,0,0,299,0.04013377926421405
+fruit_v_animal_3,tfidf,20,100,299,0.6923076923076923
+fruit_v_animal_3,tfidf,40,100,299,0.9163879598662207
