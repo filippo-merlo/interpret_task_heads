@@ -1,0 +1,62 @@
+% =====================================================================
+%  Task words from what the heads write: the TF-IDF method.
+%  Compile with Tectonic (XeTeX):
+%  tex-keep-notes --synctex --keep-logs tfidf_words.tex
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{3em}
+\newcommand{\nl}{\textbackslash n}
+\newcommand{\p}[1]{``\texttt{#1}''}
+
+\title{Task Words from What the Heads Write\\[3pt]
+\large The TF-IDF method}
+\author{Filippo Merlo}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+
+LRP-T scores a head by the relevance of the last token's attention to the task words of an instruction. This document gives the method that chooses those words. For each task it builds a list of the words whose concepts the heads write while the model performs the task and not while it does something else, and marks the words of the instruction templates that the list holds.
+
+% =====================================================================
+\section{Method}\label{sec:method}
+
+\paragraph{Readings.} Every head is read with J-head \citep{merlo2026headjlens} at the last token of each identification prompt of the task: the head's output $z_{l,h}$ is mapped to the vocabulary through its columns $J_{l,h}$ of the Head-JLens map, $s_{l,h}(v) = q_v^\top J_{l,h}\, z_{l,h}$, and its 50 highest-scoring tokens are kept. The identification prompts are those of LRP-T, from the first half of the items; the second half is not used.
+
+\paragraph{Words.} A token, decoded, trimmed and lower-cased, is a word when every character is a letter of any script or a digit, when it has at least three characters if it contains a Latin letter, and when it is not one of 18 function words (\emph{the, and, for, with, that, this, from, are, was, were, you, your, has, have, had, not, but, its}). A head \emph{decodes} a word on a prompt when one of the word's token forms is among its 50 tokens; the word counts once for that prompt and head. Over a set of prompts $P$, the \emph{share} of a word is the fraction of prompt--head pairs that decode it,
+\begin{equation}
+s_P(w) = \frac{1}{|P|\,H} \sum_{p\in P} \sum_{l,h} \mathbb{1}\big[\,\text{head } (l,h) \text{ decodes } w \text{ on } p\,\big],
+\end{equation}
+where $H$ is the number of heads. We write $s_t$ for the share on the identification prompts of task $t$.
+
+\paragraph{Contrasts.} A word belongs to the task when the heads decode it more often on the task's prompts than on prompts where the model does something else, the \emph{contrast}. Each contrast removes a different kind of word that is not specific to the task:
+\begin{itemize}
+\item \textbf{Text}: 1{,}000 passages of WikiText-103 (training split, headings and empty lines left out), each cut at a space to a length in tokens drawn from those of the tasks' instruction-based prompts. The model reads ordinary text; words the heads write on any text, such as \emph{therefore} or \emph{name}, cancel.
+\item \textbf{No task}: the same items as the identification prompts, given without an instruction as \p{Q: x\nl A:}, one for each identification prompt. The model sees the query but is not told what to do; words that the query or the question--answer format bring up, such as the country of the query or \emph{answer}, cancel.
+\item \textbf{Other tasks}: the identification prompts of the other tasks, whose shares are averaged over the tasks. The model performs a different task from an instruction; words that any instruction brings up, such as \emph{what} or \emph{question}, cancel.
+\item \textbf{All contrasts}: the three at once. A word's share on the contrast is the largest of its three shares, so that the word must be rarer in each of them.
+\end{itemize}
+The lists are built against \textbf{All contrasts}. We write $s_c$ for a word's share on the contrast.
+
+\paragraph{Score and list.} A word's score is the smooth TF-IDF of the task against the contrast,
+\begin{equation}
+\mathrm{score}_t(w) = s_t(w)\,\log\frac{2\,s_t(w)}{s_t(w)+s_c(w)},
+\end{equation}
+for the words the heads decode on the task ($s_t(w)>0$). It is zero for a word as frequent on the contrast as on the task, negative for a word more frequent on the contrast, and approaches $s_t(w)\log 2$ for a word the contrast never decodes; among the words much rarer on the contrast, it ranks the words the heads decode most often first. The task's list holds its 30 words with the highest score. They describe the task in what the heads write: the words that name the operation, the same concept in other forms and languages, and the kind of answer (for country--capital, \emph{city}, \emph{capital}, \emph{cities}, \emph{città}).
+
+\paragraph{Task words in the instructions.} A word of an instruction template is a task word when the task's list holds the word itself, lower-cased, or its first token decoded as a word. The first token stands for the whole word because the heads can decode the start of a word that the tokenizer splits: \emph{antonym} is written \p{ ant} + \p{onym}, and it is a task word when the list holds \emph{ant}. Every occurrence of a task word in the template is marked; the query and the first token of the prompt never are. As in LRP-T, a token of an identification prompt is a task word when it overlaps a marked word.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
