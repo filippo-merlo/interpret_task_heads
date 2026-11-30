@@ -7,7 +7,7 @@ the stage it reports; tasks are grouped by type (``tasks.TYPES``).
   table that breaks across pages, with its caption);
 - ``tables/behaviour.tex``: unpatched accuracy of the simple tasks under every wording, on all items (a long
   table, with its caption);
-- ``tables/task_words.tex``: the task words of every template and version (``materials/task_words.json``).
+- ``tables/task_words.tex``: the TF-IDF task words of every template (``materials/task_words.json``).
 
     .venv/bin/python scripts/report.py
 """
@@ -125,27 +125,21 @@ def table_behaviour() -> str:
 
 
 def table_task_words() -> str:
+    """The TF-IDF task words of every template."""
     rows = ""
     for group, members in groups(WORDED).items():
-        rows += f"\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{{group}}}}} \\\\*\n"
+        rows += f"\\multicolumn{{3}}{{@{{}}l}}{{\\textit{{{group}}}}} \\\\*\n"
         for task in members:
             for k, w in enumerate(tasks.TEMPLATES):
-                plain = tasks.task_word_spans("tfidf", task, w)[0]
-                words = []
-                for v in tasks.VERSIONS:
-                    if v not in tasks.versions(task):
-                        words.append("")
-                        continue
-                    text, spans = tasks.task_word_spans(v, task, w)
-                    words.append(", ".join(tex(text[s:e]) for s, e in spans) or "--")
+                text, spans = tasks.task_word_spans("tfidf", task, w)
+                words = ", ".join(tex(text[s:e]) for s, e in spans) or "--"
                 label = name(task) if k == 0 else ""
-                rows += f"{label} & \\texttt{{{tex(plain)}}} & " + " & ".join(words) + " \\\\\n"
+                rows += f"{label} & \\texttt{{{tex(text)}}} & {words} \\\\\n"
     cols = ("@{}>{\\raggedright\\arraybackslash}p{2.3cm}>{\\raggedright\\arraybackslash\\footnotesize}X"
-            ">{\\raggedright\\arraybackslash}p{3.0cm}>{\\raggedright\\arraybackslash}p{1.7cm}"
-            ">{\\raggedright\\arraybackslash}p{1.9cm}@{}")
-    head = "\\toprule\nTask & Template & TF-IDF & Yang terms & Pham frame \\\\\n\\midrule\n"
+            ">{\\raggedright\\arraybackslash}p{3.0cm}@{}")
+    head = "\\toprule\nTask & Template & Task words \\\\\n\\midrule\n"
     return (f"\\begin{{xltabular}}{{\\textwidth}}{{{cols}}}\n"
-            "\\caption{The task words of each template under each version; --: none; blank: the version does not cover the task.}\\label{tab:words}\\\\\n"
+            "\\caption{The TF-IDF task words of each template; --: none.}\\label{tab:words}\\\\\n"
             f"{head}\\endfirsthead\n{head}\\endhead\n\\bottomrule\n\\endfoot\n{rows}\\end{{xltabular}}\n")
 
 
