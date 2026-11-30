@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+person-sport,,0,,0,100,0.04
+person-sport,shared,20,inst0,100,100,0.5
+person-sport,shared,20,inst1,100,100,0.89
+person-sport,shared,20,inst2,100,100,0.83
+person-sport,shared,20,inst3,100,100,0.95
+person-sport,shared,20,inst4,100,100,0.67
+person-sport,shared,40,inst0,100,100,0.95
+person-sport,shared,40,inst1,100,100,0.96
+person-sport,shared,40,inst2,100,100,0.97
+person-sport,shared,40,inst3,100,100,0.95
+person-sport,shared,40,inst4,100,100,0.97

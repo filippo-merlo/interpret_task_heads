@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+synonym,,0,,0,100,0.03
+synonym,shared,20,inst0,100,100,0.23
+synonym,shared,20,inst1,100,100,0.08
+synonym,shared,20,inst2,100,100,0.15
+synonym,shared,20,inst3,100,100,0.15
+synonym,shared,20,inst4,100,100,0.3
+synonym,shared,40,inst0,100,100,0.26
+synonym,shared,40,inst1,100,100,0.03
+synonym,shared,40,inst2,100,100,0.14
+synonym,shared,40,inst3,100,100,0.11
+synonym,shared,40,inst4,100,100,0.33

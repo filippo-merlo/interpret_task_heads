@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+object_v_concept_3,,0,,0,100,0.03
+object_v_concept_3,shared,20,inst0,100,100,0.39
+object_v_concept_3,shared,20,inst1,100,100,0.58
+object_v_concept_3,shared,20,inst2,100,100,0.22
+object_v_concept_3,shared,20,inst3,100,100,0.3
+object_v_concept_3,shared,20,inst4,100,100,0.32
+object_v_concept_3,shared,40,inst0,100,100,0.5
+object_v_concept_3,shared,40,inst1,100,100,0.75
+object_v_concept_3,shared,40,inst2,100,100,0.43
+object_v_concept_3,shared,40,inst3,100,100,0.41
+object_v_concept_3,shared,40,inst4,100,100,0.31

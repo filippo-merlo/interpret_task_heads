@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+fruit_v_animal_3,,0,,0,100,0.0
+fruit_v_animal_3,shared,20,inst0,100,100,0.02
+fruit_v_animal_3,shared,20,inst1,100,100,0.14
+fruit_v_animal_3,shared,20,inst2,100,100,0.03
+fruit_v_animal_3,shared,20,inst3,100,100,0.11
+fruit_v_animal_3,shared,20,inst4,100,100,0.01
+fruit_v_animal_3,shared,40,inst0,100,100,0.0
+fruit_v_animal_3,shared,40,inst1,100,100,0.51
+fruit_v_animal_3,shared,40,inst2,100,100,0.25
+fruit_v_animal_3,shared,40,inst3,100,100,0.25
+fruit_v_animal_3,shared,40,inst4,100,100,0.13

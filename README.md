@@ -55,6 +55,8 @@ scripts/run.sh 0 3 5                         # every task with a stage left, ove
 .venv/bin/python scripts/pipeline.py --gpu 0 --tasks antonym   # one task on one GPU
 .venv/bin/python scripts/report.py           # tables from whatever has finished
 .venv/bin/python scripts/figures.py          # figures of the design document
+.venv/bin/python scripts/shared.py sets      # one set for all tasks: the best mean LRP-T score (no GPU)
+.venv/bin/python scripts/shared.py patch --gpu 0   # patched into every task with its own means
 ```
 
 Each task runs three stages, and a stage whose output exists is skipped:
@@ -99,4 +101,5 @@ ith/identify.py    stage 2
 ith/patch.py       stage 3
 ith/headvis.py     computations behind the notebook
 ith/words.py       task words by TF-IDF: J-head readings, lists, marked template words
+ith/shared.py      a shared set: mean score over tasks, patched into every task (results/shared/)
 ```

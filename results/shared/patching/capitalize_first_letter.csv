@@ -1,0 +1,10 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+capitalize_first_letter,,0,,0,100,0.0
+capitalize_first_letter,shared,20,inst0,100,100,0.72
+capitalize_first_letter,shared,20,inst1,100,100,0.52
+capitalize_first_letter,shared,20,inst2,100,100,0.3
+capitalize_first_letter,shared,20,inst3,100,100,0.51
+capitalize_first_letter,shared,40,inst0,100,100,0.73
+capitalize_first_letter,shared,40,inst1,100,100,0.86
+capitalize_first_letter,shared,40,inst2,100,100,0.69
+capitalize_first_letter,shared,40,inst3,100,100,0.88

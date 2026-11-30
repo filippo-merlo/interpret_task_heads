@@ -53,9 +53,11 @@ def patched_replies(lm, prompts: list[list[int]], heads, mean) -> list[str]:
     return [lm.tokenizer.decode(replies[p], skip_special_tokens=True) for p in range(len(prompts))]
 
 
-def run(lm, task: str) -> None:
-    out = PATCHING / f"{task}.csv"
-    if out.exists() or not (HEADS / f"{task}.json").exists():
+def run(lm, task: str, sets: dict | None = None, patching=PATCHING, answers_dir=ANSWERS) -> None:
+    """Patch the task's head sets (``head_sets``), or the given ``{version: {size: heads}}``, into its items;
+    the results go to ``patching`` and ``answers_dir``."""
+    out = patching / f"{task}.csv"
+    if out.exists() or (sets is None and not (HEADS / f"{task}.json").exists()):
         return
     start = time.time()
     items = [i for i in behaviour.correct_items(task, tasks.SHOT1, "B")[:tasks.CAP] if i not in tasks.copies_of_a(task)]
@@ -79,9 +81,9 @@ def run(lm, task: str) -> None:
             means[w] = (len(mean_items), mean_z(lm, [ids[i] for i in mean_items]))
 
     conditions: dict[frozenset, list[tuple[str, str]]] = {}  # distinct set -> the (version, size) that use it
-    for version, sets in head_sets(task).items():
-        for n, heads in sets.items():
-            conditions.setdefault(frozenset(heads), []).append((version, n))
+    for version, by_size in (head_sets(task) if sets is None else sets).items():
+        for n, heads in by_size.items():
+            conditions.setdefault(frozenset(map(tuple, heads)), []).append((version, n))
     for heads, users in conditions.items():
         for w, (n_mean, mean) in means.items():
             replies = patched_replies(lm, prompts, sorted(heads), mean)
@@ -93,9 +95,9 @@ def run(lm, task: str) -> None:
                 log += [dict(task=task, version=version, n_heads=int(n), template=w, item=i, expected=answers[i],
                              predicted=a, correct=c, reply=r) for i, a, c, r in zip(items, got, hits, replies)]
 
-    PATCHING.mkdir(parents=True, exist_ok=True)
-    ANSWERS.mkdir(parents=True, exist_ok=True)
-    with gzip.open(ANSWERS / f"{task}.jsonl.gz", "wt") as f:
+    patching.mkdir(parents=True, exist_ok=True)
+    answers_dir.mkdir(parents=True, exist_ok=True)
+    with gzip.open(answers_dir / f"{task}.jsonl.gz", "wt") as f:
         f.writelines(json.dumps(line, ensure_ascii=False) + "\n" for line in log)
     partial = out.with_suffix(".partial")
     with partial.open("w", newline="") as f:

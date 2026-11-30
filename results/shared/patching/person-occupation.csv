@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+person-occupation,,0,,0,100,0.08
+person-occupation,shared,20,inst0,67,100,0.07
+person-occupation,shared,20,inst1,100,100,0.88
+person-occupation,shared,20,inst2,100,100,0.73
+person-occupation,shared,20,inst3,100,100,0.64
+person-occupation,shared,20,inst4,100,100,0.66
+person-occupation,shared,40,inst0,67,100,0.28
+person-occupation,shared,40,inst1,100,100,0.5
+person-occupation,shared,40,inst2,100,100,0.59
+person-occupation,shared,40,inst3,100,100,0.48
+person-occupation,shared,40,inst4,100,100,0.56

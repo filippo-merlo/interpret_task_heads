@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+prev_item,,0,,0,53,0.0
+prev_item,shared,20,inst0,22,53,0.0
+prev_item,shared,20,inst1,81,53,0.07547169811320754
+prev_item,shared,20,inst2,45,53,0.0
+prev_item,shared,20,inst3,72,53,0.018867924528301886
+prev_item,shared,20,inst4,75,53,0.018867924528301886
+prev_item,shared,40,inst0,22,53,0.0
+prev_item,shared,40,inst1,81,53,0.3584905660377358
+prev_item,shared,40,inst2,45,53,0.03773584905660377
+prev_item,shared,40,inst3,72,53,0.07547169811320754
+prev_item,shared,40,inst4,75,53,0.1509433962264151

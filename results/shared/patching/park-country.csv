@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+park-country,,0,,0,100,0.0
+park-country,shared,20,inst0,100,100,0.31
+park-country,shared,20,inst1,100,100,0.87
+park-country,shared,20,inst2,100,100,0.9
+park-country,shared,20,inst3,100,100,0.21
+park-country,shared,20,inst4,100,100,0.87
+park-country,shared,40,inst0,100,100,0.81
+park-country,shared,40,inst1,100,100,0.88
+park-country,shared,40,inst2,100,100,0.91
+park-country,shared,40,inst3,100,100,0.84
+park-country,shared,40,inst4,100,100,0.87

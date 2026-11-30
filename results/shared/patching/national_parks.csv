@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+national_parks,,0,,0,100,0.02
+national_parks,shared,20,inst0,100,100,0.69
+national_parks,shared,20,inst1,100,100,0.94
+national_parks,shared,20,inst2,100,100,0.94
+national_parks,shared,20,inst3,100,100,0.93
+national_parks,shared,20,inst4,12,100,0.12
+national_parks,shared,40,inst0,100,100,0.9
+national_parks,shared,40,inst1,100,100,0.93
+national_parks,shared,40,inst2,100,100,0.93
+national_parks,shared,40,inst3,100,100,0.92
+national_parks,shared,40,inst4,12,100,0.66

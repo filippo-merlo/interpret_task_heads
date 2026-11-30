@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+present-past,,0,,0,100,0.0
+present-past,shared,20,inst0,100,100,0.36
+present-past,shared,20,inst1,100,100,0.51
+present-past,shared,20,inst2,100,100,0.78
+present-past,shared,20,inst3,100,100,0.73
+present-past,shared,20,inst4,100,100,0.71
+present-past,shared,40,inst0,100,100,0.32
+present-past,shared,40,inst1,100,100,0.68
+present-past,shared,40,inst2,100,100,0.78
+present-past,shared,40,inst3,100,100,0.81
+present-past,shared,40,inst4,100,100,0.9

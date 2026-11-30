@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+country-capital,,0,,0,84,0.0
+country-capital,shared,20,inst0,95,84,0.9523809523809523
+country-capital,shared,20,inst1,98,84,1.0
+country-capital,shared,20,inst2,98,84,1.0
+country-capital,shared,20,inst3,99,84,1.0
+country-capital,shared,20,inst4,99,84,1.0
+country-capital,shared,40,inst0,95,84,0.9761904761904762
+country-capital,shared,40,inst1,98,84,0.9761904761904762
+country-capital,shared,40,inst2,98,84,0.9761904761904762
+country-capital,shared,40,inst3,99,84,1.0
+country-capital,shared,40,inst4,99,84,1.0

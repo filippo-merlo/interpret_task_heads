@@ -1,0 +1,12 @@
+task,version,n_heads,template,n_mean,n_items,accuracy
+country-currency,,0,,0,67,0.0
+country-currency,shared,20,inst0,73,67,0.29850746268656714
+country-currency,shared,20,inst1,65,67,0.43283582089552236
+country-currency,shared,20,inst2,64,67,0.4626865671641791
+country-currency,shared,20,inst3,72,67,0.5970149253731343
+country-currency,shared,20,inst4,69,67,0.5522388059701493
+country-currency,shared,40,inst0,73,67,0.4925373134328358
+country-currency,shared,40,inst1,65,67,0.5373134328358209
+country-currency,shared,40,inst2,64,67,0.6119402985074627
+country-currency,shared,40,inst3,72,67,0.7164179104477612
+country-currency,shared,40,inst4,69,67,0.6865671641791045
