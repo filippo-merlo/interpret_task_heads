@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+english-spanish,,0,0,1272,0.010220125786163521
+english-spanish,pham,20,100,1272,0.949685534591195
+english-spanish,pham,40,100,1272,0.9764150943396226

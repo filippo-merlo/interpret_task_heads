@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+national_parks,,0,0,119,0.0
+national_parks,pham,20,100,119,0.9663865546218487
+national_parks,pham,40,100,119,0.9663865546218487

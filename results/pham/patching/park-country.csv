@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+park-country,,0,0,193,0.05699481865284974
+park-country,pham,20,100,193,0.9689119170984456
+park-country,pham,40,100,193,0.9792746113989638

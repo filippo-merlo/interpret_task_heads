@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+country-currency,,0,0,42,0.19047619047619047
+country-currency,shared,20,100,42,0.9047619047619048
+country-currency,shared,40,100,42,0.9285714285714286

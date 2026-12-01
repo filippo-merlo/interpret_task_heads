@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+present-past,,0,0,85,0.011764705882352941
+present-past,pham,20,100,85,0.9764705882352941
+present-past,pham,40,100,85,1.0

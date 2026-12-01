@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+synonym,,0,0,390,0.5538461538461539
+synonym,pham,20,100,390,0.8538461538461538
+synonym,pham,40,100,390,0.8589743589743589

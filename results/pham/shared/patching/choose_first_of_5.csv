@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+choose_first_of_5,,0,0,300,0.12333333333333334
+choose_first_of_5,shared,20,100,300,0.6133333333333333
+choose_first_of_5,shared,40,100,300,0.8766666666666667

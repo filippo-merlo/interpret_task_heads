@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+animal_v_object_3,,0,0,299,0.2140468227424749
+animal_v_object_3,shared,20,100,299,0.8093645484949833
+animal_v_object_3,shared,40,100,299,0.9565217391304348

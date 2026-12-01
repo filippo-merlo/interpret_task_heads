@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+capitalize,,0,0,236,0.00847457627118644
+capitalize,pham,20,100,236,0.8686440677966102
+capitalize,pham,40,100,236,0.961864406779661

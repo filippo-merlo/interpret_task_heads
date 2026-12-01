@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+antonym,,0,0,458,0.010917030567685589
+antonym,pham,20,100,458,0.8580786026200873
+antonym,pham,40,100,458,0.8755458515283843

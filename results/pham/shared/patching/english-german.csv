@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+english-german,,0,0,726,0.0
+english-german,shared,20,100,726,0.8677685950413223
+english-german,shared,40,100,726,0.9242424242424242

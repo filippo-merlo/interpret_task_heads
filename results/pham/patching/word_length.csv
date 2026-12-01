@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+word_length,,0,0,245,0.004081632653061225
+word_length,pham,20,100,245,0.2857142857142857
+word_length,pham,40,100,245,0.5142857142857142

@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+capitalize_last_letter,,0,0,222,0.04504504504504504
+capitalize_last_letter,shared,20,100,222,0.9009009009009009
+capitalize_last_letter,shared,40,100,222,0.9324324324324325

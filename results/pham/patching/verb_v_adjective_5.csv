@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+verb_v_adjective_5,,0,0,280,0.09642857142857143
+verb_v_adjective_5,pham,20,100,280,0.5785714285714286
+verb_v_adjective_5,pham,40,100,280,0.625

@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+park-country,,0,0,193,0.05699481865284974
+park-country,shared,20,100,193,0.9637305699481865
+park-country,shared,40,100,193,0.9792746113989638

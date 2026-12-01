@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+choose_last_of_3,,0,0,260,0.25384615384615383
+choose_last_of_3,pham,20,100,260,0.3730769230769231
+choose_last_of_3,pham,40,100,260,0.5692307692307692

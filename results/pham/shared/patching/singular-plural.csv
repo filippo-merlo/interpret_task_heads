@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+singular-plural,,0,0,59,0.03389830508474576
+singular-plural,shared,20,100,59,0.9830508474576272
+singular-plural,shared,40,100,59,0.9830508474576272

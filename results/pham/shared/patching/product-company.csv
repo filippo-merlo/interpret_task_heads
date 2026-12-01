@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+product-company,,0,0,99,0.030303030303030304
+product-company,shared,20,100,99,0.9292929292929293
+product-company,shared,40,100,99,0.9494949494949495

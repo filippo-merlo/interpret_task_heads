@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+product-company,,0,0,99,0.030303030303030304
+product-company,pham,20,100,99,0.9191919191919192
+product-company,pham,40,100,99,0.9696969696969697

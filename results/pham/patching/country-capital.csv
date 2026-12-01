@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+country-capital,,0,0,60,0.05
+country-capital,pham,20,100,60,0.9833333333333333
+country-capital,pham,40,100,60,0.9833333333333333

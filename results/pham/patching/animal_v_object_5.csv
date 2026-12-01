@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+animal_v_object_5,,0,0,292,0.03424657534246575
+animal_v_object_5,pham,20,100,292,0.6541095890410958
+animal_v_object_5,pham,40,100,292,0.8835616438356164

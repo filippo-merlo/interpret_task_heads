@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+capitalize_first_letter,,0,0,213,0.009389671361502348
+capitalize_first_letter,shared,20,100,213,0.9061032863849765
+capitalize_first_letter,shared,40,100,213,0.9530516431924883

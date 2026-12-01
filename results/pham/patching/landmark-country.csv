@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+landmark-country,,0,0,215,0.004651162790697674
+landmark-country,pham,20,100,215,0.8790697674418605
+landmark-country,pham,40,100,215,0.9116279069767442

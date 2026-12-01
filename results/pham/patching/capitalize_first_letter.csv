@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+capitalize_first_letter,,0,0,213,0.009389671361502348
+capitalize_first_letter,pham,20,100,213,0.8826291079812206
+capitalize_first_letter,pham,40,100,213,0.9295774647887324

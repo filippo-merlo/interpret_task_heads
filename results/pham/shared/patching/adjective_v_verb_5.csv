@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+adjective_v_verb_5,,0,0,245,0.1469387755102041
+adjective_v_verb_5,shared,20,100,245,0.8204081632653061
+adjective_v_verb_5,shared,40,100,245,0.9387755102040817

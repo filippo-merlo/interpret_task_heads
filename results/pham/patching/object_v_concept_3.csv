@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+object_v_concept_3,,0,0,281,0.2526690391459075
+object_v_concept_3,pham,20,100,281,0.7330960854092526
+object_v_concept_3,pham,40,100,281,0.8612099644128114

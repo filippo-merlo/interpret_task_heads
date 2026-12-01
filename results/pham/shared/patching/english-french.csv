@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+english-french,,0,0,1133,0.009708737864077669
+english-french,shared,20,100,1133,0.9073256840247131
+english-french,shared,40,100,1133,0.9470432480141218

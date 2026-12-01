@@ -64,6 +64,15 @@ On three A100s the instructions step takes about 1 h 45 min and the rest about 2
 sets and patching (say, after its task words change), delete `results/heads/<task>.json`,
 `results/patching/<task>.csv` and `results/answers/<task>.jsonl.gz`.
 
+To compare with Pham et al.'s own task words (their hand-marked frames, on the tasks whose five instructions
+all contain them), run these after the study. They write to `results/pham/`:
+
+```bash
+.venv/bin/python scripts/pham.py words       # the pham version of materials/task_words.json
+.venv/bin/python scripts/pham.py sets        # head sets per task and the shared set (CPU)
+.venv/bin/python scripts/pham.py patch --gpu 0   # their patching
+```
+
 ## Look at a head
 
 ```bash
@@ -97,6 +106,7 @@ ith/identify.py      head scores and sets
 ith/patch.py         patching and scoring
 ith/words.py         task words by TF-IDF: J-head readings, lists, marked template words
 ith/shared.py        a shared set: mean score over tasks, patched into every task (results/shared/)
+ith/pham.py          the same with Pham et al.'s own task words, for comparison (results/pham/)
 ith/behaviour.py     free-text replies without a patch (data/behaviour/; not used by the study)
 ith/scoring.py       answer cut and flexible score of those replies
 ith/headvis.py       computations behind the notebook

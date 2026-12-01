@@ -1,0 +1,203 @@
+{
+ "source": "Pham et al. (2026), github.com/ma-pham/fast-faithful-fv at 27421d0, extract_heads_lrp.py, formatted_tasks[task]['llama8b']: the strings whose tokens are the intensional frame",
+ "frames": {
+  "antonym": [
+   "opposite",
+   "opposing",
+   "contrasting"
+  ],
+  "synonym": [
+   "synonym",
+   "same meaning",
+   "same idea",
+   "similar",
+   "meaning"
+  ],
+  "singular-plural": [
+   "plural"
+  ],
+  "present-past": [
+   "past tense",
+   "past form"
+  ],
+  "country-capital": [
+   "capital"
+  ],
+  "country-currency": [
+   "currency",
+   "currencies"
+  ],
+  "landmark-country": [
+   "country"
+  ],
+  "park-country": [
+   "country",
+   "countries"
+  ],
+  "product-company": [
+   "company",
+   "developer"
+  ],
+  "national_parks": [
+   "state"
+  ],
+  "next_item": [
+   "Next",
+   "next position",
+   "Next step"
+  ],
+  "prev_item": [
+   "before",
+   "back one step",
+   " previous item"
+  ],
+  "english-french": [
+   "French"
+  ],
+  "english-german": [
+   "German"
+  ],
+  "english-spanish": [
+   "Spanish"
+  ],
+  "capitalize": [
+   "title case",
+   "Capitalize",
+   "Uppercase",
+   "capital"
+  ],
+  "capitalize_first_letter": [
+   "initial uppercase letter",
+   "first letter",
+   "initial letter"
+  ],
+  "capitalize_second_letter": [
+   "f"
+  ],
+  "capitalize_last_letter": [
+   "last letter",
+   "letter",
+   "end"
+  ],
+  "lowercase_first_letter": [
+   "f"
+  ],
+  "lowercase_last_letter": [
+   "f"
+  ],
+  "next_capital_letter": [
+   "f"
+  ],
+  "word_length": [
+   "word length",
+   "number of letters",
+   "Count characters",
+   "Count",
+   "letters"
+  ],
+  "conll2003_location": [
+   "city",
+   "country",
+   "place",
+   "location"
+  ],
+  "conll2003_organization": [
+   "company name",
+   "noun"
+  ],
+  "conll2003_person": [
+   "person",
+   "name"
+  ],
+  "choose_first_of_3": [
+   "first"
+  ],
+  "choose_first_of_5": [
+   "first"
+  ],
+  "choose_middle_of_3": [
+   "second",
+   "middle"
+  ],
+  "choose_middle_of_5": [
+   "third",
+   "position three",
+   "after the second"
+  ],
+  "choose_last_of_3": [
+   "final",
+   "last"
+  ],
+  "choose_last_of_5": [
+   "final",
+   "last"
+  ],
+  "alphabetically_last_3": [
+   "concludes the alphabet order",
+   "alphabetically last",
+   "last alphabetically",
+   "last word if sorted alphabetically",
+   "Alphabetical order",
+   "last word"
+  ],
+  "adjective_v_verb_3": [
+   "adjective",
+   "characteristic"
+  ],
+  "adjective_v_verb_5": [
+   "adjective"
+  ],
+  "verb_v_adjective_3": [
+   "imperative form",
+   "not an adjective",
+   "not a descriptive word"
+  ],
+  "verb_v_adjective_5": [
+   "not an adjective",
+   "verb"
+  ],
+  "animal_v_object_3": [
+   "animal",
+   "living creature"
+  ],
+  "animal_v_object_5": [
+   "animal",
+   "creature"
+  ],
+  "object_v_concept_3": [
+   "thing",
+   "item"
+  ],
+  "object_v_concept_5": [
+   "object",
+   "thing"
+  ],
+  "concept_v_object_3": [
+   "adverb",
+   "not a tangible thing",
+   "not an object",
+   "not a tangible item",
+   "isn't a tangible item"
+  ],
+  "concept_v_object_5": [
+   "not a tangible item",
+   "not a noun",
+   "not a thing",
+   "not a thing or animal"
+  ],
+  "color_v_animal_3": [
+   "color"
+  ],
+  "color_v_animal_5": [
+   "color"
+  ],
+  "fruit_v_animal_3": [
+   "fruit",
+   "grows on a tree or bush",
+   "edible item"
+  ],
+  "fruit_v_animal_5": [
+   "fruit"
+  ]
+ }
+}

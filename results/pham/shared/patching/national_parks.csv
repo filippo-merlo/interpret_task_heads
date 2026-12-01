@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+national_parks,,0,0,119,0.0
+national_parks,shared,20,100,119,0.9327731092436975
+national_parks,shared,40,100,119,0.957983193277311

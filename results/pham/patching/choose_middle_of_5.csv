@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+choose_middle_of_5,,0,0,80,0.125
+choose_middle_of_5,pham,20,100,80,0.3875
+choose_middle_of_5,pham,40,100,80,0.4375

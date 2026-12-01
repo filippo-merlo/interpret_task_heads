@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+conll2003_location,,0,0,666,0.09009009009009009
+conll2003_location,shared,20,100,666,0.49099099099099097
+conll2003_location,shared,40,100,666,0.8438438438438438

@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+country-currency,,0,0,42,0.19047619047619047
+country-currency,pham,20,100,42,0.8333333333333334
+country-currency,pham,40,100,42,0.9523809523809523

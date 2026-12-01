@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+word_length,,0,0,245,0.004081632653061225
+word_length,shared,20,100,245,0.20408163265306123
+word_length,shared,40,100,245,0.9102040816326531

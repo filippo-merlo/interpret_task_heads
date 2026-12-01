@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+color_v_animal_5,,0,0,268,0.07835820895522388
+color_v_animal_5,shared,20,100,268,0.8470149253731343
+color_v_animal_5,shared,40,100,268,0.9365671641791045

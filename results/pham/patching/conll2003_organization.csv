@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+conll2003_organization,,0,0,391,0.6010230179028133
+conll2003_organization,pham,20,100,391,0.8823529411764706
+conll2003_organization,pham,40,100,391,0.9207161125319693

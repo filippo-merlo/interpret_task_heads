@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+antonym,,0,0,458,0.010917030567685589
+antonym,shared,20,100,458,0.851528384279476
+antonym,shared,40,100,458,0.75764192139738

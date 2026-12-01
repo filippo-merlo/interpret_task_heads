@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+landmark-country,,0,0,215,0.004651162790697674
+landmark-country,shared,20,100,215,0.8604651162790697
+landmark-country,shared,40,100,215,0.9162790697674419

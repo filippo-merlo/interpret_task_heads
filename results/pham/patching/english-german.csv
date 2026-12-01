@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+english-german,,0,0,726,0.0
+english-german,pham,20,100,726,0.8994490358126722
+english-german,pham,40,100,726,0.9462809917355371

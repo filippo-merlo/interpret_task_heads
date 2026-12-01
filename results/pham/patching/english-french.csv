@@ -1,0 +1,4 @@
+task,version,n_heads,n_mean,n_items,accuracy
+english-french,,0,0,1133,0.009708737864077669
+english-french,pham,20,100,1133,0.9329214474845543
+english-french,pham,40,100,1133,0.9611650485436893

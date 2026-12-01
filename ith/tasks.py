@@ -24,8 +24,10 @@ never patched (``copies_of_a``).
 Task words (``materials/task_words.json``): for each version and task, the five templates with the task
 words in brackets. A prompt token is a task word when it overlaps a bracketed span; the query and BOS
 never are. ``tfidf`` covers every simple task with identification prompts (``scripts/task_words.py``, the
-method of ``tfidf_words.tex``); ``yang`` and ``pham`` cover the first 14 tasks only (``versions``). A task
-without any is not identified yet (``has_task_words``).
+method of ``tfidf_words.tex``). ``pham`` holds Pham et al.'s own task words on the studied tasks whose five
+instructions all contain them (``ith.pham``, a comparison outside ``VERSIONS``); ``yang`` covers the first 14
+tasks under the old templates. A task without any version in ``VERSIONS`` is not identified yet
+(``has_task_words``).
 """
 
 from __future__ import annotations
@@ -41,7 +43,7 @@ from ith import MATERIALS, YANG
 TEMPLATES = tuple(f"inst{i}" for i in range(5))
 SHOT1, ZERO, QA = "shot1", "zero", "qa"
 WORDINGS = (*TEMPLATES, SHOT1, ZERO)  # the wordings of the behaviour runs (generated replies)
-VERSIONS = ("tfidf",)  # sources of the task words (the Yang and Pham versions were made for the old templates)
+VERSIONS = ("tfidf",)  # sources of the task words of the study (``pham`` is compared apart, in ``ith.pham``)
 SPLIT_SEED = 0
 TEST_SHARE = 0.3  # share of a task's items in the test part, as in Pham et al.
 CAP = 100  # prompts per template whose correctly answered items list the behaviour runs keep
