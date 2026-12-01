@@ -1,0 +1,14 @@
+\begin{table}[tbp]
+\centering
+\caption{Mean accuracy over the 33 tasks whose five instructions all hold task words of \citet{pham2026fast}, with heads identified by our TF-IDF task words or by theirs. The TF-IDF shared set is the one of Sec.~\ref{sec:res-shared}, built from all 43 tasks. Theirs is built from the 33 tasks. Without a patch, the mean is 0.12.}\label{tab:pham}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Set & Task words & 20 heads & 40 heads \\
+\midrule
+Each task's & TF-IDF & 0.76 & 0.84 \\
+ & \citet{pham2026fast} & 0.77 & 0.85 \\
+Shared & TF-IDF & 0.75 & 0.87 \\
+ & \citet{pham2026fast} & 0.75 & 0.88 \\
+\bottomrule
+\end{tabular}
+\end{table}

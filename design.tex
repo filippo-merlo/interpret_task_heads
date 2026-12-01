@@ -265,6 +265,16 @@ The sets of different tasks share many heads (Fig.~\ref{fig:heads}). Together, t
 \label{fig:heads}
 \end{figure}
 
+\subsection{Task words chosen by hand}\label{sec:res-pham}
+
+To compare our task words with those of \citet{pham2026fast}, we also identify heads with their task words. Their code lists, for each task and model, the words that they marked as the intensional frame. A prompt token is one of their task words when it overlaps one of these words in the instruction. They marked the words in their own five instructions per task. On 10 of our 43 tasks, one of our five instructions differs from theirs and holds none of their words. We leave those 10 tasks out and use the other 33. Everything else is as in Secs.~\ref{sec:res-all} and~\ref{sec:res-shared}. The shared set holds the heads with the highest score averaged over the 33 tasks.
+
+On average over the 33 tasks, the two kinds of task words trigger the tasks equally well (Table~\ref{tab:pham}). This holds for each task's set and for the shared set, with 20 and with 40 heads. The two kinds of words mostly select the same heads. A task's set of 40 heads has on average 33 heads in common between the two, and the two shared sets of 20 heads are the same.
+
+The two kinds of words differ on a few list tasks. Their words do better on picking the verb among five words and the abstract word among five. On these tasks their words include the negation, e.g.\ \p{not an adjective}. Our lists cannot hold this word, since \emph{not} is a stop word that the lists leave out. Our words do better on picking the last of three words, and on picking the first word with 20 heads. On these tasks our lists also mark words such as \p{Extract} and \p{list}, besides the word that names the position. Their words also do better on word length, but this gain shows only that the model begins a number more often.
+
+\input{tables/pham}
+
 % =====================================================================
 \section{Tools for reading the heads}\label{sec:tools}
 
@@ -289,7 +299,7 @@ This view also ranks all heads by how often a given word is among their decoded 
 % =====================================================================
 \section{Limitations}\label{sec:limitations}
 
-\paragraph{Replication.} We replicate the method of \citet{pham2026fast} on one of their three models, and we do not repeat their comparisons with the average indirect effect or with summed function vectors. They give their accuracies per model and task in figures, so we have not compared our accuracies with theirs task by task. Our accuracies also measure our task words, not their hand-marked frames.
+\paragraph{Replication.} We replicate the method of \citet{pham2026fast} on one of their three models, and we do not repeat their comparisons with the average indirect effect or with summed function vectors. They give their accuracies per model and task in figures, so we have not compared our accuracies with theirs task by task. On the 33 tasks where their marked words fit our instructions, their words and ours give about the same accuracy (Sec.~\ref{sec:res-pham}).
 
 \paragraph{Scope.} We study only instruction-based prompts, on one model and on 43 simple tasks with short answers. The compositional tasks are not studied yet. Every condition is one deterministic pass, and we report accuracies without intervals. Some tasks have few test items (Sec.~\ref{sec:setup}).
 
