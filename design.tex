@@ -38,7 +38,7 @@
 \maketitle
 
 \begin{abstract}
-Prior work has proposed that language models form internal representations of the tasks that their prompts specify. Part of such a task representation can be found in the outputs of a few attention heads. When these outputs are averaged over prompts of a task and added to a prompt that does not state the task, they can trigger the task. Studies differ in how they identify these heads and in how they apply them. We fix one way of doing each, and then ask what the identified heads do. We identify the heads whose attention to the task words of the instruction is most relevant for the answer. The task words name concepts that the heads write while the model performs the task, and not while it does something else. We then add each head's mean output, at its own place in the network, to a prompt that holds the query without an instruction. This document gives the method and the first results on 43 simple tasks. It also describes the tools for reading what each head attends to and writes. Sets of 40 heads trigger most tasks on most of their items, and they fail only on a few tasks, e.g.\ picking the verb among three words. One set shared by all tasks does about as well as each task's own set, and the sets of different tasks share a core of heads in the middle layers. The result is a fixed set of heads for each task, whose function can now be studied.
+Prior work has proposed that language models form internal representations of the tasks that their prompts specify. Part of such a task representation can be found in the outputs of a few attention heads. When these outputs are averaged over prompts of a task and added to a prompt that does not state the task, they can trigger the task. We ask what these heads do. As a first step, we replicate the method of \citet{pham2026fast} on one of their models, with the 43 simple tasks they keep and their source of instructions. We identify the heads whose attention to the task words of the instruction is most relevant for the answer. We then add each head's mean output, at its own place in the network, to a prompt that holds the query without an instruction. Our one change concerns the task words. \citet{pham2026fast} choose them by hand. We take instead the words that name concepts the heads write while the model performs the task, and not while it does something else. This document gives the method and the first results. It also describes the tools for reading what each head attends to and writes. Sets of 40 heads trigger most tasks on most of their items, and they fail only on a few tasks, e.g.\ picking the verb among three words. One set shared by all tasks does as well as each task's own set or better, and the sets of different tasks share a core of heads in the middle layers. The result is a fixed set of heads for each task, whose function can now be studied.
 \end{abstract}
 
 % =====================================================================
@@ -48,9 +48,11 @@ Large language models can perform a task that a prompt specifies, either by an i
 
 The authors of these studies identify the heads in different ways. Some use each head's causal indirect effect on the answer \citep{todd2024function,davidson2025different}. \citet{yang2026shared} use what the head's output decodes to, and \citet{pham2026fast} use the relevance of the head's attention for the answer. The studies also apply the heads in different ways. The head outputs can be summed into one vector that is added at one layer. Alternatively, each head's output can be changed at its own place in the network, either by replacing it or by adding to it.
 
-In this project we fix one way of identifying heads and one way of applying them. We identify heads by the relevance, for the answer, of the last token's attention to the words of the instruction that name the task. As \citet{pham2026fast} do, we compute this relevance with AttnLRP \citep{achtibat2024attnlrp}. We then add each head's mean output at its own place, which is the distributed function vector of \citet{pham2026fast}. The tasks, the instructions and the test also follow their study. Unlike a causal score, this score needs no patched pass. Identifying the heads of a task takes one forward pass and one backward pass per prompt.
+So far, this project is a replication of \citet{pham2026fast}, with one change. We use Llama-3.1-8B-Instruct, one of their three models, and the 43 tasks that they keep. We take five instructions per task from the pool that they release, and we test on their zero-shot prompt. As they do, we identify heads by the relevance, for the answer, of the last token's attention to the words of the instruction that name the task. We compute this relevance with AttnLRP \citep{achtibat2024attnlrp}. As they do, we add each head's mean output at its own place, which is their distributed function vector. We also use their set sizes, 20 and 40 heads, and both kinds of set that they report, one per task and one shared by all tasks. Unlike a causal score, the relevance score needs no patched pass. Identifying the heads of a task takes one forward pass and one backward pass per prompt.
 
-With these choices fixed, we ask what the identified heads do. The questions are:
+The one change is the choice of task words. \citet{pham2026fast} mark these words by hand for each instruction. We take them from the words that the heads write while the model performs the task, and not while it does something else (Sec.~\ref{sec:selection}). Where their paper does not state a setting, e.g.\ how the items are split, we make our own choice (Sec.~\ref{sec:setup}). We do not repeat their comparisons of AttnLRP with the average indirect effect, or of distributed with summed function vectors.
+
+With the heads fixed in this way, we ask what they do. The questions are:
 \begin{itemize}
 \item what each head reads from the prompt;
 \item what each head writes;
@@ -112,14 +114,14 @@ For head selection, they compare the average indirect effect with AttnLRP. They 
 \begin{equation}
 \rho_{l,h} = \sum_{j\in J} \max\big(\mathcal{R}(a_{l,h,\,nj} \mid y),\ 0\big),
 \end{equation}
-where $a_{l,h,\,nj}$ is the attention weight from the final position to position $j$, and $J$ is the set of positions of the intensional frame (Sec.~3.1). They keep the 20 top heads as one set for all tasks, and report one set per task in an appendix (App.~C). With 20 heads for all tasks, AttnLRP improves accuracy over the average indirect effect in all three models they test, at a fraction of its cost (Sec.~5).
+where $a_{l,h,\,nj}$ is the attention weight from the final position to position $j$, and $J$ is the set of positions of the intensional frame (Sec.~3.1). They keep the 20 top heads as one set for all tasks, and report one set per task in an appendix (App.~C). With 20 heads for all tasks, AttnLRP improves accuracy over the average indirect effect in all three models they test, at a fraction of its cost (Sec.~5). With one set per task, AttnLRP is not uniquely superior, since the task-averaged causal indirect effect performs with comparable accuracy (Sec.~5, App.~C).
 
 For steering, they reinject each head's averaged representation at its original location, which gives a \emph{distributed} function vector. They do this rather than add the sum of the averages to the residual stream at one layer (Sec.~3.2), and they find the distributed version more accurate (Sec.~5). They adopt the data framework of \citet{davidson2025different}, in which each task comes with several instructions, and select five instructions per task. They test a function vector in a zero-shot setting, where the prompt holds only the query, by the accuracy of predicting the target token (Sec.~4).
 
 % =====================================================================
 \section{Method}\label{sec:method}
 
-The method has the two parts of \citet{pham2026fast}. Sec.~\ref{sec:selection} describes which heads are selected for a task, and Sec.~\ref{sec:patching} describes how their mean outputs are applied to a prompt that does not state the task. Sec.~\ref{sec:why} gives the reasons for these choices.
+The method is that of \citet{pham2026fast}, except for the task words, and it has their two parts. Sec.~\ref{sec:selection} describes which heads are selected for a task, and Sec.~\ref{sec:patching} describes how their mean outputs are applied to a prompt that does not state the task. Sec.~\ref{sec:why} gives the reasons for these choices.
 
 \subsection{Head selection}\label{sec:selection}
 
@@ -146,7 +148,7 @@ Linear layers and the softmax keep their gradients. We do not halve the gradient
 \item \emph{Reading.} Every head is read with J-head at the last token of each of the task's mean prompts (Sec.~\ref{sec:patching}). A word's \emph{share} is the fraction of pairs of a prompt and a head in which the head's 50 highest-scoring tokens hold one of the word's token forms. A word is a decoded token in lower case, made of letters or digits. It is at least three characters long if written in Latin script, and it is not one of 18 function words.
 \item \emph{Contrasts.} The same shares are computed on three \emph{contrasts}, which are prompts where the model does something else:
   \begin{itemize}
-  \item 1{,}000 WikiText-103 passages, cut to the lengths of instruction-based prompts;
+  \item 1{,}000 WikiText-103 passages of 6 to 28 tokens;
   \item the same items without an instruction, as \p{Q: x\nl A:};
   \item the mean prompts of the other tasks, with the shares averaged over the tasks.
   \end{itemize}
@@ -168,7 +170,7 @@ The layers after each head compute on the changed stream. This is a distributed 
 
 \subsection{Why these choices}\label{sec:why}
 
-\paragraph{Relevance on the task words.} A head that transports the task representation reads the task from the prompt and passes it on to the answer. Attention to the words that state the task shows where a head reads from. However, a score based on attention alone counts every attention weight, whether or not the answer depends on what the head reads there. Weighting each attention weight by its relevance for the answer keeps only what the answer uses. With one set of 20 heads for all tasks, \citet[Sec.~5]{pham2026fast} find that heads selected this way give more accurate function vectors than heads selected by their average indirect effect, at a fraction of the cost. The score takes one forward pass and one backward pass per prompt for all heads at once, and it needs no patched pass. Unlike \citet{pham2026fast}, we give each task its own set, since we ask what the heads of each task do.
+\paragraph{Relevance on the task words.} A head that transports the task representation reads the task from the prompt and passes it on to the answer. Attention to the words that state the task shows where a head reads from. However, a score based on attention alone counts every attention weight, whether or not the answer depends on what the head reads there. Weighting each attention weight by its relevance for the answer keeps only what the answer uses. With one set of 20 heads for all tasks, \citet[Sec.~5]{pham2026fast} find that heads selected this way give more accurate function vectors than heads selected by their average indirect effect, at a fraction of the cost. The score takes one forward pass and one backward pass per prompt for all heads at once, and it needs no patched pass. With one set per task, they find it about as accurate as the task-averaged causal indirect effect (Sec.~5, App.~C), so there its advantage is its cost. We report one set per task first, since we ask what the heads of each task do, and the shared set of their main results second.
 
 \paragraph{Task words from what the heads write.} \citet{pham2026fast} choose the intensional frame, the minimal set of words that defines the operation, by hand. \citet{yang2026shared} also choose their task-descriptive terms by hand. Both sets of words name the task as a human reader would, and both exist only for the tasks that those studies cover. The TF-IDF lists instead take the task words from what the heads write. The model then sets the frame, and every task gets its words in the same way. Each contrast removes words that the heads write for another reason:
 \begin{itemize}
@@ -185,7 +187,7 @@ The words that are left are specific to performing the task.
 % =====================================================================
 \section{Experimental setup}\label{sec:setup}
 
-\paragraph{Model.} We use Llama-3.1-8B-Instruct in bfloat16, the main model of \citet{yang2026shared}. It has 32 layers of 32 heads, 1{,}024 heads in all. Its Head-JLens maps are those of \citet{merlo2026headjlens}, fitted on 1{,}000 WikiText-103 passages.
+\paragraph{Model.} We use Llama-3.1-8B-Instruct in bfloat16, one of the three models of \citet{pham2026fast} and the main model of \citet{yang2026shared}. It has 32 layers of 32 heads, 1{,}024 heads in all. Its Head-JLens maps are those of \citet{merlo2026headjlens}, fitted on 1{,}000 WikiText-103 passages.
 
 \paragraph{Tasks.} We use the tasks of \citet{pham2026fast}. They adopt the data framework of \citet{davidson2025different}, with the datasets of \citet{todd2024function} as released by \citet{yang2026shared}. \citet[Sec.~4]{pham2026fast} filter the tasks in three ways:
 \begin{itemize}
@@ -193,7 +195,7 @@ The words that are left are specific to performing the task.
 \item they keep the tasks where the model exceeds chance and where each instruction yields at least 20 successful predictions;
 \item they exclude three tasks whose instructions are misaligned with the task.
 \end{itemize}
-We run the 47 tasks of their task table that are not excluded for misaligned instructions (App.~G). We apply the requirement of 20 successful predictions to our own items (see \emph{Items} below). This requirement removes the four tasks that they omit for missing the required performance: capitalising the second letter, lowercasing the first letter, lowercasing the last letter, and the capital letter that follows the first letter. The 43 remaining tasks are of nine types:
+We run the 47 tasks of their task table that are not excluded for misaligned instructions (App.~G). We apply the requirement of 20 successful predictions to our own items (see \emph{Items} below). This requirement removes the four tasks that they omit for missing the required performance: capitalising the second letter, lowercasing the first letter, lowercasing the last letter, and the letter that follows the first letter in the alphabet, as a capital. The 43 remaining tasks are thus the 43 that they keep. They are of nine types:
 \begin{itemize}
 \item \textbf{word relations}: antonym, synonym;
 \item \textbf{morphology}: singular-plural, present-past;
@@ -205,7 +207,7 @@ We run the 47 tasks of their task table that are not excluded for misaligned ins
 \item \textbf{list position}: the first, middle or last word of a list of three or five, and the last in alphabetical order of three;
 \item \textbf{list category}: the word of a given category (adjective, verb, animal, physical object, abstract concept, colour, fruit) in a list of three or five.
 \end{itemize}
-We leave out items whose input holds \p{;} or a line break. There are 33 such items, all in the sentence tasks. Each task holds between 197 and about 5{,}200 items. The release also holds 18 compositional tasks, which we leave for later work.
+We leave out items whose input holds \p{;} or a line break. There are 30 such items, all in the sentence tasks. Each task holds between 197 and about 5{,}200 items. The release also holds 18 compositional tasks, which we leave for later work.
 
 \paragraph{Prompts.} All prompts are raw text, without the chat template. There are two kinds:
 \begin{itemize}
@@ -217,29 +219,29 @@ We leave out items whose input holds \p{;} or a line break. There are 33 such it
 
 \paragraph{Identification prompts.} For each instruction, we draw five training items at random from those that pass, which gives 25 prompts per task. \citet[Sec.~4]{pham2026fast} likewise estimate the causal indirect effect on 5 randomly selected samples per instruction.
 
-\paragraph{Task words.} The contrast of the other tasks is made of the other 42 studied tasks. Three of the 215 instructions hold no task word, one each on singular-plural and on the two fruit tasks. Their prompts do not enter LRP-T.
+\paragraph{Task words.} The contrast of the other tasks is made of the other 42 studied tasks. The WikiText passages are shorter than many instruction prompts, which have 12 to 81 tokens (median 20). Three of the 215 instructions hold no task word, one each on singular-plural and on the two fruit tasks. Their prompts do not enter LRP-T.
 
 \paragraph{Patching.} We take the means over 20 training items per instruction, drawn from those that pass, which gives 100 prompts per task. \citet[Sec.~4]{pham2026fast} likewise evaluate each of their five instructions with 20 samples and compute the average activation per head. We patch sets of $N=20$ and $N=40$ heads, with $\alpha=1$. The baseline is the unpatched test prompt on the same items.
 
 \paragraph{Shared set.} We also build one set for all tasks, since \citet[Sec.~4]{pham2026fast} evaluate one global set. The shared set holds the $N$ heads with the highest LRP-T score averaged over the 43 tasks, with equal weight for each task. Ties go to the lower layer, then to the lower head index. Each task is patched with the shared set, using the task's own means.
 
-\paragraph{Scoring.} A test item is answered correctly when the first token of its answer is the model's top prediction at the last position. The answer is tokenised after the prompt, with a leading space. In this tokenizer, a number written after a space begins with a bare space token. On items whose answer is a number, the score therefore checks only that the model begins a number. This holds for every item of word length, and for 9 and 8 of the 34 items of next-item and prev-item. Word length is marked $\dagger$.
+\paragraph{Scoring.} A test item is answered correctly when the first token of its answer is the model's top prediction at the last position. The answer is tokenised after the prompt, with a leading space. In this tokenizer, a number written after a space begins with a bare space token. On items whose answer is a number, the score therefore checks only that the model begins a number. This holds for every item of word length, for 9 and 8 of the 34 items of next-item and prev-item, and for 6 items of the translations. Word length is marked $\dagger$.
 
 % =====================================================================
 \section{Results}\label{sec:results}
 
 \subsection{Each task's set}\label{sec:res-all}
 
-Without a patch, the model seldom answers the test prompt correctly (Fig.~\ref{fig:patching}). The exceptions are synonyms and the organisation that a sentence names, where it answers about half of the items. With 40 heads, each task's TF-IDF set triggers the task to different degrees:
+Without a patch, the model answers few test items (Fig.~\ref{fig:patching}). It answers about half of the items of synonyms and of the organisation that a sentence names, and at most about a third on every other task. With 40 heads, each task's TF-IDF set triggers the task to different degrees:
 \begin{itemize}
-\item on most items of the facts, the translations, the word relations and word forms, capitalising, the entities that a sentence names, prev-item, and most tasks of picking the first word, the last word or a word of a given category from a list;
+\item on most items of the facts, the translations, the word relations and word forms, capitalising, the entities that a sentence names and prev-item, and of most tasks of picking the first word, the last of three words or a word of a given category from a list;
 \item on about half of the items of picking the last of five words, the verb among five, the abstract word or the alphabetically last word;
-\item on about a third of the items of picking the middle word;
-\item on few items of picking the verb among three or naming the next item, where the set does no better than the unpatched prompt.
+\item on about a third of the items of picking the middle word, and of word length$^\dagger$;
+\item on few items of picking the verb among three, a little more than without a patch, and of naming the next item, no more than without a patch.
 \end{itemize}
-With 20 heads, accuracy is lower on about half of the tasks, and about the same on most of the others.
+With 20 heads, accuracy is lower on about half of the tasks and about the same on most of the others. It is higher on two tasks, prev-item and picking the last of five words.
 
-Where a set fails on a list task, the patched model mostly answers with another word of the list, often the first one. On word length, it mostly repeats the input word.
+Where a set of 40 heads fails on a list task, the patched model mostly answers with another word of the list. Where it fails on word length, the model mostly repeats the input word.
 
 \begin{figure}[p]
 \centering
@@ -250,7 +252,7 @@ Where a set fails on a list task, the patched model mostly answers with another 
 
 \subsection{One set for all tasks}\label{sec:res-shared}
 
-The shared set triggers the tasks about as well as each task's own set (Fig.~\ref{fig:patching}). With 40 heads, the shared set is close to the task's set on most tasks. It is better on most list-position tasks, on picking the verb among three and on a few other tasks. It is worse on capitalising a word, on the abstract word and on the word relations. Its gain on word length shows only that it makes the model begin a number more often. With 20 heads, the two sets differ on more tasks. The shared set is better on several list and sequence tasks. It is worse on capitalising a word, on picking the first word of a list and on some category tasks.
+On average over the tasks, the shared set triggers them as well as each task's own set with 20 heads, and better with 40 heads (Fig.~\ref{fig:patching}). With 40 heads, the shared set is close to the task's set on most tasks. It is better on most list-position tasks, on picking the verb among three and on a few other tasks. It is worse on capitalising a word, on the abstract word and on the word relations. Its gain on word length shows only that it makes the model begin a number more often. With 20 heads, the two sets differ on more tasks. The shared set is better on several list tasks, on capitalising the first or the last letter, on naming the next item and on the location that a sentence names. It is worse on capitalising a word, on picking the first word of a list, on some category tasks, on English-German and on the person that a sentence names.
 
 \subsection{Where the heads are}\label{sec:res-heads}
 
@@ -259,7 +261,7 @@ The sets of different tasks share many heads (Fig.~\ref{fig:heads}). Together, t
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/heads}
-\caption{Every head by layer and index, shaded by the number of the 43 tasks whose TF-IDF set of 40 heads holds it. Blank cells belong to no set. The heads of the shared set of 40 heads are outlined. Right, the mean number of a set's heads in each layer.}
+\caption{Every head by layer and index, shaded by the number of the 43 tasks whose TF-IDF set of 40 heads holds it. Cells in the lightest grey belong to no set. The heads of the shared set of 40 heads are outlined. Right, the mean number of a set's heads in each layer.}
 \label{fig:heads}
 \end{figure}
 
@@ -277,7 +279,7 @@ The runs save what is needed to study the sets without running them again:
 
 An interactive viewer (\texttt{notebooks/headvis.py}), modelled on Neuronpedia's HeadVis, has three views. The first view shows the following for any head, on prompts of a task or on any text:
 \begin{itemize}
-\item attention scores: attention on the first token, attention on the previous token, induction, entropy and query-key distance;
+\item eight attention scores, e.g.\ induction;
 \item the tokens it attends from and to most strongly;
 \item the full attention pattern of each prompt;
 \item its top decoded tokens under Logit-head and J-head, at the last token or at every position.
@@ -287,15 +289,17 @@ This view also ranks all heads by how often a given word is among their decoded 
 % =====================================================================
 \section{Limitations}\label{sec:limitations}
 
+\paragraph{Replication.} We replicate the method of \citet{pham2026fast} on one of their three models, and we do not repeat their comparisons with the average indirect effect or with summed function vectors. They give their accuracies per model and task in figures, so we have not compared our accuracies with theirs task by task. Our accuracies also measure our task words, not their hand-marked frames.
+
 \paragraph{Scope.} We study only instruction-based prompts, on one model and on 43 simple tasks with short answers. The compositional tasks are not studied yet. Every condition is one deterministic pass, and we report accuracies without intervals. Some tasks have few test items (Sec.~\ref{sec:setup}).
 
 \paragraph{Instructions and items.} The instructions are the best of each pool on the training items, and we use only items that the model answers correctly under all five instructions. The heads and means therefore come from prompts that the model handles well, and the test items are items that it knows. The results do not cover the items that the model gets wrong.
 
-\paragraph{Task words.} The TF-IDF lists depend on the readout, the reading depth and the contrasts. The contrast of the other tasks also depends on which tasks are in the study, so adding tasks can change a list. An instruction word is marked only when the list holds its spelling or its first token. A concept that the heads write in another form or language therefore reaches LRP-T only through the words that the instruction uses.
+\paragraph{Task words.} The TF-IDF lists depend on the readout, the reading depth and the contrasts. The contrast of the other tasks also depends on which tasks are in the study, so adding tasks can change a list. An instruction word is marked only when the list holds its spelling or its first token. A concept that the heads write in another form or language therefore reaches LRP-T only through the words that the instruction uses. The WikiText passages are shorter than many instruction prompts, so words that the heads write only on longer text may stay in a list.
 
 \paragraph{Relevance.} We trace relevance from the first token of the answer and compute it in bfloat16. On four tasks, one of the 25 identification prompts does not have the answer as its top prediction when its relevance is computed. The same prompt does have the answer as its top prediction when it is ranked together with other prompts.
 
-\paragraph{Patching and scoring.} We use only $\alpha=1$, and another scale may suit some sets better. We run no control mean and no random set, so these results do not separate task information from other effects of adding head outputs. We score only the first token of the answer, so a reply that begins correctly may go on wrongly. On word length and on the numeric items of the sequences, the first token is a bare space.
+\paragraph{Patching and scoring.} We use only $\alpha=1$, and another scale may suit some sets better. We run no control mean and no random set, so these results do not separate task information from other effects of adding head outputs. We score only the first token of the answer, so a reply that begins correctly may go on wrongly. On word length, on the numeric items of the sequences and on 6 translation items, the first token is a bare space.
 
 % =====================================================================
 \section*{Data and code availability}
